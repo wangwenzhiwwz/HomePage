@@ -129,7 +129,7 @@ for (const feedFile of ['sitemap.xml', 'rss.xml']) {
     continue;
   }
   const xml = readFileSync(feedPath, 'utf8');
-  for (const post of content.posts) {
+  for (const post of content.posts.filter((post) => !post.external && !/^[a-z]+:/i.test(post.href))) {
     const url = `https://wwz.im/${post.href.replace(/^\//, '')}`;
     if (!xml.includes(url)) errors.push(`${feedFile}: missing post URL ${url}`);
   }
