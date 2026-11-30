@@ -2,7 +2,22 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f7f5">
-<script data-theme-bootstrap>(()=>{const r=document.documentElement;let m='system';try{m=localStorage.getItem('wwz-theme-mode')||'system'}catch(_){}if(!['light','dark'].includes(m))m='system';const t=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m,b=t==='dark'?'#000000':'#f7f7f5';r.dataset.theme=t;r.dataset.themeMode=m;r.style.colorScheme=t;r.style.backgroundColor=b;r.style.setProperty('--wwz-initial-bg',b);document.querySelector('meta[name="theme-color"]').content=b})();</script>
+<script data-theme-bootstrap>
+    (() => {
+      const root = document.documentElement;
+      let mode = 'system';
+      try { mode = localStorage.getItem('wwz-theme-mode') || 'system'; } catch (_) {}
+      if (!['light', 'dark'].includes(mode)) mode = 'system';
+      const theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+      const background = theme === 'dark' ? '#000000' : '#f7f7f5';
+      root.dataset.theme = theme;
+      root.dataset.themeMode = mode;
+      root.style.colorScheme = theme;
+      root.style.backgroundColor = background;
+      root.style.setProperty('--wwz-initial-bg', background);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', background);
+    })();
+  </script>
 <script src="../../js/site-theme.js" defer></script>
 <title>Adobe 软件资源与安装参考（Windows / macOS） | WWZ.iM</title>
 <meta name="description" content="Adobe Creative Cloud 官方入口、Windows 与 macOS 资源、相关工具及安装参考。第三方资源请自行核验来源与授权。">
