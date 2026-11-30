@@ -8,6 +8,15 @@
     <language>zh-CN</language>
     <lastBuildDate>Thu, 26 Nov 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Adobe 软件资源与安装参考（Windows / macOS）</title>
+      <link>https://wwz.im/articles/adobe/</link>
+      <guid isPermaLink="true">https://wwz.im/articles/adobe/</guid>
+      <pubDate>Fri, 03 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Software</category>
+      <category>Adobe</category>
+      <description>整理 Adobe Creative Cloud 官方入口、Windows 与 macOS 资源、相关工具及安装参考。第三方资源请自行核验来源与授权。</description>
+    </item>
+    <item>
       <title>服务器初始化与部署指南</title>
       <link>https://wwz.im/articles/linux-server-setup/</link>
       <guid isPermaLink="true">https://wwz.im/articles/linux-server-setup/</guid>
