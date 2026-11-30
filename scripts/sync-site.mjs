@@ -38,7 +38,8 @@ const mimeByExt = {
 };
 
 // 1. Generate rss.xml from WWZ_CONTENT.posts
-const rssItems = content.posts.map((post) => {
+const localPosts = content.posts.filter((post) => !post.external && !/^[a-z]+:/i.test(post.href));
+const rssItems = localPosts.map((post) => {
   const link = `${baseUrl}/${post.href.replace(/^\//, '')}`;
   const htmlPath = resolve(root, post.href, 'index.html');
   const pubDate = parsePostDate(post, htmlPath);
@@ -59,7 +60,7 @@ ${imgSize ? `      <enclosure url="${escXml(`${baseUrl}/${imgRel}`)}" length="${
     </item>`;
 }).join('\n');
 
-const latestBuild = content.posts.reduce((max, post) => {
+const latestBuild = localPosts.reduce((max, post) => {
   const d = parsePostDate(post, resolve(root, post.href, 'index.html'));
   return d > max ? d : max;
 }, new Date(0));
@@ -92,7 +93,7 @@ const urlEntries = [
   { loc: '/topics/ai-comfyui/', file: 'topics/ai-comfyui/index.html', priority: '0.8' }
 ];
 
-for (const post of content.posts) {
+for (const post of localPosts) {
   const rel = post.href.replace(/^\//, '').replace(/\/$/, '');
   urlEntries.push({
     loc: `/${rel}/`,
