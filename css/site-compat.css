@@ -56,7 +56,7 @@ aside.sidebar,
 .skip {
   position: fixed;
   left: 16px;
-  top: 12px;
+  top: -120px;
   z-index: 9999;
   padding: 8px 16px;
   background-color: var(--ink);
@@ -64,10 +64,13 @@ aside.sidebar,
   border-radius: var(--radius-sm);
   font-size: 0.82rem;
   font-weight: 600;
-  transform: translateY(-150%);
-  transition: transform var(--duration-fast) var(--ease);
+  opacity: 0;
+  pointer-events: none;
+  transition: top var(--duration-fast) var(--ease), opacity var(--duration-fast) var(--ease);
 }
 
-.skip:focus {
-  transform: translateY(0);
+.skip:focus-visible {
+  top: max(12px, env(safe-area-inset-top));
+  opacity: 1;
+  pointer-events: auto;
 }
