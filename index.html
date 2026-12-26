@@ -39,12 +39,12 @@
   <!-- Video Preconnects & Design System -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css">
+  <link rel="stylesheet" href="css/site-system.css?v=1b508c29">
 
-  <script src="js/site-theme.js" defer></script>
+  <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js" defer></script>
-  <script src="data/works-data.js" defer></script>
-  <script src="js/site-shell.js" defer></script>
+  <script src="data/works-data.js?v=afdcc79f" defer></script>
+  <script src="js/site-shell.js?v=67c2c3bc" defer></script>
 </head>
 <body data-active-page="home">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -554,35 +554,35 @@
                     <text x="95" y="149" text-anchor="middle" fill="#ffffff" font-family="Inter,-apple-system,sans-serif" font-size="13.5" font-weight="700">✦ WBoard Canvas</text>
 
                     <!-- Blue Branch: Auto Layout + Leaves -->
-                    <rect x="236" y="50" width="114" height="36" rx="10" fill="rgba(14,165,233,0.2)" stroke="rgba(56,189,248,0.58)" stroke-width="1.2"/>
-                    <text x="293" y="73" text-anchor="middle" fill="#bae6fd" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Auto Layout</text>
+                    <rect x="236" y="50" width="114" height="36" rx="10" fill="var(--wb-blue-bg, rgba(14,165,233,0.12))" stroke="var(--wb-blue-bd, rgba(14,165,233,0.45))" stroke-width="1.2"/>
+                    <text x="293" y="73" text-anchor="middle" fill="var(--wb-blue-fg, #0369a1)" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Auto Layout</text>
 
-                    <rect x="404" y="27" width="166" height="30" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                    <text x="487" y="46.5" text-anchor="middle" fill="rgba(226,232,240,0.9)" font-family="Inter,-apple-system,sans-serif" font-size="12" font-weight="500">Curved &amp; Timeline</text>
+                    <rect x="404" y="27" width="166" height="30" rx="8" fill="var(--wb-leaf-bg, #ffffff)" stroke="var(--wb-leaf-bd, rgba(15,23,42,0.12))" stroke-width="1"/>
+                    <text x="487" y="46.5" text-anchor="middle" fill="var(--wb-leaf-fg, #334155)" font-family="Inter,-apple-system,sans-serif" font-size="12" font-weight="500">Curved &amp; Timeline</text>
 
-                    <rect x="404" y="77" width="152" height="30" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                    <text x="480" y="96.5" text-anchor="middle" fill="rgba(226,232,240,0.9)" font-family="Inter,-apple-system,sans-serif" font-size="12" font-weight="500">Tab / Enter Flow</text>
+                    <rect x="404" y="77" width="152" height="30" rx="8" fill="var(--wb-leaf-bg, #ffffff)" stroke="var(--wb-leaf-bd, rgba(15,23,42,0.12))" stroke-width="1"/>
+                    <text x="480" y="96.5" text-anchor="middle" fill="var(--wb-leaf-fg, #334155)" font-family="Inter,-apple-system,sans-serif" font-size="12" font-weight="500">Tab / Enter Flow</text>
 
                     <!-- Teal Branch: Rich Media + YouTube Smart Card -->
-                    <rect x="236" y="126" width="112" height="36" rx="10" fill="rgba(20,184,166,0.2)" stroke="rgba(45,212,191,0.55)" stroke-width="1.2"/>
-                    <text x="292" y="149" text-anchor="middle" fill="#99f6e4" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Rich Media</text>
+                    <rect x="236" y="126" width="112" height="36" rx="10" fill="var(--wb-teal-bg, rgba(20,184,166,0.12))" stroke="var(--wb-teal-bd, rgba(20,184,166,0.45))" stroke-width="1.2"/>
+                    <text x="292" y="149" text-anchor="middle" fill="var(--wb-teal-fg, #0f766e)" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Rich Media</text>
 
-                    <rect x="404" y="118" width="216" height="52" rx="11" fill="rgba(24,24,32,0.92)" stroke="rgba(45,212,191,0.34)" stroke-width="1.2"/>
-                    <rect x="416" y="130" width="38" height="28" rx="6" fill="#172033" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-                    <polygon points="432,139 432,149 441,144" fill="#ffffff"/>
-                    <text x="464" y="141" fill="#f4f4f5" font-family="Inter,-apple-system,sans-serif" font-size="12.2" font-weight="650">YouTube Smart Card</text>
-                    <text x="464" y="156.5" fill="rgba(161,161,170,0.92)" font-family="Inter,-apple-system,sans-serif" font-size="10.2">Paste link → playable card</text>
+                    <rect x="404" y="118" width="216" height="52" rx="11" fill="var(--wb-card-bg, #ffffff)" stroke="var(--wb-card-bd, rgba(20,184,166,0.34))" stroke-width="1.2"/>
+                    <rect x="416" y="130" width="38" height="28" rx="6" fill="var(--wb-thumb-bg, #0f172a)" stroke="var(--wb-thumb-bd, rgba(15,23,42,0.14))" stroke-width="1"/>
+                    <polygon points="432,139 432,149 441,144" fill="var(--wb-thumb-play, #ffffff)"/>
+                    <text x="464" y="141" fill="var(--wb-card-fg, #18181b)" font-family="Inter,-apple-system,sans-serif" font-size="12.2" font-weight="650">YouTube Smart Card</text>
+                    <text x="464" y="156.5" fill="var(--wb-card-sub, #64748b)" font-family="Inter,-apple-system,sans-serif" font-size="10.2">Paste link → playable card</text>
 
                     <!-- Amber Branch: Sticky Wall + Sticky Note -->
-                    <rect x="236" y="210" width="112" height="36" rx="10" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.56)" stroke-width="1.2"/>
-                    <text x="292" y="233" text-anchor="middle" fill="#fde68a" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Sticky Wall</text>
+                    <rect x="236" y="210" width="112" height="36" rx="10" fill="var(--wb-amber-bg, rgba(245,158,11,0.14))" stroke="var(--wb-amber-bd, rgba(245,158,11,0.5))" stroke-width="1.2"/>
+                    <text x="292" y="233" text-anchor="middle" fill="var(--wb-amber-fg, #b45309)" font-family="Inter,-apple-system,sans-serif" font-size="13" font-weight="650">Sticky Wall</text>
 
-                    <rect x="404" y="190" width="216" height="76" rx="11" fill="rgba(120,74,24,0.42)" stroke="rgba(245,158,11,0.44)" stroke-width="1.2"/>
-                    <text x="418" y="214" fill="#fef3c7" font-family="Inter,-apple-system,sans-serif" font-size="11.8" font-weight="500">Drop Notion blocks, checklists</text>
-                    <text x="418" y="231" fill="#fef3c7" font-family="Inter,-apple-system,sans-serif" font-size="11.8" font-weight="500">&amp; quick team votes.</text>
-                    <text x="418" y="253" fill="rgba(253,230,138,0.78)" font-family="Inter,-apple-system,sans-serif" font-size="10.5">Team Idea</text>
-                    <rect x="568" y="240" width="40" height="17" rx="8.5" fill="rgba(245,158,11,0.25)"/>
-                    <text x="588" y="252" text-anchor="middle" fill="#fde68a" font-family="Inter,-apple-system,sans-serif" font-size="10.2" font-weight="700">▲ 12</text>
+                    <rect x="404" y="190" width="216" height="76" rx="11" fill="var(--wb-sticky-bg, #fef3c7)" stroke="var(--wb-sticky-bd, #f59e0b)" stroke-width="1.2"/>
+                    <text x="418" y="214" fill="var(--wb-sticky-fg, #78350f)" font-family="Inter,-apple-system,sans-serif" font-size="11.8" font-weight="500">Drop Notion blocks, checklists</text>
+                    <text x="418" y="231" fill="var(--wb-sticky-fg, #78350f)" font-family="Inter,-apple-system,sans-serif" font-size="11.8" font-weight="500">&amp; quick team votes.</text>
+                    <text x="418" y="253" fill="var(--wb-sticky-sub, #92400e)" font-family="Inter,-apple-system,sans-serif" font-size="10.5">Team Idea</text>
+                    <rect x="568" y="240" width="40" height="17" rx="8.5" fill="var(--wb-vote-bg, rgba(217,119,6,0.16))"/>
+                    <text x="588" y="252" text-anchor="middle" fill="var(--wb-vote-fg, #92400e)" font-family="Inter,-apple-system,sans-serif" font-size="10.2" font-weight="700">▲ 12</text>
                   </svg>
 
                   <!-- Bottom Floating Frosted Tool Dock -->
@@ -635,9 +635,9 @@
                       <div class="ms-shot-frame ms-frame-wide">
                         <div class="ms-guides"></div>
                         <svg viewBox="0 0 120 68" class="ms-frame-svg">
-                          <path d="M0 50 Q30 34 62 46 T120 38 L120 68 L0 68 Z" fill="rgba(251,191,36,0.16)"/>
-                          <circle cx="88" cy="22" r="10" fill="rgba(251,191,36,0.45)"/>
-                          <rect x="20" y="34" width="24" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+                          <path d="M0 50 Q30 34 62 46 T120 38 L120 68 L0 68 Z" fill="var(--ms-svg-fill)"/>
+                          <circle cx="88" cy="22" r="10" fill="var(--ms-svg-sun)"/>
+                          <rect x="20" y="34" width="24" height="14" rx="2" fill="none" stroke="var(--ms-svg-stroke)" stroke-width="1.2"/>
                         </svg>
                         <span class="ms-dur">00:04</span>
                       </div>
@@ -655,9 +655,9 @@
                       <div class="ms-shot-frame ms-frame-macro">
                         <div class="ms-guides"></div>
                         <svg viewBox="0 0 120 68" class="ms-frame-svg">
-                          <circle cx="60" cy="34" r="22" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="1.4"/>
-                          <circle cx="60" cy="34" r="12" fill="rgba(251,191,36,0.18)" stroke="rgba(255,255,255,0.7)" stroke-width="1.1"/>
-                          <circle cx="60" cy="34" r="3" fill="#fbbf24"/>
+                          <circle cx="60" cy="34" r="22" fill="none" stroke="var(--ms-svg-accent)" stroke-width="1.4"/>
+                          <circle cx="60" cy="34" r="12" fill="var(--ms-svg-fill)" stroke="var(--ms-svg-stroke)" stroke-width="1.1"/>
+                          <circle cx="60" cy="34" r="3" fill="var(--ms-svg-dot)"/>
                         </svg>
                         <span class="ms-dur">00:03</span>
                       </div>
@@ -675,9 +675,9 @@
                       <div class="ms-shot-frame ms-frame-track">
                         <div class="ms-guides"></div>
                         <svg viewBox="0 0 120 68" class="ms-frame-svg">
-                          <line x1="12" y1="54" x2="108" y2="18" stroke="rgba(251,191,36,0.55)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                          <rect x="44" y="24" width="32" height="20" rx="3" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
-                          <polygon points="104,16 112,17 107,24" fill="#fbbf24"/>
+                          <line x1="12" y1="54" x2="108" y2="18" stroke="var(--ms-svg-accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                          <rect x="44" y="24" width="32" height="20" rx="3" fill="var(--ms-svg-fill)" stroke="var(--ms-svg-stroke)" stroke-width="1.2"/>
+                          <polygon points="104,16 112,17 107,24" fill="var(--ms-svg-dot)"/>
                         </svg>
                         <span class="ms-dur">00:05</span>
                       </div>
