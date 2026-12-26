@@ -482,17 +482,8 @@
           <article class="app-spotlight app-spotlight--wboard">
             <div class="app-spotlight-copy">
               <div class="app-spotlight-head">
-                <span class="app-logo-mark app-logo-wboard" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-                    <defs>
-                      <linearGradient id="wbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#a855f7"/>
-                        <stop offset="52%" stop-color="#ec4899"/>
-                        <stop offset="100%" stop-color="#f59e0b"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M5.5 9.5L11.2 26.5L18 14L24.8 26.5L30.5 9.5" stroke="url(#wbGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                <span class="app-logo-mark app-logo-wboard">
+                  <img src="images/apps/wboard-logo.svg" alt="WBoard official logo" width="32" height="32" decoding="async">
                 </span>
                 <div class="app-spotlight-id">
                   <span class="app-spotlight-domain">wboard.wwz.im</span>
@@ -515,7 +506,7 @@
                 <a href="https://wboard.wwz.im/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                   Launch WBoard <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
-                <span class="app-spotlight-meta">Local-first · Cloud sync · Free for first 10</span>
+                <span class="app-spotlight-meta">Local-first · Cloud sync</span>
               </div>
             </div>
 
@@ -525,7 +516,10 @@
                   <div class="app-win-dots">
                     <span></span><span></span><span></span>
                   </div>
-                  <div class="app-win-title">Product Launch Plan</div>
+                  <div class="app-win-title wb-win-brand">
+                    <img src="images/apps/wboard-logo.svg" alt="" width="15" height="15" decoding="async">
+                    <span>Product Launch Plan</span>
+                  </div>
                   <div class="app-win-right">
                     <span class="wb-mode-pill">
                       <span class="is-on">Canvas</span>
@@ -576,8 +570,8 @@
                     <rect x="404" y="118" width="216" height="52" rx="11" fill="rgba(24,24,32,0.92)" stroke="rgba(45,212,191,0.34)" stroke-width="1.2"/>
                     <rect x="416" y="130" width="38" height="28" rx="6" fill="#172033" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
                     <polygon points="432,139 432,149 441,144" fill="#ffffff"/>
-                    <text x="466" y="141" fill="#f4f4f5" font-family="Inter,-apple-system,sans-serif" font-size="12.5" font-weight="650">YouTube Smart Card</text>
-                    <text x="466" y="157" fill="rgba(161,161,170,0.92)" font-family="Inter,-apple-system,sans-serif" font-size="10.8">Paste link → playable embed</text>
+                    <text x="464" y="141" fill="#f4f4f5" font-family="Inter,-apple-system,sans-serif" font-size="12.2" font-weight="650">YouTube Smart Card</text>
+                    <text x="464" y="156.5" fill="rgba(161,161,170,0.92)" font-family="Inter,-apple-system,sans-serif" font-size="10.2">Paste link → playable card</text>
 
                     <!-- Amber Branch: Sticky Wall + Sticky Note -->
                     <rect x="236" y="210" width="112" height="36" rx="10" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.56)" stroke-width="1.2"/>
@@ -616,7 +610,8 @@
                     <span></span><span></span><span></span>
                   </div>
                   <div class="app-win-title ms-win-brand">
-                    <span class="ms-mini-dot"></span>MEDIASTORY
+                    <img src="images/apps/mediastory-logo.svg" alt="" width="15" height="15" decoding="async">
+                    <span>MEDIASTORY</span>
                   </div>
                   <div class="app-win-right">
                     <span class="ms-preview-tag">Concept Preview</span>
@@ -626,7 +621,7 @@
                 <div class="ms-workspace">
                   <div class="ms-board-header">
                     <div class="ms-board-heading">
-                      <span class="ms-board-kicker">COMMERCIAL PRE-PRODUCTION</span>
+                      <span class="ms-board-kicker">COMMERCIAL · PRE-PROD</span>
                       <strong>Shot Sequence · 00:12</strong>
                     </div>
                     <div class="ms-board-stats">
@@ -698,16 +693,22 @@
                   </div>
 
                   <div class="ms-timeline">
-                    <div class="ms-tl-ruler">
-                      <span>00:00</span>
-                      <span>00:04</span>
-                      <span>00:07</span>
-                      <span>00:12</span>
-                    </div>
                     <div class="ms-tl-track">
-                      <span class="ms-tl-clip" style="flex:4">01 · Wide</span>
-                      <span class="ms-tl-clip is-focus" style="flex:3">02 · Macro</span>
-                      <span class="ms-tl-clip" style="flex:5">03 · Track</span>
+                      <div class="ms-tl-seg" style="flex:4">
+                        <span class="ms-tl-time">00:00</span>
+                        <span class="ms-tl-clip">01 · Wide</span>
+                      </div>
+                      <div class="ms-tl-seg" style="flex:3">
+                        <span class="ms-tl-time">00:04</span>
+                        <span class="ms-tl-clip is-focus">02 · Macro</span>
+                      </div>
+                      <div class="ms-tl-seg" style="flex:5">
+                        <div class="ms-tl-time-row">
+                          <span class="ms-tl-time">00:07</span>
+                          <span class="ms-tl-time">00:12</span>
+                        </div>
+                        <span class="ms-tl-clip">03 · Track</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -716,12 +717,8 @@
 
             <div class="app-spotlight-copy">
               <div class="app-spotlight-head">
-                <span class="app-logo-mark app-logo-mediastory" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
-                    <circle cx="18" cy="18" r="16" fill="#fbbf24"/>
-                    <path d="M10.5 23.5V14.5C10.5 13 12 12 13.3 12.7L18 16.5L22.7 12.7C24 12 25.5 13 25.5 14.5V23.5" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="18" cy="23.5" r="2.2" fill="#111111"/>
-                  </svg>
+                <span class="app-logo-mark app-logo-mediastory">
+                  <img src="images/apps/mediastory-logo.svg" alt="MediaStory official logo" width="48" height="48" decoding="async">
                 </span>
                 <div class="app-spotlight-id">
                   <span class="app-spotlight-domain">mediastory.wwz.im</span>
@@ -744,7 +741,7 @@
                 <a href="https://mediastory.wwz.im/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                   Open MediaStory <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
-                <span class="app-spotlight-meta">Team passcode required · Studio edition</span>
+                <span class="app-spotlight-meta">Team passcode · Studio edition</span>
               </div>
             </div>
           </article>
