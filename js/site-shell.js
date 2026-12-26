@@ -1014,7 +1014,125 @@
     }
   };
 
+  const escapeHtml = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const parseDatePriority = (raw) => {
+    const str = String(raw || '').trim();
+    if (!str) return 0;
+    const ym = str.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+    if (ym) return Date.UTC(Number(ym[1]), Number(ym[2]) - 1, Number(ym[3] || 1));
+    if (/^\d{4}$/.test(str)) return Date.UTC(Number(str), 11, 1);
+    const parsed = Date.parse(str);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  };
+
+  const workCategoryLabel = (cat) => {
+    const map = { '摄影': 'PHOTOGRAPHY', '三维': '3D CGI', '视频': 'VIDEO', '平面': 'DESIGN', 'AI': 'AI VISUAL' };
+    return map[cat] || String(cat || 'WORK').toUpperCase();
+  };
+
+  // Sync homepage Film / Works / Notes grids: pinned/featured first, then newest first
+  const syncHomeContent = () => {
+    if (document.body?.dataset?.activePage !== 'home') return;
+    const root = getRoot();
+    const resolveAsset = (path) => {
+      if (!path || /^(?:[a-z]+:|\/\/)/i.test(path)) return path || '';
+      return `${root}${String(path).replace(/^\//, '')}`;
+    };
+
+    const filmGrid = document.querySelector('#films .film-grid');
+    const videos = window.WWZ_CONTENT?.videos;
+    const featuredVideoId = window.WWZ_CONTENT?.featuredVideoId;
+    if (filmGrid && Array.isArray(videos) && videos.length) {
+      const sortedVideos = videos
+        .map((v, idx) => ({ v, idx, pinned: Boolean(v.pinned || (featuredVideoId && v.id === featuredVideoId)), ts: parseDatePriority(v.year) }))
+        .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts) || (a.idx - b.idx))
+        .slice(0, 3);
+
+      filmGrid.innerHTML = sortedVideos.map(({ v, pinned }) => `
+        <div class="film-card js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
+          <div class="film-thumb">
+            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="400" height="225">
+            <span class="film-play-btn"><i class="fa-solid fa-play"></i> Watch</span>
+          </div>
+          <div class="film-info">
+            <div class="film-meta">
+              <span>COMMERCIAL</span>
+              <span>${escapeHtml(v.year)}</span>
+            </div>
+            <h3>${escapeHtml(v.title)}</h3>
+            <p>${escapeHtml(v.homeDesc || (v.description === 'Commercial Film' && v.summary ? v.summary : v.description))}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    const worksGrid = document.querySelector('#works .works-grid');
+    const works = window.WWZ_WORKS;
+    if (worksGrid && Array.isArray(works) && works.length) {
+      const sortedWorks = works
+        .map((w, idx) => ({ w, idx, pinned: Boolean(w.pinned), ts: parseDatePriority(w.date) }))
+        .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts) || (a.idx - b.idx))
+        .slice(0, 3);
+
+      worksGrid.innerHTML = sortedWorks.map(({ w, pinned }) => `
+        <a href="${escapeHtml(root)}works.html" class="work-card">
+          <div class="work-image-wrap">
+            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            <img src="${escapeHtml(resolveAsset(w.image))}" alt="${escapeHtml(w.title)}" loading="lazy" decoding="async" width="520" height="390">
+          </div>
+          <div class="work-details">
+            <div class="work-details-top">
+              <h3>${escapeHtml(w.title)}</h3>
+              <span class="work-details-cat">${escapeHtml(workCategoryLabel(w.category))}</span>
+            </div>
+            <p>${escapeHtml([w.subcategory || w.category, w.date].filter(Boolean).join(' · '))}</p>
+          </div>
+        </a>`).join('');
+    }
+
+    const blogGrid = document.querySelector('#notes .blog-grid');
+    const posts = window.WWZ_CONTENT?.posts;
+    if (blogGrid && Array.isArray(posts) && posts.length) {
+      const sortedPosts = posts
+        .map((p, idx) => ({ p, idx, tier: p.pinned ? 2 : (p.featured ? 1 : 0), ts: parseDatePriority(p.date) }))
+        .sort((a, b) => (b.tier - a.tier) || (b.ts - a.ts) || (a.idx - b.idx))
+        .slice(0, 3);
+
+      blogGrid.innerHTML = sortedPosts.map(({ p }) => {
+        const title = p.enTitle || p.title;
+        const excerpt = p.enExcerpt || p.excerpt;
+        const readTime = String(p.readTime || '5 min').toUpperCase() + (/READ/i.test(String(p.readTime || '')) ? '' : ' READ');
+        return `
+        <a href="${escapeHtml(resolveAsset(p.href))}" class="blog-card">
+          <div class="blog-card-media">
+            ${p.pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            <img src="${escapeHtml(resolveAsset(p.image))}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span>${escapeHtml(String(p.category || 'GUIDE').toUpperCase())} · ZH</span>
+              <span>${escapeHtml(readTime)}</span>
+            </div>
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(excerpt)}</p>
+            <div class="blog-card-footer">
+              <span>Read Guide</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </a>`;
+      }).join('');
+    }
+  };
+
   const initPageComponents = () => {
+    syncHomeContent();
     hydrateIcons(document);
 
     // 1. Contact Copy Buttons, Quick Brief Composer & Direct Email Pills
@@ -1380,13 +1498,13 @@
       }
 
       const nextRoot = getRoot();
-      if (nextMain.querySelector('#portfolioGrid')) {
+      if (nextMain.querySelector('#portfolioGrid') || nextMain.querySelector('#works .works-grid')) {
         if (!window.WWZ_WORKS) {
           await loadScriptOnce(`${nextRoot}data/works-data.js`);
         }
-        if (!window.WWZWorksInit) {
-          await loadScriptOnce(`${nextRoot}js/works.js`);
-        }
+      }
+      if (nextMain.querySelector('#portfolioGrid') && !window.WWZWorksInit) {
+        await loadScriptOnce(`${nextRoot}js/works.js`);
       }
 
       if (window.WWZTheme && typeof window.WWZTheme.refresh === 'function') {

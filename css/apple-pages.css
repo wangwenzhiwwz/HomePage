@@ -1818,6 +1818,7 @@ html:has(.image-viewer[open]) {
 }
 
 .work-image-wrap {
+  position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: var(--bg-tertiary);
