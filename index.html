@@ -39,7 +39,7 @@
   <!-- Video Preconnects & Design System -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=72ddc2ea">
+  <link rel="stylesheet" href="css/site-system.css?v=45ddc1cc">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js" defer></script>
@@ -269,8 +269,8 @@
       </div>
     </section>
 
-    <!-- Dynamic Dual-Track Studio Marquee (Capabilities + Clickable Ecosystem Pills) -->
-    <section class="home-marquee-section" aria-label="Studio capabilities and ecosystem">
+    <!-- Dynamic Studio Capabilities Marquee -->
+    <div class="home-marquee-section home-marquee-section--top" aria-label="Studio capabilities">
       <div class="home-marquee-band">
         <div class="home-marquee-track home-marquee-track--fwd">
           <div class="home-marquee-group">
@@ -299,44 +299,7 @@
           </div>
         </div>
       </div>
-
-      <div class="home-marquee-band home-marquee-band--pills">
-        <div class="home-marquee-track home-marquee-track--rev">
-          <div class="home-marquee-group home-marquee-group--pills">
-            <a href="https://wboard.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill">
-              <img src="images/apps/wboard-logo.svg" alt="" width="14" height="14" decoding="async"><span>WBoard</span>
-            </a>
-            <a href="https://mediastory.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill">
-              <img src="images/apps/mediastory-logo.svg" alt="" width="14" height="14" decoding="async"><span>MediaStory</span>
-            </a>
-            <a href="videos/" class="marquee-pill"><i class="fa-solid fa-film" aria-hidden="true"></i><span>21 Commercial Films</span></a>
-            <a href="works.html" class="marquee-pill"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>81 Visual Works</span></a>
-            <a href="blog.html" class="marquee-pill"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span><span data-content-count="posts">8</span> Field Notes</span></a>
-            <a href="https://app.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>app.wwz.im</span></a>
-            <a href="https://sub.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>sub.wwz.im</span></a>
-            <a href="https://ip.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>ip.wwz.im</span></a>
-            <a href="https://rmb.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-font" aria-hidden="true"></i><span>rmb.wwz.im</span></a>
-            <a href="https://vps.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>vps.wwz.im</span></a>
-          </div>
-          <div class="home-marquee-group home-marquee-group--pills" aria-hidden="true">
-            <a href="https://wboard.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1">
-              <img src="images/apps/wboard-logo.svg" alt="" width="14" height="14" decoding="async"><span>WBoard</span>
-            </a>
-            <a href="https://mediastory.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1">
-              <img src="images/apps/mediastory-logo.svg" alt="" width="14" height="14" decoding="async"><span>MediaStory</span>
-            </a>
-            <a href="videos/" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-film"></i><span>21 Commercial Films</span></a>
-            <a href="works.html" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-camera"></i><span>81 Visual Works</span></a>
-            <a href="blog.html" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-book-open"></i><span><span data-content-count="posts">8</span> Field Notes</span></a>
-            <a href="https://app.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-compass"></i><span>app.wwz.im</span></a>
-            <a href="https://sub.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-code-branch"></i><span>sub.wwz.im</span></a>
-            <a href="https://ip.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-bolt"></i><span>ip.wwz.im</span></a>
-            <a href="https://rmb.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-font"></i><span>rmb.wwz.im</span></a>
-            <a href="https://vps.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-chart-line"></i><span>vps.wwz.im</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <!-- Section 01: Commercial Video Works -->
     <section class="section-block" id="films">
@@ -532,6 +495,46 @@
         </div>
       </div>
     </section>
+
+    <!-- Dynamic Ecosystem Pills Marquee (Divider before Flagship Apps) -->
+    <div class="home-marquee-section home-marquee-section--mid" aria-label="WWZ.iM ecosystem quick links">
+      <div class="home-marquee-band home-marquee-band--pills">
+        <div class="home-marquee-track home-marquee-track--rev">
+          <div class="home-marquee-group home-marquee-group--pills">
+            <a href="https://wboard.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill">
+              <img src="images/apps/wboard-logo.svg" alt="" width="14" height="14" decoding="async"><span>WBoard</span>
+            </a>
+            <a href="https://mediastory.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill">
+              <img src="images/apps/mediastory-logo.svg" alt="" width="14" height="14" decoding="async"><span>MediaStory</span>
+            </a>
+            <a href="videos/" class="marquee-pill"><i class="fa-solid fa-film" aria-hidden="true"></i><span>21 Commercial Films</span></a>
+            <a href="works.html" class="marquee-pill"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>81 Visual Works</span></a>
+            <a href="blog.html" class="marquee-pill"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span><span data-content-count="posts">8</span> Field Notes</span></a>
+            <a href="https://app.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>app.wwz.im</span></a>
+            <a href="https://sub.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>sub.wwz.im</span></a>
+            <a href="https://ip.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>ip.wwz.im</span></a>
+            <a href="https://rmb.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-font" aria-hidden="true"></i><span>rmb.wwz.im</span></a>
+            <a href="https://vps.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>vps.wwz.im</span></a>
+          </div>
+          <div class="home-marquee-group home-marquee-group--pills" aria-hidden="true">
+            <a href="https://wboard.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1">
+              <img src="images/apps/wboard-logo.svg" alt="" width="14" height="14" decoding="async"><span>WBoard</span>
+            </a>
+            <a href="https://mediastory.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1">
+              <img src="images/apps/mediastory-logo.svg" alt="" width="14" height="14" decoding="async"><span>MediaStory</span>
+            </a>
+            <a href="videos/" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-film"></i><span>21 Commercial Films</span></a>
+            <a href="works.html" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-camera"></i><span>81 Visual Works</span></a>
+            <a href="blog.html" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-book-open"></i><span><span data-content-count="posts">8</span> Field Notes</span></a>
+            <a href="https://app.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-compass"></i><span>app.wwz.im</span></a>
+            <a href="https://sub.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-code-branch"></i><span>sub.wwz.im</span></a>
+            <a href="https://ip.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-bolt"></i><span>ip.wwz.im</span></a>
+            <a href="https://rmb.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-font"></i><span>rmb.wwz.im</span></a>
+            <a href="https://vps.wwz.im/" target="_blank" rel="noopener noreferrer" class="marquee-pill" tabindex="-1"><i class="fa-solid fa-chart-line"></i><span>vps.wwz.im</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Section 04: Flagship Web Applications -->
     <section class="section-block" id="apps">
