@@ -1086,6 +1086,221 @@
 }
 
 /* ==========================================================================
+   1b. Homepage Dual-Track Kinetic Marquee & Live Status Pulses
+   ========================================================================== */
+
+.home-marquee-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  overflow-x: clip;
+  border-top: 1px solid var(--line);
+  background: var(--bg-secondary);
+  padding: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+:root[data-theme="dark"] .home-marquee-section {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.home-marquee-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.home-marquee-band--pills {
+  padding: 3px 0;
+}
+
+.home-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.home-marquee-track--fwd {
+  animation: home-marquee-scroll 38s linear infinite;
+}
+
+.home-marquee-track--rev {
+  animation: home-marquee-scroll-rev 46s linear infinite;
+}
+
+.home-marquee-band:hover .home-marquee-track {
+  animation-play-state: paused;
+}
+
+.home-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  flex-shrink: 0;
+}
+
+.home-marquee-group--pills {
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.home-marquee-item {
+  font-family: "JetBrains Mono", Menlo, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.home-marquee-sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.marquee-pill:hover {
+  transform: translateY(-2px);
+  background: var(--glass-surface-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.marquee-pill img {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.marquee-pill .wwz-ico,
+.marquee-pill i {
+  width: 13px;
+  height: 13px;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+@keyframes home-marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes home-marquee-scroll-rev {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Live Breathing Status Dot & Active Accent Pulse */
+.contact-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  font-family: "JetBrains Mono", Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.live-pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.live-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid #10b981;
+  opacity: 0;
+  animation: wwz-live-ring 2.2s ease-out infinite;
+}
+
+.wb-sync-dot i {
+  animation: wwz-sync-breathe 2.4s ease-in-out infinite;
+}
+
+.ms-shot-card.is-active {
+  animation: wwz-amber-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes wwz-live-ring {
+  0% { transform: scale(0.75); opacity: 0.75; }
+  75%, 100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes wwz-sync-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+@keyframes wwz-amber-breathe {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.14); }
+  50% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 8px 20px -10px rgba(245, 158, 11, 0.28); }
+}
+
+@media (max-width: 640px) {
+  .home-marquee-section {
+    padding: 12px 0 14px;
+    gap: 10px;
+  }
+  .home-marquee-item {
+    font-size: 0.7rem;
+  }
+  .marquee-pill {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-marquee-track--fwd,
+  .home-marquee-track--rev,
+  .live-pulse-dot::after,
+  .wb-sync-dot i,
+  .ms-shot-card.is-active {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
    2. Commercial Film Showcase (Mobbin Cards)
    ========================================================================== */
 
