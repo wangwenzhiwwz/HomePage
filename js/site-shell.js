@@ -540,7 +540,7 @@
         '01 · Commercial Direction',
         '02 · Photography & CGI',
         '03 · AI & Field Notes',
-        '04 · Independent Tools'
+        '04 · Apps & Tools'
       ];
       let currentSlide = 0;
       let autoplayTimer = null;
