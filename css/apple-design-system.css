@@ -677,6 +677,12 @@ main.main-content,
   transform: rotate(180deg) scale(1.15);
 }
 
+.apple-icon-btn:focus-visible,
+.apple-menu-toggle:focus-visible {
+  outline: 2px solid var(--line-focus);
+  outline-offset: 2px;
+}
+
 /* Mobile Hamburger Toggle */
 .apple-menu-toggle {
   display: none;

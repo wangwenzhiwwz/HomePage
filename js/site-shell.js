@@ -158,7 +158,7 @@
 
     const videoCount = window.WWZ_CONTENT?.videos?.length || 21;
     const worksCount = (Array.isArray(window.WWZ_WORKS) && window.WWZ_WORKS.length) || 81;
-    const postCount = window.WWZ_CONTENT?.posts?.length || 7;
+    const postCount = window.WWZ_CONTENT?.posts?.length || 8;
 
     const mobileItems = [
       { key: 'home', href: `${root}index.html`, label: 'Home', sub: 'Studio Overview', icon: 'fa-house' },
@@ -1205,9 +1205,18 @@
       }
     }
 
-    // 3. Dynamic Year
+    // 3. Dynamic Year & Registry Content Counts
     document.querySelectorAll('#year, [data-copyright-year]').forEach(el => {
       el.textContent = String(new Date().getFullYear());
+    });
+    const registryCounts = {
+      videos: window.WWZ_CONTENT?.videos?.length,
+      posts: window.WWZ_CONTENT?.posts?.length,
+      works: Array.isArray(window.WWZ_WORKS) ? window.WWZ_WORKS.length : undefined
+    };
+    document.querySelectorAll('[data-content-count]').forEach(el => {
+      const val = registryCounts[el.dataset.contentCount];
+      if (typeof val === 'number' && val > 0) el.textContent = String(val);
     });
 
     // 4. Shared Filters, Scroll Reveals, Notion Article Layout, About Slider, Specular & Hero Kinetic
