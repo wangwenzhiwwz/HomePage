@@ -1062,8 +1062,33 @@
         .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts) || (a.idx - b.idx))
         .slice(0, 3);
 
-      filmGrid.innerHTML = sortedVideos.map(({ v, pinned }) => `
-        <div class="film-card js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
+      filmGrid.classList.add('film-bento');
+      filmGrid.innerHTML = sortedVideos.map(({ v, pinned }, i) => {
+        const desc = v.homeDesc || (v.description === 'Commercial Film' && v.summary ? v.summary : v.description);
+        if (i === 0) {
+          return `
+        <div class="film-card film-card--hero js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
+          <div class="film-thumb">
+            <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="800" height="450">
+            <div class="film-hero-scrim" aria-hidden="true"></div>
+            <div class="film-hero-overlay">
+              <div class="film-hero-top">
+                ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : `<span class="film-year-chip">${escapeHtml(v.year)}</span>`}
+                <span class="film-hero-kicker">FEATURED · ${escapeHtml(v.year)}</span>
+              </div>
+              <div class="film-hero-bottom">
+                <div class="film-hero-copy">
+                  <h3>${escapeHtml(v.title)}</h3>
+                  <p>${escapeHtml(desc)}</p>
+                </div>
+                <span class="film-play-pill"><i class="fa-solid fa-play"></i> Watch Film</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+        }
+        return `
+        <div class="film-card film-card--side js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
           <div class="film-thumb">
             ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
             <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="400" height="225">
@@ -1075,9 +1100,10 @@
               <span>${escapeHtml(v.year)}</span>
             </div>
             <h3>${escapeHtml(v.title)}</h3>
-            <p>${escapeHtml(v.homeDesc || (v.description === 'Commercial Film' && v.summary ? v.summary : v.description))}</p>
+            <p>${escapeHtml(desc)}</p>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     const worksGrid = document.querySelector('#works .works-grid');
@@ -1088,18 +1114,23 @@
         .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts) || (a.idx - b.idx))
         .slice(0, 3);
 
-      worksGrid.innerHTML = sortedWorks.map(({ w, pinned }) => `
-        <a href="${escapeHtml(root)}works.html" class="work-card">
-          <div class="work-image-wrap">
-            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
-            <img src="${escapeHtml(resolveAsset(w.image))}" alt="${escapeHtml(w.title)}" loading="lazy" decoding="async" width="520" height="390">
-          </div>
-          <div class="work-details">
-            <div class="work-details-top">
-              <h3>${escapeHtml(w.title)}</h3>
-              <span class="work-details-cat">${escapeHtml(workCategoryLabel(w.category))}</span>
+      worksGrid.classList.add('works-mosaic');
+      worksGrid.innerHTML = sortedWorks.map(({ w, pinned }, i) => `
+        <a href="${escapeHtml(root)}works.html" class="work-tile ${i === 0 ? 'work-tile--lead' : 'work-tile--sub'}">
+          <img src="${escapeHtml(resolveAsset(w.image))}" alt="${escapeHtml(w.title)}" loading="lazy" decoding="async" width="520" height="390">
+          <div class="work-tile-scrim" aria-hidden="true"></div>
+          <div class="work-tile-overlay">
+            <div class="work-tile-top">
+              ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : '<span></span>'}
+              <span class="work-tile-cat">${escapeHtml(workCategoryLabel(w.category))}</span>
             </div>
-            <p>${escapeHtml([w.subcategory || w.category, w.date].filter(Boolean).join(' · '))}</p>
+            <div class="work-tile-bottom">
+              <div>
+                <h3>${escapeHtml(w.title)}</h3>
+                <p>${escapeHtml([w.subcategory || w.category, w.date].filter(Boolean).join(' · '))}</p>
+              </div>
+              <span class="work-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
         </a>`).join('');
     }
@@ -1110,14 +1141,15 @@
       const sortedPosts = posts
         .map((p, idx) => ({ p, idx, tier: p.pinned ? 2 : (p.featured ? 1 : 0), ts: parseDatePriority(p.date) }))
         .sort((a, b) => (b.tier - a.tier) || (b.ts - a.ts) || (a.idx - b.idx))
-        .slice(0, 3);
+        .slice(0, 4);
 
-      blogGrid.innerHTML = sortedPosts.map(({ p }) => {
+      const renderNoteCard = (p, isLead) => {
         const title = p.enTitle || p.title;
         const excerpt = p.enExcerpt || p.excerpt;
         const readTime = String(p.readTime || '5 min').toUpperCase() + (/READ/i.test(String(p.readTime || '')) ? '' : ' READ');
-        return `
-        <a href="${escapeHtml(resolveAsset(p.href))}" class="blog-card">
+        if (isLead) {
+          return `
+        <a href="${escapeHtml(resolveAsset(p.href))}" class="blog-card blog-card--lead">
           <div class="blog-card-media">
             ${p.pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
             <img src="${escapeHtml(resolveAsset(p.image))}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
@@ -1135,7 +1167,27 @@
             </div>
           </div>
         </a>`;
-      }).join('');
+        }
+        return `
+        <a href="${escapeHtml(resolveAsset(p.href))}" class="note-row">
+          <div class="note-row-thumb">
+            <img src="${escapeHtml(resolveAsset(p.image))}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+          </div>
+          <div class="note-row-copy">
+            <div class="note-row-meta">
+              <span>${escapeHtml(String(p.category || 'GUIDE').toUpperCase())} · ZH</span>
+              <span>${escapeHtml(readTime)}</span>
+            </div>
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(excerpt)}</p>
+          </div>
+          <span class="note-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>`;
+      };
+
+      const [lead, ...rest] = sortedPosts;
+      blogGrid.classList.add('notes-magazine');
+      blogGrid.innerHTML = `${renderNoteCard(lead.p, true)}<div class="notes-index-list">${rest.map(item => renderNoteCard(item.p, false)).join('')}</div>`;
     }
   };
 

@@ -39,12 +39,12 @@
   <!-- Video Preconnects & Design System -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=445a83dd">
+  <link rel="stylesheet" href="css/site-system.css?v=219020a3">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
   <script src="data/works-data.js?v=afdcc79f" defer></script>
-  <script src="js/site-shell.js?v=85f498ff" defer></script>
+  <script src="js/site-shell.js?v=72b0e4db" defer></script>
 </head>
 <body data-active-page="home">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -207,7 +207,7 @@
           </div>
           <!-- Bottom 4-Card Interactive Navigation Strip -->
           <div class="qj-centrals" role="navigation" aria-label="Portfolio sections">
-            <a href="videos/" class="qj-guide-card" data-guide-slide="0" style="--delay:0.16s">
+            <a href="videos/" class="qj-guide-card" data-guide-slide="0" data-index="01" style="--delay:0.16s">
               <div class="qj-guide-card-inner">
                 <div class="qj-guide-top">
                   <span class="qj-guide-kicker">01 · SHOWREEL</span>
@@ -221,7 +221,7 @@
                 </div>
               </div>
             </a>
-            <a href="works.html" class="qj-guide-card" data-guide-slide="1" style="--delay:0.22s">
+            <a href="works.html" class="qj-guide-card" data-guide-slide="1" data-index="02" style="--delay:0.22s">
               <div class="qj-guide-card-inner">
                 <div class="qj-guide-top">
                   <span class="qj-guide-kicker">02 · GALLERY</span>
@@ -235,7 +235,7 @@
                 </div>
               </div>
             </a>
-            <a href="blog.html" class="qj-guide-card" data-guide-slide="2" style="--delay:0.28s">
+            <a href="blog.html" class="qj-guide-card" data-guide-slide="2" data-index="03" style="--delay:0.28s">
               <div class="qj-guide-card-inner">
                 <div class="qj-guide-top">
                   <span class="qj-guide-kicker">03 · FIELD NOTES</span>
@@ -249,7 +249,7 @@
                 </div>
               </div>
             </a>
-            <a href="#apps" class="qj-guide-card" data-guide-slide="3" style="--delay:0.34s">
+            <a href="#apps" class="qj-guide-card" data-guide-slide="3" data-index="04" style="--delay:0.34s">
               <div class="qj-guide-card-inner">
                 <div class="qj-guide-top">
                   <span class="qj-guide-kicker">04 · APPS &amp; TOOLS</span>
@@ -313,27 +313,31 @@
           <a href="videos/" class="section-head-link">View all 21 films <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
-        <div class="film-grid">
+        <div class="film-grid film-bento">
           
-          <div class="film-card js-video" data-video="https://player.vimeo.com/video/1149403074" role="button" tabindex="0" aria-label="Play RugOne Xever 7">
+          <div class="film-card film-card--hero js-video" data-video="https://player.vimeo.com/video/1149403074" role="button" tabindex="0" aria-label="Play RugOne Xever 7">
             <div class="film-thumb">
-              <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
-              <img src="images/videos/rugone-xever-7.jpg" alt="RugOne Xever 7" loading="lazy" width="400" height="225">
-              <span class="film-play-btn"><i class="fa-solid fa-play"></i> Watch</span>
-            </div>
-            <div class="film-info">
-              <div class="film-meta">
-                <span>COMMERCIAL</span>
-                <span>2024</span>
+              <img src="images/videos/rugone-xever-7.jpg" alt="RugOne Xever 7" loading="lazy" decoding="async" width="800" height="450">
+              <div class="film-hero-scrim" aria-hidden="true"></div>
+              <div class="film-hero-overlay">
+                <div class="film-hero-top">
+                  <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
+                  <span class="film-hero-kicker">FEATURED · 2024</span>
+                </div>
+                <div class="film-hero-bottom">
+                  <div class="film-hero-copy">
+                    <h3>RugOne Xever 7</h3>
+                    <p>A cinematic campaign shaped around rugged performance, precise product detail, and an energetic outdoor visual language.</p>
+                  </div>
+                  <span class="film-play-pill"><i class="fa-solid fa-play"></i> Watch Film</span>
+                </div>
               </div>
-              <h3>RugOne Xever 7</h3>
-              <p>Rugged performance, precise detail &amp; outdoor campaign storytelling.</p>
             </div>
           </div>
 
-          <div class="film-card js-video" data-video="https://www.youtube.com/embed/PFT-YgtQyBo" role="button" tabindex="0" aria-label="Play Ulefone Armor 35 Pro">
+          <div class="film-card film-card--side js-video" data-video="https://www.youtube.com/embed/PFT-YgtQyBo" role="button" tabindex="0" aria-label="Play Ulefone Armor 35 Pro">
             <div class="film-thumb">
-              <img src="images/videos/armor-35-pro.jpg" alt="Ulefone Armor 35 Pro" loading="lazy" width="400" height="225">
+              <img src="images/videos/armor-35-pro.jpg" alt="Ulefone Armor 35 Pro" loading="lazy" decoding="async" width="400" height="225">
               <span class="film-play-btn"><i class="fa-solid fa-play"></i> Watch</span>
             </div>
             <div class="film-info">
@@ -346,9 +350,9 @@
             </div>
           </div>
 
-          <div class="film-card js-video" data-video="https://www.youtube.com/embed/AibRjV4R-3k" role="button" tabindex="0" aria-label="Play Armor Watch Ultra">
+          <div class="film-card film-card--side js-video" data-video="https://www.youtube.com/embed/AibRjV4R-3k" role="button" tabindex="0" aria-label="Play Armor Watch Ultra">
             <div class="film-thumb">
-              <img src="images/videos/armor-watch-ultra.jpg" alt="Armor Watch Ultra" loading="lazy" width="400" height="225">
+              <img src="images/videos/armor-watch-ultra.jpg" alt="Armor Watch Ultra" loading="lazy" decoding="async" width="400" height="225">
               <span class="film-play-btn"><i class="fa-solid fa-play"></i> Watch</span>
             </div>
             <div class="film-info">
@@ -377,46 +381,58 @@
           <a href="works.html" class="section-head-link">Explore all 81 works <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
-        <div class="works-grid">
-          <a href="works.html" class="work-card">
-            <div class="work-image-wrap">
-              <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
-              <img src="images/works/697970e161d5bba4nq2u776271.jpg" alt="三防手机拍摄" loading="lazy" decoding="async" width="520" height="390">
-            </div>
-            <div class="work-details">
-              <div class="work-details-top">
-                <h3>三防手机拍摄</h3>
-                <span class="work-details-cat">PHOTOGRAPHY</span>
+        <div class="works-grid works-mosaic">
+          <a href="works.html" class="work-tile work-tile--lead">
+            <img src="images/works/697970e161d5bba4nq2u776271.jpg" alt="三防手机拍摄" loading="lazy" decoding="async" width="520" height="390">
+            <div class="work-tile-scrim" aria-hidden="true"></div>
+            <div class="work-tile-overlay">
+              <div class="work-tile-top">
+                <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
+                <span class="work-tile-cat">PHOTOGRAPHY</span>
               </div>
-              <p>产品摄影 · 2026-01</p>
+              <div class="work-tile-bottom">
+                <div>
+                  <h3>三防手机拍摄</h3>
+                  <p>产品摄影 · 2026-01</p>
+                </div>
+                <span class="work-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              </div>
             </div>
           </a>
 
-          <a href="works.html" class="work-card">
-            <div class="work-image-wrap">
-              <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
-              <img src="images/works/0195c7607ce5c211013e87f4b1a721.jpg" alt="便携榨汁机杯子拍摄" loading="lazy" decoding="async" width="520" height="390">
-            </div>
-            <div class="work-details">
-              <div class="work-details-top">
-                <h3>便携榨汁机杯子拍摄</h3>
-                <span class="work-details-cat">PHOTOGRAPHY</span>
+          <a href="works.html" class="work-tile work-tile--sub">
+            <img src="images/works/0195c7607ce5c211013e87f4b1a721.jpg" alt="便携榨汁机杯子拍摄" loading="lazy" decoding="async" width="520" height="390">
+            <div class="work-tile-scrim" aria-hidden="true"></div>
+            <div class="work-tile-overlay">
+              <div class="work-tile-top">
+                <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
+                <span class="work-tile-cat">PHOTOGRAPHY</span>
               </div>
-              <p>产品摄影 · 2021-04</p>
+              <div class="work-tile-bottom">
+                <div>
+                  <h3>便携榨汁机杯子拍摄</h3>
+                  <p>产品摄影 · 2021-04</p>
+                </div>
+                <span class="work-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              </div>
             </div>
           </a>
 
-          <a href="works.html" class="work-card">
-            <div class="work-image-wrap">
-              <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
-              <img src="images/works/016e2c607ce9d711013e87f429f69d.jpg" alt="耳机墨绿色场景定做" loading="lazy" decoding="async" width="520" height="390">
-            </div>
-            <div class="work-details">
-              <div class="work-details-top">
-                <h3>耳机墨绿色场景定做</h3>
-                <span class="work-details-cat">PHOTOGRAPHY</span>
+          <a href="works.html" class="work-tile work-tile--sub">
+            <img src="images/works/016e2c607ce9d711013e87f429f69d.jpg" alt="耳机墨绿色场景定做" loading="lazy" decoding="async" width="520" height="390">
+            <div class="work-tile-scrim" aria-hidden="true"></div>
+            <div class="work-tile-overlay">
+              <div class="work-tile-top">
+                <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
+                <span class="work-tile-cat">PHOTOGRAPHY</span>
               </div>
-              <p>产品摄影 · 2021-04</p>
+              <div class="work-tile-bottom">
+                <div>
+                  <h3>耳机墨绿色场景定做</h3>
+                  <p>产品摄影 · 2021-04</p>
+                </div>
+                <span class="work-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              </div>
             </div>
           </a>
         </div>
@@ -435,9 +451,8 @@
           <a href="blog.html" class="section-head-link">All <span data-content-count="posts">8</span> guides <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
-        <div class="blog-grid">
-          
-          <a href="articles/linux-server-setup/" class="blog-card">
+        <div class="blog-grid notes-magazine">
+          <a href="articles/linux-server-setup/" class="blog-card blog-card--lead">
             <div class="blog-card-media">
               <span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>
               <img src="articles/linux-server-setup/cover.webp" alt="Linux Server Setup &amp; Deployment Guide" loading="lazy" decoding="async">
@@ -456,42 +471,52 @@
             </div>
           </a>
 
-          <a href="articles/chrome-extensions/" class="blog-card">
-            <div class="blog-card-media">
-              <img src="articles/chrome-extensions/cover.jpg" alt="2026 Chrome Browser Extensions Guide" loading="lazy" decoding="async">
-            </div>
-            <div class="blog-card-body">
-              <div class="blog-card-meta">
-                <span>TOOLS · ZH</span>
-                <span>4 MIN READ</span>
+          <div class="notes-index-list">
+            <a href="articles/chrome-extensions/" class="note-row">
+              <div class="note-row-thumb">
+                <img src="articles/chrome-extensions/cover.jpg" alt="2026 Chrome Browser Extensions Guide" loading="lazy" decoding="async">
               </div>
-              <h3>2026 Chrome Browser Extensions Guide</h3>
-              <p>Seven essential extensions for everyday efficiency: AdGuard, Immersive Translate, YouTube Auto HD, Dark Reader, and more.</p>
-              <div class="blog-card-footer">
-                <span>Read Guide</span>
-                <i class="fa-solid fa-arrow-right"></i>
+              <div class="note-row-copy">
+                <div class="note-row-meta">
+                  <span>TOOLS · ZH</span>
+                  <span>4 MIN READ</span>
+                </div>
+                <h3>2026 Chrome Browser Extensions Guide</h3>
+                <p>Seven essential extensions for everyday efficiency: AdGuard, Immersive Translate, YouTube Auto HD, Auto Refresh, Save to Notion, Dark Reader, and QR utilities.</p>
               </div>
-            </div>
-          </a>
+              <span class="note-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
 
-          <a href="articles/hiddify-vpn/" class="blog-card">
-            <div class="blog-card-media">
-              <img src="articles/hiddify-vpn/cover.webp" alt="Hiddify Multi-Platform VPN Client Guide" loading="lazy" decoding="async">
-            </div>
-            <div class="blog-card-body">
-              <div class="blog-card-meta">
-                <span>NETWORK · ZH</span>
-                <span>6 MIN READ</span>
+            <a href="articles/hiddify-vpn/" class="note-row">
+              <div class="note-row-thumb">
+                <img src="articles/hiddify-vpn/cover.webp" alt="Hiddify Multi-Platform VPN Client Guide" loading="lazy" decoding="async">
               </div>
-              <h3>Hiddify Multi-Platform VPN Client Guide</h3>
-              <p>Cross-platform client comparison, direct releases for Hiddify, V2rayN, and Shadowrocket, plus iOS LAN split-tunneling setup.</p>
-              <div class="blog-card-footer">
-                <span>Read Guide</span>
-                <i class="fa-solid fa-arrow-right"></i>
+              <div class="note-row-copy">
+                <div class="note-row-meta">
+                  <span>NETWORK · ZH</span>
+                  <span>6 MIN READ</span>
+                </div>
+                <h3>Hiddify Multi-Platform VPN Client Guide</h3>
+                <p>Cross-platform guide for Hiddify, V2rayN, Sing-box, and Shadowrocket downloads with iOS LAN split-tunneling.</p>
               </div>
-            </div>
-          </a>
+              <span class="note-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
 
+            <a href="articles/ipv6-nat64-guide/" class="note-row">
+              <div class="note-row-thumb">
+                <img src="articles/ipv6-nat64-guide/cover.webp" alt="Accessing IPv4 from an IPv6-Only VPS" loading="lazy" decoding="async">
+              </div>
+              <div class="note-row-copy">
+                <div class="note-row-meta">
+                  <span>NETWORK · ZH</span>
+                  <span>8 MIN READ</span>
+                </div>
+                <h3>Accessing IPv4 from an IPv6-Only VPS</h3>
+                <p>Understand DNS64 and NAT64 routing, distinguish single-stack vs. dual-stack hosts, and verify rollback paths.</p>
+              </div>
+              <span class="note-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -932,18 +957,18 @@
     <!-- Section 06: Contact (Apple Minimalist) -->
     <section class="section-block" id="contact">
       <div class="wrap">
-        <div class="contact-box" data-reveal="up">
+        <div class="contact-box contact-box--editorial" data-reveal="up">
           <div class="contact-copy">
-            <span class="kicker">06 / GET IN TOUCH</span>
-            <h2>Let’s make something meaningful.</h2>
-            <p>Available for commercial video directing, AI workflow consulting, independent digital product development, or technical collaboration.</p>
             <div class="contact-live-status">
               <span class="live-pulse-dot" aria-hidden="true"></span>
-              <span>Available for select commissions &amp; collaborations</span>
+              <span>Available for select commissions · 2026</span>
             </div>
+            <span class="kicker">06 / GET IN TOUCH</span>
+            <h2>Let’s build something worth watching.</h2>
+            <p>Commercial film directing, generative AI workflows, bespoke web utilities, and technical collaboration.</p>
           </div>
 
-          <div class="contact-social-pane">
+          <div class="contact-social-pane contact-social-grid">
             <a href="https://github.com/wangwenzhiwwz" target="_blank" rel="noopener noreferrer" class="social-pill">
               <span class="social-pill-main">
                 <span class="social-pill-glyph"><i class="fa-brands fa-github"></i></span>
