@@ -18,6 +18,11 @@ function checkSeoAndPerf(p, rawHtml) {
     if (!/<link\s+rel=["']canonical["']\s+href=["']https:\/\/wwz\.im\//i.test(rawHtml)) errors.push(`${p}: missing canonical URL`);
     if (!/<meta\s+property=["']og:title["']/i.test(rawHtml)) errors.push(`${p}: missing og:title`);
     if (!/<meta\s+property=["']og:description["']/i.test(rawHtml)) errors.push(`${p}: missing og:description`);
+    if (!/<meta\s+property=["']og:image["']/i.test(rawHtml)) errors.push(`${p}: missing og:image`);
+  }
+  const scriptSrcs = [...rawHtml.matchAll(/<script\b[^>]*src=["']([^"']+)["']/gi)].map(m => m[1].split('?')[0].replace(/^(?:\.\/|\.\.\/|\/)+/, ''));
+  for (const s of new Set(scriptSrcs)) {
+    if (scriptSrcs.filter(x => x === s).length > 1) errors.push(`${p}: duplicate script src "${s}"`);
   }
   if (/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome/i.test(rawHtml)) {
     errors.push(`${p}: contains legacy render-blocking Font Awesome CDN link`);
@@ -120,6 +125,32 @@ const siteSystemCss = readFileSync(resolve(root, 'css/site-system.css'), 'utf8')
 if (/@import\s+url\(/i.test(siteSystemCss)) {
   errors.push('css/site-system.css: contains @import waterfall; run npm run sync');
 }
+
+// Check data/works.json and data/works-data.js stay in sync
+const worksDataCtx = { window: {} };
+runInNewContext(readFileSync(resolve(root, 'data/works-data.js'), 'utf8'), worksDataCtx);
+if (JSON.stringify(works) !== JSON.stringify(worksDataCtx.window.WWZ_WORKS)) {
+  errors.push('data/works-data.js is out of sync with data/works.json');
+}
+
+// Check all referenced fa-* icons exist in inline SVG_ICONS dictionary
+const siteShellJs = readFileSync(resolve(root, 'js/site-shell.js'), 'utf8');
+const iconBlock = siteShellJs.match(/const SVG_ICONS = \{([\s\S]*?)\n  \};/);
+const definedIcons = new Set(iconBlock ? [...iconBlock[1].matchAll(/'(fa-[a-z0-9-]+)'\s*:/g)].map(m => m[1]) : []);
+const ignoreIcons = new Set(['fa-solid', 'fa-regular', 'fa-brands', 'fa-light', 'fa-thin', 'fa-duotone', 'fa-2x', 'fa-lg', 'fa-sm', 'fa-xs', 'fa-fw', 'fa-spin', 'fa-pulse']);
+function checkIconsInDir(dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+    const p = resolve(dir, e.name);
+    if (e.isDirectory()) { checkIconsInDir(p); continue; }
+    if (!/\.html$/.test(p)) continue;
+    const text = readFileSync(p, 'utf8');
+    for (const m of text.matchAll(/\bfa-[a-z0-9-]+\b/g)) {
+      if (!ignoreIcons.has(m[0]) && !definedIcons.has(m[0])) errors.push(`${p}: missing inline SVG icon "${m[0]}" in js/site-shell.js`);
+    }
+  }
+}
+checkIconsInDir(root);
 
 // Check sitemap.xml & rss.xml completeness
 for (const feedFile of ['sitemap.xml', 'rss.xml']) {

@@ -31,11 +31,13 @@
 <meta property="og:title" content="Now · Current Focus &amp; Ongoing Work | WWZ.iM">
 <meta property="og:description" content="A living snapshot of Wang Wenzhi's current focus across commercial video, AI workflows, and infrastructure.">
 <meta property="og:url" content="https://wwz.im/now.html">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="css/site-system.css">
-<script src="js/site-theme.js" defer></script>
-<script src="data/site-content.js" defer></script>
-<script src="js/site-shell.js" defer></script>
+<meta property="og:image" content="https://wwz.im/images/videos/armor-34-pro.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wwz.im/images/videos/armor-34-pro.jpg">
+<link rel="stylesheet" href="css/site-system.css?v=445a83dd">
+<script src="js/site-theme.js?v=6734db54" defer></script>
+<script src="data/site-content.js?v=3955bc71" defer></script>
+<script src="js/site-shell.js?v=85f498ff" defer></script>
 <style>
 :root{--now-bg:var(--bg);--now-ink:var(--ink);--now-muted:var(--ink-secondary);--now-line:var(--line);--now-card:var(--surface)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
@@ -55,7 +57,7 @@ h1{max-width:850px;margin:18px 0;font-size:var(--text-display,clamp(2rem,4.2vw,3
 @media(max-width:700px){.now-wrap{width:calc(100% - 32px);padding:80px 0 72px}.focus-item{grid-template-columns:1fr;gap:10px}.focus-item a{justify-self:start}.now-foot{flex-direction:column}}
 </style>
 </head>
-<body data-content-root="" data-active-page="blog">
+<body data-content-root="" data-active-page="now">
 <a class="skip" href="#page-content">Skip to content</a>
 <main class="now-wrap" id="page-content">
   <div class="eyebrow">A living snapshot · WWZ.iM</div>
@@ -107,9 +109,9 @@ h1{max-width:850px;margin:18px 0;font-size:var(--text-display,clamp(2rem,4.2vw,3
   <aside class="note">This page is an editorial snapshot, not a real-time project tracker. Project delivery status, experiment results and exact completion dates should be confirmed in their linked records before being presented as completed work.</aside>
   <footer class="now-foot"><span>WWZ.iM · Now</span><a href="/about.html">About Wang Wenzhi ↗</a></footer>
 </main>
-<script src="js/site-shell.js"></script>
 <script>
 (async () => {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const intro = document.getElementById('nowIntro');
   const updated = document.getElementById('updated');
   const list = document.getElementById('focusList');
@@ -123,12 +125,12 @@ h1{max-width:850px;margin:18px 0;font-size:var(--text-display,clamp(2rem,4.2vw,3
     if (items.length) {
       list.innerHTML = items.map(item => `
         <article class="focus-item">
-          <small>${item.category || 'FOCUS'}</small>
+          <small>${esc(item.category || 'FOCUS')}</small>
           <div>
-            <h2>${item.title}</h2>
-            <p>${item.summary}</p>
+            <h2>${esc(item.title)}</h2>
+            <p>${esc(item.summary)}</p>
           </div>
-          <a href="${item.href}">Explore ↗</a>
+          <a href="${esc(item.href)}">Explore ↗</a>
         </article>
       `).join('');
     }

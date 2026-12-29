@@ -30,9 +30,11 @@
   <meta property="og:title" content="AI Lab · ComfyUI &amp; AI Video Workflows | WWZ.iM">
   <meta property="og:description" content="Practical AI video workflow notes: ComfyUI, image-to-video, product consistency, and SeedVR2 enhancement.">
   <meta property="og:url" content="https://wwz.im/lab/">
-  <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../css/site-system.css">
-  <script src="../js/site-theme.js" defer></script>
+  <meta property="og:image" content="https://wwz.im/images/videos/armor-34-pro.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wwz.im/images/videos/armor-34-pro.jpg">
+  <link rel="stylesheet" href="../css/site-system.css?v=445a83dd">
+  <script src="../js/site-theme.js?v=6734db54" defer></script>
 </head>
 <body data-content-root="../" data-active-page="lab">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -202,9 +204,10 @@ Rollback / last known-good workflow:</code><button class="copy-btn" type="button
     </footer>
   </main>
 
-  <script src="../js/site-shell.js"></script>
+  <script src="../js/site-shell.js?v=85f498ff" defer></script>
   <script>
   (async () => {
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const root = document.getElementById('experiments');
     try {
       const response = await fetch('../data/experiments.json', {cache:'no-cache'});
@@ -212,15 +215,15 @@ Rollback / last known-good workflow:</code><button class="copy-btn" type="button
       const items = await response.json();
       if (!Array.isArray(items) || !items.length) return;
       root.innerHTML = items.map(item => `
-        <a class="resource" href="../${item.href.replace(/^\//, '')}">
+        <a class="resource" href="../${esc(String(item.href || '').replace(/^\//, ''))}">
           <i class="fa-solid fa-flask-vial fa-2x"></i>
           <div>
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span class="editorial-badge">${item.category}</span>
-              <span style="font-size:0.75rem;color:var(--ink-secondary);">${item.status}</span>
+              <span class="editorial-badge">${esc(item.category)}</span>
+              <span style="font-size:0.75rem;color:var(--ink-secondary);">${esc(item.status)}</span>
             </div>
-            <strong>${item.title}</strong>
-            <div>${item.summary}</div>
+            <strong>${esc(item.title)}</strong>
+            <div>${esc(item.summary)}</div>
           </div>
         </a>
       `).join('');

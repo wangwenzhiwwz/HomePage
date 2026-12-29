@@ -734,10 +734,10 @@ main.main-content,
   max-height: calc(100dvh - 88px);
   z-index: 998;
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: blur(34px) saturate(195%);
-  backdrop-filter: blur(34px) saturate(195%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   padding: 16px 16px 18px;
   display: flex;
   flex-direction: column;
@@ -754,8 +754,8 @@ main.main-content,
 }
 
 :root[data-theme="dark"] .apple-mobile-drawer {
-  background: rgba(20, 20, 25, 0.82);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(18, 18, 22, 0.94);
+  border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 26px 60px -10px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
