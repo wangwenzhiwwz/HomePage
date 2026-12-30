@@ -261,6 +261,272 @@
   opacity: 0.7;
 }
 
+/* Hero Interactive Showreel CTA Row */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(20px, 2.8vh, 28px);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: qj-fadeup 1.1s cubic-bezier(0.19, 1, 0.22, 1) 0.34s forwards;
+}
+
+.hero-reel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ink-inverted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), opacity 0.24s ease;
+}
+
+.hero-reel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="dark"] .hero-reel-btn {
+  box-shadow: 0 14px 32px -10px rgba(255, 255, 255, 0.16);
+}
+
+.hero-reel-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--ink-inverted);
+  font-size: 0.68rem;
+  transition: transform 0.24s var(--ease);
+}
+
+:root[data-theme="dark"] .hero-reel-play {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.hero-reel-btn:hover .hero-reel-play {
+  transform: scale(1.08);
+}
+
+.hero-reel-tag {
+  font-family: "JetBrains Mono", Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.72;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+
+.hero-apps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.875rem;
+  font-weight: 560;
+  color: var(--ink);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.hero-apps-link:hover {
+  transform: translateY(-2px);
+  background: var(--glass-surface-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-apps-link .wwz-ico,
+.hero-apps-link i {
+  font-size: 0.8em;
+  transition: transform 0.22s var(--ease);
+}
+
+.hero-apps-link:hover .wwz-ico,
+.hero-apps-link:hover i {
+  transform: translateY(2px);
+}
+
+/* Right-Edge Floating Section Chapter Rail (Desktop >= 1360px) */
+.section-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 1460px) {
+  .section-rail {
+    display: flex;
+  }
+}
+
+.rail-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-tertiary);
+  opacity: 0.55;
+  transition: transform 0.24s var(--ease), background-color 0.24s var(--ease), opacity 0.24s var(--ease);
+}
+
+.rail-dot:hover,
+.rail-dot.is-active {
+  opacity: 1;
+  background: var(--ink);
+  transform: scale(1.45);
+}
+
+.rail-dot span {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ink-inverted);
+  font-family: "JetBrains Mono", Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.rail-dot:hover span {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Tool Card Mini Visual Specimens (RMB & VPS Row 2 Bento) */
+.tool-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--line);
+  font-family: "JetBrains Mono", Menlo, monospace;
+  font-size: 0.72rem;
+}
+
+.tool-specimen--rmb .spec-num {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tool-specimen--rmb .spec-arrow {
+  color: var(--ink-tertiary);
+}
+
+.tool-specimen--rmb .spec-cn {
+  color: rgb(var(--tool-rgb));
+  font-family: Inter, -apple-system, "PingFang SC", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tool-specimen--vps .spec-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  flex: 1 1 auto;
+}
+
+.tool-specimen--vps .spec-bars span {
+  flex: 1 1 0;
+  max-width: 10px;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(16, 185, 129, 0.75);
+}
+
+.tool-specimen--vps .spec-bars span:nth-child(7),
+.tool-specimen--vps .spec-bars span:nth-child(14) {
+  height: 68%;
+  background: rgba(245, 158, 11, 0.78);
+}
+
+.tool-specimen--vps .spec-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #10b981;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tool-specimen--vps .spec-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: wwz-sync-breathe 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .hero-cta-row {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .tool-specimen {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-row {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Interactive Cursor Glow for Tool Cards, Note Rows & Contact Pills */
+.tool-card::before {
+  background:
+    radial-gradient(260px circle at var(--mx, 12%) var(--my, 10%), rgba(var(--tool-rgb), 0.14), transparent 70%);
+}
+
 @keyframes qj-fadeup {
   to {
     opacity: 1;

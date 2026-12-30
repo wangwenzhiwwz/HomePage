@@ -37,6 +37,7 @@
 
   // Pure Inline SVG Icon Dictionary (1.85px stroke icons + minimal brand marks)
   const SVG_ICONS = {
+    'fa-arrow-down': '<path d="M12 5v14m0 0l7-7m-7 7l-7-7"/>',
     'fa-arrow-left': '<path d="M19 12H5m0 0l7 7m-7-7l7-7"/>',
     'fa-arrow-right': '<path d="M5 12h14m0 0l-7-7m7 7l-7 7"/>',
     'fa-arrow-up': '<path d="M12 19V5m0 0l-7 7m7-7l7 7"/>',
@@ -416,33 +417,89 @@
 
   // Interactive 3D Tilt & Dynamic Specular Spotlight Effect
   const initInteractiveSpecular = () => {
-    const cards = document.querySelectorAll('.bento-card, .bento-hero-film, .film-card, .interactive-card');
-    cards.forEach(card => {
+    const tiltCards = document.querySelectorAll('.bento-card, .bento-hero-film, .film-card, .interactive-card');
+    const glowOnlyCards = document.querySelectorAll('.tool-card, .note-row, .work-tile, .social-pill');
+    const bindPointer = (card, allowTilt) => {
       if (card.dataset.specularBound) return;
       card.dataset.specularBound = 'true';
 
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
         card.style.setProperty('--mx', `${x}px`);
         card.style.setProperty('--my', `${y}px`);
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -3;
-        const rotateY = ((x - centerX) / centerX) * 3;
-        card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+        if (allowTilt) {
+          const isLarge = rect.width > 560;
+          const strength = isLarge ? 1.2 : 2.6;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -strength;
+          const rotateY = ((x - centerX) / centerX) * strength;
+          card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+        }
       });
 
       card.addEventListener('mouseleave', () => {
         card.style.removeProperty('--mx');
         card.style.removeProperty('--my');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
+        if (allowTilt) {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        }
       });
-    });
+    };
+    tiltCards.forEach(c => bindPointer(c, true));
+    glowOnlyCards.forEach(c => bindPointer(c, false));
+  };
+
+  let sectionRailObserver = null;
+  const initSectionRail = () => {
+    const rail = document.getElementById('sectionRail');
+    if (!rail) return;
+    if (sectionRailObserver) {
+      sectionRailObserver.disconnect();
+      sectionRailObserver = null;
+    }
+    const isHome = document.body?.dataset?.activePage === 'home';
+    rail.style.display = isHome ? '' : 'none';
+    if (!isHome) return;
+
+    const links = [...rail.querySelectorAll('.rail-dot')];
+    const sections = links.map(a => document.getElementById(a.dataset.railTarget)).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const setActive = (id) => {
+      links.forEach(a => a.classList.toggle('is-active', a.dataset.railTarget === id));
+    };
+
+    sectionRailObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]?.target?.id) setActive(visible[0].target.id);
+    }, { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] });
+
+    sections.forEach(sec => sectionRailObserver.observe(sec));
+
+    // Gentle scroll parallax for hero ambient spheres
+    const spheres = document.querySelector('.hero-spheres');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (spheres && !prefersReduced && !spheres.dataset.parallaxBound) {
+      spheres.dataset.parallaxBound = 'true';
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY || 0, 900);
+          spheres.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
   };
 
   let activeHeroCleanup = null;
@@ -1405,6 +1462,7 @@
     initAboutSlider();
     initInteractiveSpecular();
     initHeroKinetic();
+    initSectionRail();
 
     // 5. Works Gallery Initializer
     if (window.WWZWorksInit && typeof window.WWZWorksInit === 'function') {

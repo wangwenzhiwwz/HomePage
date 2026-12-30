@@ -39,12 +39,12 @@
   <!-- Video Preconnects & Design System -->
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=219020a3">
+  <link rel="stylesheet" href="css/site-system.css?v=50235d9f">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
   <script src="data/works-data.js?v=afdcc79f" defer></script>
-  <script src="js/site-shell.js?v=72b0e4db" defer></script>
+  <script src="js/site-shell.js?v=d18f0ba9" defer></script>
 </head>
 <body data-active-page="home">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -82,6 +82,15 @@
                   <span>AI Workflows</span>
                   <span>Systems</span>
                 </span>
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="hero-reel-btn js-video" data-video="https://player.vimeo.com/video/1149403074" data-img="images/videos/rugone-xever-7.jpg" aria-label="Play featured showreel RugOne Xever 7">
+                  <span class="hero-reel-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                  <span>Watch Showreel</span>
+                  <span class="hero-reel-tag">2024</span>
+                </button>
+                <a href="#apps" class="hero-apps-link">Explore Apps <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
               </div>
             </div>
 
@@ -926,6 +935,11 @@
               <span class="badge">UTILITY</span>
             </div>
             <p>Convert numeric currency amounts into standard Chinese financial wording.</p>
+            <div class="tool-specimen tool-specimen--rmb" aria-hidden="true">
+              <span class="spec-num">¥ 1,280.50</span>
+              <span class="spec-arrow">→</span>
+              <span class="spec-cn">壹仟贰佰捌拾元伍角</span>
+            </div>
             <div class="tool-card-foot">
               <span class="tool-spec">CNY Capital</span>
               <span class="tool-card-link">Launch App <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -944,6 +958,12 @@
               <span class="badge">MONITOR</span>
             </div>
             <p>Consolidated dashboard for server uptime, network latency, and node health.</p>
+            <div class="tool-specimen tool-specimen--vps" aria-hidden="true">
+              <div class="spec-bars">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="spec-status"><i></i>Monitoring</span>
+            </div>
             <div class="tool-card-foot">
               <span class="tool-spec">Live Uptime</span>
               <span class="tool-card-link">Launch App <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -1065,6 +1085,17 @@
     </footer>
 
   </main>
+
+  <!-- Floating Chapter Rail (Desktop >= 1360px) -->
+  <nav class="section-rail" id="sectionRail" aria-label="Page sections">
+    <a href="#home" class="rail-dot is-active" data-rail-target="home" aria-label="Intro"><span>00 · Intro</span></a>
+    <a href="#films" class="rail-dot" data-rail-target="films" aria-label="Films"><span>01 · Films</span></a>
+    <a href="#works" class="rail-dot" data-rail-target="works" aria-label="Works"><span>02 · Works</span></a>
+    <a href="#notes" class="rail-dot" data-rail-target="notes" aria-label="Notes"><span>03 · Notes</span></a>
+    <a href="#apps" class="rail-dot" data-rail-target="apps" aria-label="Apps"><span>04 · Apps</span></a>
+    <a href="#tools" class="rail-dot" data-rail-target="tools" aria-label="Tools"><span>05 · Tools</span></a>
+    <a href="#contact" class="rail-dot" data-rail-target="contact" aria-label="Contact"><span>06 · Contact</span></a>
+  </nav>
 
   <!-- Video Player Modal Dialog -->
   <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video Player">
