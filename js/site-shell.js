@@ -314,6 +314,7 @@
       closeDrawerFn = closeDrawer;
 
       const openDrawer = () => {
+        header.classList.remove('is-nav-hidden');
         mobileDrawer.classList.add('is-open');
         menuToggle.classList.add('is-active');
         menuToggle.setAttribute('aria-expanded', 'true');
@@ -354,8 +355,25 @@
     if (!header.dataset.scrollBound) {
       header.dataset.scrollBound = 'true';
       let ticking = false;
+      let lastScrollY = window.scrollY || 0;
       const updateHeaderScroll = () => {
-        header.classList.toggle('is-scrolled', window.scrollY > 20);
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const currentY = Math.min(Math.max(0, window.scrollY || 0), maxScroll);
+        header.classList.toggle('is-scrolled', currentY > 20);
+
+        const isMobile = window.innerWidth <= 768;
+        const drawerOpen = header.querySelector('#appleMobileDrawer')?.classList.contains('is-open');
+        if (!isMobile || drawerOpen || currentY < 96) {
+          header.classList.remove('is-nav-hidden');
+        } else {
+          const delta = currentY - lastScrollY;
+          if (delta > 8) {
+            header.classList.add('is-nav-hidden');
+          } else if (delta < -6) {
+            header.classList.remove('is-nav-hidden');
+          }
+        }
+        lastScrollY = currentY;
         ticking = false;
       };
       window.addEventListener('scroll', () => {
@@ -363,6 +381,9 @@
           requestAnimationFrame(updateHeaderScroll);
           ticking = true;
         }
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) header.classList.remove('is-nav-hidden');
       }, { passive: true });
       updateHeaderScroll();
     }
