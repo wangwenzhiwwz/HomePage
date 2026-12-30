@@ -697,11 +697,11 @@
 @media (max-width: 768px) {
   .project-detail-main {
     width: min(100% - 32px, 1080px);
-    padding: calc(70px + env(safe-area-inset-top)) 0 64px;
+    padding: calc(64px + env(safe-area-inset-top)) 0 28px;
   }
   .projects-main {
     width: min(100% - 32px, 1160px);
-    padding: calc(70px + env(safe-area-inset-top)) 0 64px;
+    padding: calc(64px + env(safe-area-inset-top)) 0 28px;
   }
   .page .foot {
     width: min(100% - 32px, 1080px);
