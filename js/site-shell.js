@@ -260,9 +260,37 @@
 
   window.WWZShellSyncTheme = () => updateThemeIcons(false);
 
-  const updateNavRelativePaths = (header) => {
+  const TAB_ORDER = ['home', 'videos', 'works', 'blog', 'about'];
+
+  const buildTabBarHTML = (activeKey) => {
     const root = getRoot();
-    const img = header.querySelector('.apple-brand img');
+    const items = [
+      { key: 'home', href: `${root}index.html`, label: 'Home', icon: 'fa-house' },
+      { key: 'videos', href: `${root}videos/`, label: 'Videos', icon: 'fa-film' },
+      { key: 'works', href: `${root}works.html`, label: 'Works', icon: 'fa-icons' },
+      { key: 'blog', href: `${root}blog.html`, label: 'Blog', icon: 'fa-book-open' },
+      { key: 'about', href: `${root}about.html`, label: 'About', icon: 'fa-user' }
+    ];
+    const activeIndex = Math.max(0, TAB_ORDER.indexOf(activeKey));
+    const hasMatch = TAB_ORDER.includes(activeKey);
+    return `
+      <div class="ios-tabbar-track${hasMatch ? '' : ' is-unmatched'}" style="--active-tab-index: ${activeIndex};">
+        <span class="ios-tabbar-indicator" aria-hidden="true"></span>
+        ${items.map(item => {
+          const isActive = activeKey === item.key;
+          return `
+            <a href="${item.href}" class="ios-tab-item ${isActive ? 'active' : ''}" data-shell-nav="${item.key}" ${isActive ? 'aria-current="page"' : ''}>
+              <span class="ios-tab-icon" aria-hidden="true">${renderIconSVG(item.icon)}</span>
+              <span class="ios-tab-label">${item.label}</span>
+            </a>`;
+        }).join('')}
+      </div>
+    `;
+  };
+
+  const updateNavRelativePaths = (scope = document) => {
+    const root = getRoot();
+    const img = scope.querySelector('.apple-brand img');
     if (img) img.setAttribute('src', `${root}favicon.png`);
     const routeMap = {
       home: `${root}index.html`,
@@ -271,7 +299,7 @@
       blog: `${root}blog.html`,
       about: `${root}about.html`
     };
-    header.querySelectorAll('[data-shell-nav]').forEach(link => {
+    scope.querySelectorAll('[data-shell-nav]').forEach(link => {
       const target = routeMap[link.dataset.shellNav];
       if (target) link.setAttribute('href', target);
     });
@@ -282,6 +310,7 @@
   const mountNav = () => {
     ensureProgressBar();
     let header = document.getElementById('wwz-header');
+    let tabbar = document.getElementById('wwz-tabbar');
     const pageKey = document.body.dataset.activePage || getRouteKey(location.pathname);
     const activeKey = (pageKey === 'lab' || pageKey === 'article' || pageKey === 'topic') ? 'blog' : pageKey;
 
@@ -296,6 +325,31 @@
       updateNavRelativePaths(header);
       updateActiveNavLinks(activeKey);
       updateThemeIcons(false);
+    }
+
+    if (!tabbar) {
+      tabbar = document.createElement('nav');
+      tabbar.id = 'wwz-tabbar';
+      tabbar.className = 'ios-tabbar';
+      tabbar.setAttribute('aria-label', 'Mobile navigation');
+      tabbar.innerHTML = buildTabBarHTML(activeKey);
+      document.body.appendChild(tabbar);
+    } else {
+      updateNavRelativePaths(tabbar);
+      updateActiveNavLinks(activeKey);
+    }
+
+    if (!tabbar.dataset.bound) {
+      tabbar.dataset.bound = 'true';
+      tabbar.addEventListener('click', (e) => {
+        const link = e.target.closest('.ios-tab-item');
+        if (!link) return;
+        if (link.classList.contains('active') && window.scrollY > 80) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, true);
     }
 
     const menuToggle = header.querySelector('#appleMenuToggle');
@@ -314,7 +368,6 @@
       closeDrawerFn = closeDrawer;
 
       const openDrawer = () => {
-        header.classList.remove('is-nav-hidden');
         mobileDrawer.classList.add('is-open');
         menuToggle.classList.add('is-active');
         menuToggle.setAttribute('aria-expanded', 'true');
@@ -346,7 +399,7 @@
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 768 && mobileDrawer.classList.contains('is-open')) {
+        if (mobileDrawer.classList.contains('is-open')) {
           closeDrawer();
         }
       });
@@ -355,25 +408,11 @@
     if (!header.dataset.scrollBound) {
       header.dataset.scrollBound = 'true';
       let ticking = false;
-      let lastScrollY = window.scrollY || 0;
       const updateHeaderScroll = () => {
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const currentY = Math.min(Math.max(0, window.scrollY || 0), maxScroll);
+        const currentY = Math.max(0, window.scrollY || 0);
         header.classList.toggle('is-scrolled', currentY > 20);
-
-        const isMobile = window.innerWidth <= 768;
-        const drawerOpen = header.querySelector('#appleMobileDrawer')?.classList.contains('is-open');
-        if (!isMobile || drawerOpen || currentY < 96) {
-          header.classList.remove('is-nav-hidden');
-        } else {
-          const delta = currentY - lastScrollY;
-          if (delta > 8) {
-            header.classList.add('is-nav-hidden');
-          } else if (delta < -6) {
-            header.classList.remove('is-nav-hidden');
-          }
-        }
-        lastScrollY = currentY;
+        const tb = document.getElementById('wwz-tabbar');
+        if (tb) tb.classList.toggle('is-scrolled', currentY > 24);
         ticking = false;
       };
       window.addEventListener('scroll', () => {
@@ -381,9 +420,6 @@
           requestAnimationFrame(updateHeaderScroll);
           ticking = true;
         }
-      }, { passive: true });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) header.classList.remove('is-nav-hidden');
       }, { passive: true });
       updateHeaderScroll();
     }
@@ -434,6 +470,12 @@
       if (match) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    const track = document.querySelector('#wwz-tabbar .ios-tabbar-track');
+    if (track) {
+      const idx = TAB_ORDER.indexOf(activeKey);
+      track.classList.toggle('is-unmatched', idx === -1);
+      if (idx >= 0) track.style.setProperty('--active-tab-index', String(idx));
+    }
   };
 
   // Interactive 3D Tilt & Dynamic Specular Spotlight Effect

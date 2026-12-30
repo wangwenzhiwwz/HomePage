@@ -5318,6 +5318,13 @@ pre code {
   pointer-events: auto;
 }
 
+@media (max-width: 768px) {
+  .mobile-fab {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
+}
+
 /* ==========================================================================
    9. Redesigned About Studio Architecture & Sliding Animations
    ========================================================================== */
