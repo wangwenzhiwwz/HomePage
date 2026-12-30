@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wwz.im/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
-  <url><loc>https://wwz.im/videos/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wwz.im/works.html</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wwz.im/blog.html</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wwz.im/about.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/now.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wwz.im/lab/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/topics/ai-comfyui/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/adobe/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/linux-server-setup/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wwz.im/articles/chrome-extensions/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/hiddify-vpn/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/ipv6-nat64-guide/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/3x-ui/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/hysteria-2/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/articles/be6500-ssh/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wwz.im/projects/app/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wwz.im/projects/ip/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wwz.im/projects/rmb/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wwz.im/projects/sub/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://wwz.im/projects/vps/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/videos/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wwz.im/works.html</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wwz.im/blog.html</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wwz.im/about.html</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/now.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/lab/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/topics/ai-comfyui/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/adobe/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/linux-server-setup/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wwz.im/articles/chrome-extensions/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/hiddify-vpn/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/ipv6-nat64-guide/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/3x-ui/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/hysteria-2/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/articles/be6500-ssh/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wwz.im/projects/app/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/projects/ip/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/projects/rmb/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/projects/sub/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://wwz.im/projects/vps/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
 </urlset>
