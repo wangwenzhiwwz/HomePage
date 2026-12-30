@@ -19,7 +19,7 @@
   color-scheme: light;
 
   /* Neutral Apple Palette - Light Mode */
-  --bg: #f5f5f3;
+  --bg: #f7f7f5;
   --bg-secondary: rgba(0, 0, 0, 0.035);
   --bg-tertiary: rgba(0, 0, 0, 0.055);
   --surface: rgba(255, 255, 255, 0.68);
@@ -27,23 +27,33 @@
   --surface-hover: rgba(255, 255, 255, 0.88);
   --surface-active: rgba(255, 255, 255, 0.94);
 
-  /* Neutral Apple Typography */
+  /* Neutral Apple Typography (Unified Zinc Scale) */
   --ink: #111111;
   --ink-inverted: #ffffff;
   --ink-secondary: #52525b;
-  --ink-tertiary: #8e8e93;
-  --ink-quaternary: #c7c7cc;
+  --ink-tertiary: #71717a;
+  --ink-quaternary: #a1a1aa;
 
   /* Soft Hairlines (Minimal Wireframes) */
   --line: rgba(0, 0, 0, 0.045);
   --line-subtle: rgba(0, 0, 0, 0.03);
   --line-strong: rgba(0, 0, 0, 0.1);
-  /* Soft Luminous Focus Ring (Zero Harsh Black Wireframe) */
-  --line-focus: rgba(99, 102, 241, 0.55);
+  /* Soft Luminous Focus Ring (Unified Studio Indigo) */
+  --line-focus: rgba(79, 70, 229, 0.55);
 
-  /* Monochrome Accents (Zero Blue) */
+  /* Unified Signature Brand Accent (Studio Indigo) */
+  --brand: #4f46e5;
+  --brand-end: #6366f1;
+  --brand-hover: #4338ca;
+  --brand-soft: rgba(79, 70, 229, 0.09);
+  --brand-glow: rgba(79, 70, 229, 0.42);
+  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+  --status-live: #10b981;
+
+  /* Monochrome Neutrals for Secondary Controls */
   --accent: #111111;
-  --accent-blue: #111111;
+  --accent-blue: var(--brand);
   --accent-pill: #111111;
   --accent-pill-text: #ffffff;
 
@@ -111,11 +121,21 @@
   --line: rgba(255, 255, 255, 0.065);
   --line-subtle: rgba(255, 255, 255, 0.04);
   --line-strong: rgba(255, 255, 255, 0.15);
-  --line-focus: rgba(165, 180, 252, 0.65);
+  --line-focus: rgba(129, 140, 248, 0.65);
 
-  /* Monochrome Accents (Zero Blue) */
+  /* Unified Signature Brand Accent (Studio Indigo) */
+  --brand: #6366f1;
+  --brand-end: #818cf8;
+  --brand-hover: #4f46e5;
+  --brand-soft: rgba(99, 102, 241, 0.14);
+  --brand-glow: rgba(99, 102, 241, 0.48);
+  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+  --status-live: #34d399;
+
+  /* Monochrome Neutrals for Secondary Controls */
   --accent: #ffffff;
-  --accent-blue: #ffffff;
+  --accent-blue: var(--brand);
   --accent-pill: #ffffff;
   --accent-pill-text: #000000;
 
@@ -178,7 +198,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Soft Ambient Studio Gradient Layer behind Frosted Surfaces */
+/* Soft Ambient Studio Gradient Layer behind Frosted Surfaces (Unified Neutral + Indigo Whisper) */
 body::before {
   content: "";
   position: fixed;
@@ -186,16 +206,16 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(64vw 48vh at 14% 6%, rgba(185, 196, 214, 0.24), transparent 70%),
-    radial-gradient(54vw 46vh at 88% 18%, rgba(212, 202, 188, 0.22), transparent 72%),
-    radial-gradient(60vw 50vh at 52% 88%, rgba(190, 206, 202, 0.16), transparent 72%);
+    radial-gradient(64vw 48vh at 16% 6%, rgba(79, 70, 229, 0.055), transparent 70%),
+    radial-gradient(54vw 46vh at 86% 18%, rgba(113, 113, 122, 0.075), transparent 72%),
+    radial-gradient(60vw 50vh at 50% 88%, rgba(99, 102, 241, 0.04), transparent 72%);
 }
 
 :root[data-theme="dark"] body::before {
   background:
-    radial-gradient(64vw 48vh at 14% 8%, rgba(92, 102, 130, 0.14), transparent 70%),
-    radial-gradient(54vw 46vh at 86% 22%, rgba(120, 108, 138, 0.11), transparent 72%),
-    radial-gradient(60vw 50vh at 50% 90%, rgba(72, 104, 98, 0.09), transparent 72%);
+    radial-gradient(64vw 48vh at 16% 8%, rgba(99, 102, 241, 0.11), transparent 70%),
+    radial-gradient(54vw 46vh at 86% 22%, rgba(124, 58, 237, 0.075), transparent 72%),
+    radial-gradient(60vw 50vh at 50% 90%, rgba(161, 161, 170, 0.04), transparent 72%);
 }
 
 /* Typography Hierarchy */
@@ -272,11 +292,11 @@ code, kbd, samp, pre {
 
 :focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.24);
 }
 
 :root[data-theme="dark"] :focus-visible {
-  box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.34);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.34);
 }
 
 /* Layout Container */
@@ -624,7 +644,7 @@ main.main-content,
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
+  background-color: var(--status-live);
   box-shadow: 0 0 0 2px var(--surface);
   opacity: 0;
   transform: scale(0.5);
@@ -1175,7 +1195,7 @@ body.drawer-locked {
     gap: 2.5px;
     height: 100%;
     border-radius: 9999px;
-    color: #6e6e73;
+    color: var(--ink-tertiary);
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
@@ -1256,23 +1276,23 @@ body.drawer-locked {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  background: var(--brand-gradient);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 24px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-  box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: var(--brand-gradient-hover);
+  box-shadow: 0 14px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-1.5px);
 }
 
 :root[data-theme="dark"] .btn-primary {
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+  background: var(--brand-gradient);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 26px -8px rgba(99, 102, 241, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-secondary {

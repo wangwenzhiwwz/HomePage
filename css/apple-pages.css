@@ -44,12 +44,12 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(circle at 40% 45%, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.04) 45%, transparent 72%);
+  background: radial-gradient(circle at 40% 45%, var(--brand-soft), transparent 72%);
   filter: blur(24px);
 }
 
 :root[data-theme="dark"] .qj-headline-block::before {
-  background: radial-gradient(circle at 40% 45%, rgba(168, 85, 247, 0.14), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+  background: radial-gradient(circle at 40% 45%, var(--brand-soft), transparent 72%);
 }
 
 /* Subtle Architectural Grid Overlay */
@@ -281,25 +281,25 @@
   padding: 7px 14px 7px 7px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 58%, #9333ea 100%);
+  background: var(--brand-gradient);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 650;
   letter-spacing: -0.01em;
-  box-shadow: 0 14px 30px -10px rgba(99, 102, 241, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 30px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   cursor: pointer;
   transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), filter 0.24s ease;
 }
 
 .hero-reel-btn:hover {
+  background: var(--brand-gradient-hover);
   transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow: 0 18px 36px -10px rgba(124, 58, 237, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  box-shadow: 0 18px 36px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 :root[data-theme="dark"] .hero-reel-btn {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 58%, #a855f7 100%);
-  box-shadow: 0 14px 34px -10px rgba(139, 92, 246, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: var(--brand-gradient);
+  box-shadow: 0 14px 34px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .hero-reel-play {
@@ -495,7 +495,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #10b981;
+  color: var(--status-live);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -504,7 +504,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--status-live);
   animation: wwz-sync-breathe 2.4s ease-in-out infinite;
 }
 
@@ -1572,7 +1572,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--status-live);
   flex-shrink: 0;
 }
 
@@ -1581,7 +1581,7 @@
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  border: 1.5px solid #10b981;
+  border: 1.5px solid var(--status-live);
   opacity: 0;
   animation: wwz-live-ring 2.2s ease-out infinite;
 }
@@ -1779,21 +1779,21 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: var(--brand-gradient);
   color: #ffffff;
   font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  box-shadow: 0 12px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
   transition: transform 0.24s var(--ease), filter 0.24s var(--ease), box-shadow 0.24s var(--ease);
 }
 
 .film-card--hero:hover .film-play-pill {
   transform: scale(1.05);
-  filter: brightness(1.08);
-  box-shadow: 0 16px 32px -8px rgba(124, 58, 237, 0.7);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 32px -8px var(--brand-glow);
 }
 
 .film-grid.film-bento .film-card--side .film-info {
@@ -3301,11 +3301,11 @@ html:has(.image-viewer[open]) {
   border-radius: 50%;
   margin-top: 6px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #a855f7, #f59e0b);
+  background: var(--brand-gradient);
 }
 
 .app-spotlight--mediastory .app-feature-dot {
-  background: #fbbf24;
+  background: var(--brand-gradient);
 }
 
 .app-spotlight-actions {
@@ -3316,34 +3316,21 @@ html:has(.image-viewer[open]) {
 }
 
 .app-spotlight--wboard .btn-primary,
-:root[data-theme="dark"] .app-spotlight--wboard .btn-primary {
-  background: linear-gradient(135deg, #6d28d9 0%, #a855f7 58%, #db2777 100%);
+:root[data-theme="dark"] .app-spotlight--wboard .btn-primary,
+.app-spotlight--mediastory .btn-primary,
+:root[data-theme="dark"] .app-spotlight--mediastory .btn-primary {
+  background: var(--brand-gradient);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 12px 28px -8px rgba(147, 51, 234, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 26px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .app-spotlight--wboard .btn-primary:hover,
-:root[data-theme="dark"] .app-spotlight--wboard .btn-primary:hover {
-  background: linear-gradient(135deg, #6d28d9 0%, #a855f7 58%, #db2777 100%);
-  filter: brightness(1.06);
-  box-shadow: 0 16px 34px -8px rgba(168, 85, 247, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.34);
-  transform: translateY(-1.5px);
-}
-
-.app-spotlight--mediastory .btn-primary,
-:root[data-theme="dark"] .app-spotlight--mediastory .btn-primary {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  color: #18181b;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
+:root[data-theme="dark"] .app-spotlight--wboard .btn-primary:hover,
 .app-spotlight--mediastory .btn-primary:hover,
 :root[data-theme="dark"] .app-spotlight--mediastory .btn-primary:hover {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  filter: brightness(1.04);
-  box-shadow: 0 16px 34px -8px rgba(245, 158, 11, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: var(--brand-gradient-hover);
+  box-shadow: 0 16px 32px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-1.5px);
 }
 
@@ -3365,17 +3352,17 @@ html:has(.image-viewer[open]) {
   --app-win-bd: rgba(255, 255, 255, 0.9);
   --app-win-shadow: 0 22px 50px -20px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04);
   --app-win-shadow-hover: 0 28px 60px -18px rgba(15, 23, 42, 0.2), 0 4px 14px rgba(15, 23, 42, 0.06);
-  --app-bar-bg: #f6f7f9;
-  --app-bar-bd: rgba(15, 23, 42, 0.07);
+  --app-bar-bg: #f4f4f5;
+  --app-bar-bd: rgba(0, 0, 0, 0.06);
   --app-win-fg: #18181b;
-  --app-pill-bg: rgba(15, 23, 42, 0.055);
-  --app-pill-bd: rgba(15, 23, 42, 0.09);
-  --app-pill-fg: #64748b;
+  --app-pill-bg: rgba(0, 0, 0, 0.045);
+  --app-pill-bd: rgba(0, 0, 0, 0.075);
+  --app-pill-fg: #71717a;
   --app-pill-on-bg: #ffffff;
-  --app-pill-on-fg: #111827;
+  --app-pill-on-fg: #111111;
 
-  --wb-canvas-bg: #f8f9fc;
-  --wb-dot-color: rgba(15, 23, 42, 0.13);
+  --wb-canvas-bg: #f7f7f5;
+  --wb-dot-color: rgba(0, 0, 0, 0.11);
   --wb-sync-fg: #059669;
   --wb-dock-bg: rgba(255, 255, 255, 0.9);
   --wb-dock-bd: rgba(15, 23, 42, 0.1);
@@ -5387,7 +5374,7 @@ pre code {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--status-live);
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
@@ -5539,7 +5526,7 @@ pre code {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1, #ec4899);
+  background: var(--brand-gradient);
 }
 
 @keyframes about-marquee-slide {
@@ -5578,9 +5565,9 @@ pre code {
   transition: opacity 0.3s ease;
 }
 
-.about-pillar-card[data-accent="coral"]::before { background: linear-gradient(90deg, #ff6b6b, #ffb86c); }
-.about-pillar-card[data-accent="indigo"]::before { background: linear-gradient(90deg, #6366f1, #38bdf8); }
-.about-pillar-card[data-accent="emerald"]::before { background: linear-gradient(90deg, #10b981, #14b8a6); }
+.about-pillar-card[data-accent="coral"]::before { background: var(--brand-gradient); opacity: 0.45; }
+.about-pillar-card[data-accent="indigo"]::before { background: var(--brand-gradient); opacity: 0.85; }
+.about-pillar-card[data-accent="emerald"]::before { background: var(--brand-gradient); opacity: 0.62; }
 
 .about-pillar-card:hover {
   transform: translateY(-4px);
@@ -5772,8 +5759,8 @@ pre code {
   left: 36px;
   right: 36px;
   height: 1px;
-  background: linear-gradient(90deg, #ff6b6b, #6366f1, #10b981, #f59e0b);
-  opacity: 0.35;
+  background: linear-gradient(90deg, transparent, var(--brand), var(--brand-end), transparent);
+  opacity: 0.42;
   z-index: 0;
 }
 
