@@ -120,10 +120,14 @@ for (const [from, to] of Object.entries(redirects)) {
   if (!sitesWorker.includes(from) && !sitesWorker.includes(routeKey)) errors.push('Missing in sites-worker.js: ' + from);
 }
 
-// Check CSS bundle has no @import waterfall
+// Check CSS bundle has no @import waterfall or broken calc() spacing
 const siteSystemCss = readFileSync(resolve(root, 'css/site-system.css'), 'utf8');
 if (/@import\s+url\(/i.test(siteSystemCss)) {
   errors.push('css/site-system.css: contains @import waterfall; run npm run sync');
+}
+const brokenCalcMatches = siteSystemCss.match(/calc\([^;{}]*[0-9a-zA-Z%)]\+[a-zA-Z0-9(][^;{}]*\)/g);
+if (brokenCalcMatches) {
+  errors.push(`css/site-system.css: invalid calc() missing spaces around '+': ${brokenCalcMatches.slice(0, 3).join(' | ')}`);
 }
 
 // Check data/works.json and data/works-data.js stay in sync

@@ -134,10 +134,11 @@ const cssParts = [
   'css/site-compat.css'
 ];
 
+// Note: keep spaces around `+` (and `-`) so CSS calc() expressions stay spec-valid!
 const minifyCss = (css) => css
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/\s+/g, ' ')
-  .replace(/\s*([{}:;,>+~])\s*/g, '$1')
+  .replace(/\s*([{}:;,>~])\s*/g, '$1')
   .replace(/;}/g, '}')
   .trim();
 
