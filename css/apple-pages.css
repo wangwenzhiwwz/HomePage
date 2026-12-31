@@ -68,8 +68,8 @@
 
 :root[data-theme="dark"] .qj-grid-overlay {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
 }
 
 /* 4 Ambient Floating Depth Spheres (Monochrome Studio) */
@@ -633,15 +633,15 @@
   fill: #141418;
 }
 
-:root[data-theme="dark"] .qj-stop-hair-shade { stop-color: #16161b; }
-:root[data-theme="dark"] .qj-stop-hair-mid { stop-color: #24242b; }
-:root[data-theme="dark"] .qj-stop-hair-light { stop-color: #32323a; }
+:root[data-theme="dark"] .qj-stop-hair-shade { stop-color: #1c1c22; }
+:root[data-theme="dark"] .qj-stop-hair-mid { stop-color: #2c2c35; }
+:root[data-theme="dark"] .qj-stop-hair-light { stop-color: #42424e; }
 
-:root[data-theme="dark"] .qj-stop-face-shade { stop-color: #121216; }
-:root[data-theme="dark"] .qj-stop-face-light { stop-color: #1d1d22; }
+:root[data-theme="dark"] .qj-stop-face-shade { stop-color: #16161c; }
+:root[data-theme="dark"] .qj-stop-face-light { stop-color: #2a2a33; }
 
-:root[data-theme="dark"] .qj-stop-tee-shade { stop-color: #121216; }
-:root[data-theme="dark"] .qj-stop-tee-light { stop-color: #1f1f25; }
+:root[data-theme="dark"] .qj-stop-tee-shade { stop-color: #18181f; }
+:root[data-theme="dark"] .qj-stop-tee-light { stop-color: #2e2e38; }
 
 :root[data-theme="dark"] .char-lens {
   fill: rgba(12, 12, 16, 0.55);
@@ -1198,6 +1198,11 @@
   font-weight: 650;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease);
+}
+
+:root[data-theme="dark"] .bento-play-pill {
+  background-color: rgba(245, 245, 247, 0.88);
+  color: #09090b;
 }
 
 .bento-hero-film:hover .bento-play-pill {
@@ -4809,6 +4814,12 @@ html:has(.image-viewer[open]) {
   background-color: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .editorial-brand-plate {
+  background-color: rgba(245, 245, 247, 0.92);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.72);
 }
 
 .editorial-brand-plate img {

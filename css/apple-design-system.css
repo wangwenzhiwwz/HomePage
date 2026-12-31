@@ -110,52 +110,52 @@
   --surface-hover: rgba(36, 36, 42, 0.82);
   --surface-active: rgba(44, 44, 52, 0.9);
 
-  /* Pure Neutral Inks */
-  --ink: #ffffff;
+  /* Pure Neutral Inks (Tuned for OLED WCAG AA+ Readability) */
+  --ink: #f5f5f7;
   --ink-inverted: #000000;
-  --ink-secondary: #a1a1aa;     /* Neutral zinc */
-  --ink-tertiary: #71717a;
-  --ink-quaternary: #52525b;
+  --ink-secondary: #b4b4be;
+  --ink-tertiary: #9494a0;
+  --ink-quaternary: #6b6b76;
 
-  /* Soft Hairlines */
-  --line: rgba(255, 255, 255, 0.065);
-  --line-subtle: rgba(255, 255, 255, 0.04);
-  --line-strong: rgba(255, 255, 255, 0.15);
-  --line-focus: rgba(167, 139, 250, 0.48);
+  /* Sculpted Smoked-Glass Hairlines */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-subtle: rgba(255, 255, 255, 0.05);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --line-focus: rgba(167, 139, 250, 0.5);
 
   /* Gemini-Style Airy Pastel Flowing Glow (Dark Mode) */
-  --brand: #ffffff;
+  --brand: #f5f5f7;
   --brand-end: #c4b5fd;
-  --brand-hover: #f4f4f5;
-  --brand-ink: #ffffff;
-  --brand-soft: rgba(255, 255, 255, 0.06);
-  --brand-glow: rgba(167, 139, 250, 0.36);
+  --brand-hover: #ffffff;
+  --brand-ink: #f5f5f7;
+  --brand-soft: rgba(255, 255, 255, 0.07);
+  --brand-glow: rgba(167, 139, 250, 0.42);
   --brand-gradient: linear-gradient(110deg, #7dd3fc 0%, #a5b4fc 20%, #d8b4fe 40%, #fde68a 60%, #6ee7b7 80%, #7dd3fc 100%);
   --brand-gradient-hover: linear-gradient(110deg, #38bdf8 0%, #818cf8 20%, #c084fc 40%, #fcd34d 60%, #34d399 80%, #38bdf8 100%);
   --status-live: #34d399;
 
   /* Monochrome Neutrals */
-  --accent: #ffffff;
+  --accent: #f5f5f7;
   --accent-blue: var(--brand);
-  --accent-pill: #ffffff;
-  --accent-pill-text: #000000;
+  --accent-pill: #f5f5f7;
+  --accent-pill-text: #09090b;
 
-  /* Pure Neutral Frosted Glass (Dark Mode) */
-  --glass-nav: rgba(18, 18, 20, 0.78);
-  --glass-card: rgba(24, 24, 27, 0.7);
-  --glass-surface: rgba(24, 24, 27, 0.68);
-  --glass-surface-hover: rgba(34, 34, 38, 0.84);
-  --glass-pill: rgba(28, 28, 32, 0.72);
-  --glass-blur: blur(24px) saturate(160%);
-  --glass-blur-card: blur(22px) saturate(150%);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  /* Tactile Smoked-Glass Layers over Pure OLED Black */
+  --glass-nav: rgba(20, 20, 24, 0.8);
+  --glass-card: rgba(26, 26, 31, 0.74);
+  --glass-surface: rgba(24, 24, 29, 0.72);
+  --glass-surface-hover: rgba(36, 36, 43, 0.88);
+  --glass-pill: rgba(30, 30, 36, 0.78);
+  --glass-blur: blur(26px) saturate(165%);
+  --glass-blur-card: blur(22px) saturate(155%);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.13);
 
-  /* Pure Neutral Shadows */
-  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --shadow-card: 0 8px 28px -6px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.085);
-  --shadow-hover: 0 20px 44px -8px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-lg: 0 26px 60px -12px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* Elevated Smoked-Glass Shadows */
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-card: 0 10px 30px -6px rgba(0, 0, 0, 0.76), 0 0 0 0.5px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-hover: 0 22px 46px -8px rgba(0, 0, 0, 0.92), 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Smooth Synchronized Theme Switch (only during user/OS toggle, zero first-paint flash) */
@@ -1450,7 +1450,7 @@ button,
 :root[data-theme="dark"] .projects-button.primary::before,
 :root[data-theme="dark"] .app-spotlight--wboard .btn-primary::before,
 :root[data-theme="dark"] .app-spotlight--mediastory .btn-primary::before {
-  opacity: 0.62;
+  opacity: 0.74;
   filter: blur(20px);
 }
 
@@ -1460,7 +1460,12 @@ button,
 :root[data-theme="dark"] .projects-button.primary::after,
 :root[data-theme="dark"] .app-spotlight--wboard .btn-primary::after,
 :root[data-theme="dark"] .app-spotlight--mediastory .btn-primary::after {
-  opacity: 0.68;
+  opacity: 0.8;
+}
+
+:root[data-theme="dark"] select option {
+  background-color: #18181b;
+  color: #f5f5f7;
 }
 
 :root[data-theme="dark"] .btn-primary:hover,
