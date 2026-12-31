@@ -478,42 +478,62 @@
     }
   };
 
-  // Interactive 3D Tilt & Dynamic Specular Spotlight Effect
+  // Interactive 3D Tilt & Dynamic Specular Spotlight (rAF-throttled, cached rect, desktop hover-only)
   const initInteractiveSpecular = () => {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
     const tiltCards = document.querySelectorAll('.bento-card, .bento-hero-film, .film-card, .interactive-card');
     const glowOnlyCards = document.querySelectorAll('.tool-card, .note-row, .work-tile, .social-pill');
     const bindPointer = (card, allowTilt) => {
       if (card.dataset.specularBound) return;
       card.dataset.specularBound = 'true';
+      let cachedRect = null;
+      let rafId = 0;
+      let latestX = 0;
+      let latestY = 0;
+
+      card.addEventListener('mouseenter', () => {
+        cachedRect = card.getBoundingClientRect();
+      }, { passive: true });
 
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
+        latestX = e.clientX;
+        latestY = e.clientY;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          const rect = cachedRect || card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = latestX - rect.left;
+          const y = latestY - rect.top;
+          card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          card.style.setProperty('--my', `${y.toFixed(1)}px`);
 
-        if (allowTilt) {
-          const isLarge = rect.width > 560;
-          const strength = isLarge ? 1.2 : 2.6;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -strength;
-          const rotateY = ((x - centerX) / centerX) * strength;
-          card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
-        }
-      });
+          if (allowTilt) {
+            const isLarge = rect.width > 560;
+            const strength = isLarge ? 1.2 : 2.4;
+            const halfW = rect.width * 0.5;
+            const halfH = rect.height * 0.5;
+            const rotateX = ((y - halfH) / halfH) * -strength;
+            const rotateY = ((x - halfW) / halfW) * strength;
+            card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+          }
+        });
+      }, { passive: true });
 
       card.addEventListener('mouseleave', () => {
+        cachedRect = null;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
         card.style.removeProperty('--mx');
         card.style.removeProperty('--my');
         if (allowTilt) {
           card.style.setProperty('--rx', '0deg');
           card.style.setProperty('--ry', '0deg');
         }
-      });
+      }, { passive: true });
     };
     tiltCards.forEach(c => bindPointer(c, true));
     glowOnlyCards.forEach(c => bindPointer(c, false));
@@ -1646,6 +1666,31 @@
       document.head.appendChild(s);
     });
 
+  const pjaxCache = new Map();
+  const isPjaxEligible = (link) => {
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return null;
+    const rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || /^(?:mailto:|tel:|javascript:)/i.test(rawHref)) return null;
+    let dest;
+    try { dest = new URL(link.href, location.href); } catch (_) { return null; }
+    if (dest.origin !== location.origin) return null;
+    if (/\/projects(?:\/|$)/i.test(dest.pathname)) return null;
+    if (dest.pathname === location.pathname && dest.search === location.search) return null;
+    return dest;
+  };
+
+  const prefetchPjax = (href) => {
+    if (!href || pjaxCache.has(href)) return;
+    if (pjaxCache.size >= 12) {
+      const oldestKey = pjaxCache.keys().next().value;
+      if (oldestKey) pjaxCache.delete(oldestKey);
+    }
+    const p = fetch(href, { headers: { 'X-WWZ-PJAX': '1' } })
+      .then(res => (res.ok ? res.text() : null))
+      .catch(() => null);
+    pjaxCache.set(href, p);
+  };
+
   const navigatePjax = async (urlStr, pushState = true) => {
     const currentMain = document.getElementById('page-content') || document.querySelector('main');
     if (!currentMain) {
@@ -1658,29 +1703,30 @@
     pjaxController = new AbortController();
 
     bar.classList.add('is-loading');
-    bar.style.width = '24%';
+    bar.style.width = '28%';
+    if (typeof closeDrawerFn === 'function') closeDrawerFn();
+    currentMain.classList.add('page-fade-out');
 
     try {
       const targetUrl = new URL(urlStr, location.href);
-      const res = await fetch(targetUrl.href, {
-        signal: pjaxController.signal,
-        headers: { 'X-WWZ-PJAX': '1' }
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const cached = pjaxCache.get(targetUrl.href);
+      const htmlPromise = cached
+        ? cached.then(txt => txt ?? fetch(targetUrl.href, { signal: pjaxController.signal, headers: { 'X-WWZ-PJAX': '1' } }).then(r => (r.ok ? r.text() : null)))
+        : fetch(targetUrl.href, { signal: pjaxController.signal, headers: { 'X-WWZ-PJAX': '1' } }).then(r => (r.ok ? r.text() : null));
 
-      bar.style.width = '68%';
-      const html = await res.text();
+      const [html] = await Promise.all([
+        htmlPromise,
+        new Promise(r => setTimeout(r, 80))
+      ]);
+      if (!html) throw new Error('PJAX fetch failed');
+
+      bar.style.width = '72%';
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const nextMain = doc.getElementById('page-content') || doc.querySelector('main');
       if (!nextMain || doc.querySelector('meta[http-equiv="refresh"]')) {
         location.href = targetUrl.href;
         return;
       }
-
-      if (typeof closeDrawerFn === 'function') closeDrawerFn();
-
-      currentMain.classList.add('page-fade-out');
-      await new Promise(r => setTimeout(r, 110));
 
       // Sync body attributes & class
       document.title = doc.title || document.title;
@@ -1762,19 +1808,19 @@
     if (pjaxBound) return;
     pjaxBound = true;
 
+    const handlePrefetch = (e) => {
+      const link = e.target.closest?.('a[href]');
+      const dest = isPjaxEligible(link);
+      if (dest) prefetchPjax(dest.href);
+    };
+    document.addEventListener('pointerenter', handlePrefetch, { capture: true, passive: true });
+    document.addEventListener('touchstart', handlePrefetch, { capture: true, passive: true });
+
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest('a[href]');
-      if (!link) return;
-      if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-      const rawHref = link.getAttribute('href') || '';
-      if (!rawHref || rawHref.startsWith('#') || /^(?:mailto:|tel:|javascript:)/i.test(rawHref)) return;
-
-      let dest;
-      try { dest = new URL(link.href, location.href); } catch (_) { return; }
-      if (dest.origin !== location.origin) return;
-      if (/\/projects(?:\/|$)/i.test(dest.pathname)) return;
-      if (dest.pathname === location.pathname && dest.search === location.search) return;
+      const dest = isPjaxEligible(link);
+      if (!dest) return;
 
       e.preventDefault();
       navigatePjax(dest.href, true);

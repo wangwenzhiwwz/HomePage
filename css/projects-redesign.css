@@ -210,7 +210,7 @@
   background: transparent;
   font: 600 .74rem inherit;
   cursor: pointer;
-  transition: all .2s ease;
+  transition: transform .2s var(--ease), background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .projects-filter[aria-pressed=true] {
