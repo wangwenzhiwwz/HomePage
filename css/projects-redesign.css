@@ -17,10 +17,7 @@
   padding: clamp(28px, 5vw, 62px);
   border: 1px solid var(--glass-border);
   border-radius: 30px;
-  background:
-    radial-gradient(circle at 86% 20%, rgba(251, 191, 36, 0.1), transparent 55%),
-    radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.065), transparent 58%),
-    var(--glass-surface);
+  background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-card);
@@ -319,12 +316,12 @@
   backdrop-filter: blur(12px);
 }
 
-.project-card[data-project=app] { --project-accent: rgba(99, 102, 241, 0.11); }
-.project-card[data-project=sub] { --project-accent: rgba(16, 185, 129, 0.1); }
-.project-card[data-project=rmb] { --project-accent: rgba(245, 158, 11, 0.12); }
-.project-card[data-project=ip] { --project-accent: rgba(14, 165, 233, 0.11); }
-.project-card[data-project=vps] { --project-accent: rgba(234, 179, 8, 0.12); }
-.project-card[data-project=wboard] { --project-accent: rgba(168, 85, 247, 0.11); }
+.project-card[data-project=app],
+.project-card[data-project=sub],
+.project-card[data-project=rmb],
+.project-card[data-project=ip],
+.project-card[data-project=vps],
+.project-card[data-project=wboard] { --project-accent: var(--bg-secondary); }
 
 .project-card small {
   color: var(--ink-secondary);
@@ -431,10 +428,7 @@
   padding: clamp(25px, 4.5vw, 48px);
   border: 1px solid var(--glass-border);
   border-radius: 26px;
-  background:
-    radial-gradient(circle at 86% 22%, rgba(251, 191, 36, 0.09), transparent 56%),
-    radial-gradient(circle at 14% 84%, rgba(56, 189, 248, 0.06), transparent 58%),
-    var(--glass-surface);
+  background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-card);
