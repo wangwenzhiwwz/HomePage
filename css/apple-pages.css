@@ -136,7 +136,7 @@
 :root[data-theme="dark"] .hero-sphere-2,
 :root[data-theme="dark"] .hero-sphere-3,
 :root[data-theme="dark"] .hero-sphere-4 {
-  background: linear-gradient(180deg, rgba(48, 48, 54, 0.5) 0%, rgba(12, 12, 14, 0.22) 100%);
+  background: linear-gradient(180deg, rgba(36, 36, 42, 0.42) 0%, rgba(8, 8, 10, 0.2) 100%);
 }
 
 @keyframes qj-sphere-1 {
@@ -884,6 +884,12 @@
   transform: translateY(16px);
   animation: qj-fadeup 0.68s cubic-bezier(0.19, 1, 0.22, 1) var(--delay, 0.2s) forwards;
   transition: transform 0.34s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.34s ease, border-color 0.34s ease, background-color 0.34s ease;
+}
+
+:root[data-theme="dark"] .qj-guide-card {
+  background: linear-gradient(155deg, rgba(22, 22, 26, 0.88), rgba(12, 12, 15, 0.84));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .qj-guide-card::before {
@@ -3193,7 +3199,12 @@ html:has(.image-viewer[open]) {
 }
 
 :root[data-theme="dark"] .app-spotlight {
+  background: rgba(16, 16, 20, 0.84);
   border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .app-spotlight::before {
+  opacity: 0.35;
 }
 
 .app-spotlight:hover {

@@ -129,6 +129,12 @@ const brokenCalcMatches = siteSystemCss.match(/calc\([^;{}]*[0-9a-zA-Z%)]\+[a-zA
 if (brokenCalcMatches) {
   errors.push(`css/site-system.css: invalid calc() missing spaces around '+': ${brokenCalcMatches.slice(0, 3).join(' | ')}`);
 }
+// Guard critical large modules against missing dark-mode backgrounds
+for (const darkSelector of ['.qj-guide-card{', '.projects-sphere{', '.app-spotlight{']) {
+  if (!siteSystemCss.includes(`:root[data-theme="dark"] ${darkSelector}`)) {
+    errors.push(`css/site-system.css: missing dark-mode override for ${darkSelector}`);
+  }
+}
 
 // Check data/works.json and data/works-data.js stay in sync
 const worksDataCtx = { window: {} };

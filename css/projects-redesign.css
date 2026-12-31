@@ -637,10 +637,24 @@
 }
 
 :root[data-theme="dark"] .projects-hero::before,
+:root[data-theme="dark"] .projects-hero::after,
 :root[data-theme="dark"] .project-detail-hero::after {
   border-color: rgba(255, 255, 255, 0.09);
   background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), var(--brand-soft) 58%, transparent);
   box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.025), 0 0 0 58px rgba(255, 255, 255, 0.015);
+}
+
+:root[data-theme="dark"] .projects-sphere {
+  background: radial-gradient(circle at 32% 26%, rgba(64, 64, 74, 0.65) 0 12%, rgba(28, 28, 34, 0.72) 55%, rgba(10, 10, 14, 0.86) 100%);
+  box-shadow: inset -22px -25px 42px rgba(0, 0, 0, 0.55), 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-theme="dark"] .projects-orbit {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .projects-orbit::before {
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 :root[data-theme="dark"] .project-glyph {
