@@ -18,7 +18,7 @@
   border: 1px solid var(--glass-border);
   border-radius: 30px;
   background:
-    radial-gradient(circle at 86% 20%, rgba(236, 72, 153, 0.18), transparent 55%),
+    radial-gradient(circle at 86% 20%, rgba(250, 204, 21, 0.24), transparent 55%),
     radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.18), transparent 58%),
     var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -323,7 +323,7 @@
 .project-card[data-project=sub] { --project-accent: rgba(16, 185, 129, 0.2); }
 .project-card[data-project=rmb] { --project-accent: rgba(245, 158, 11, 0.22); }
 .project-card[data-project=ip] { --project-accent: rgba(14, 165, 233, 0.22); }
-.project-card[data-project=vps] { --project-accent: rgba(244, 63, 94, 0.2); }
+.project-card[data-project=vps] { --project-accent: rgba(234, 179, 8, 0.24); }
 .project-card[data-project=wboard] { --project-accent: rgba(168, 85, 247, 0.24); }
 
 .project-card small {
@@ -432,7 +432,7 @@
   border: 1px solid var(--glass-border);
   border-radius: 26px;
   background:
-    radial-gradient(circle at 86% 22%, rgba(236, 72, 153, 0.16), transparent 56%),
+    radial-gradient(circle at 86% 22%, rgba(250, 204, 21, 0.22), transparent 56%),
     radial-gradient(circle at 14% 84%, rgba(56, 189, 248, 0.16), transparent 58%),
     var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur);
