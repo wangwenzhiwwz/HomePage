@@ -292,26 +292,31 @@
   gap: 10px;
   padding: 7px 14px 7px 7px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   background: var(--brand-gradient);
-  color: #ffffff;
+  background-size: 260% 260%;
+  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
+  color: var(--brand-ink);
   font-size: 0.875rem;
   font-weight: 650;
   letter-spacing: -0.01em;
-  box-shadow: 0 14px 30px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 28px -10px var(--brand-glow), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   cursor: pointer;
   transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), filter 0.24s ease;
 }
 
 .hero-reel-btn:hover {
   background: var(--brand-gradient-hover);
+  background-size: 260% 260%;
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  box-shadow: 0 16px 34px -10px var(--brand-glow), 0 4px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 :root[data-theme="dark"] .hero-reel-btn {
   background: var(--brand-gradient);
-  box-shadow: 0 14px 34px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background-size: 260% 260%;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 32px -10px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .hero-reel-play {
@@ -321,30 +326,30 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: rgba(24, 24, 27, 0.1);
+  color: var(--brand-ink);
   font-size: 0.68rem;
   transition: transform 0.24s var(--ease), background-color 0.24s var(--ease);
 }
 
 :root[data-theme="dark"] .hero-reel-play {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(24, 24, 27, 0.12);
 }
 
 .hero-reel-btn:hover .hero-reel-play {
   transform: scale(1.08);
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(24, 24, 27, 0.16);
 }
 
 .hero-reel-tag {
   font-family: "JetBrains Mono", Menlo, monospace;
   font-size: 0.68rem;
   font-weight: 500;
-  opacity: 0.9;
+  opacity: 0.85;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .hero-apps-link {
@@ -1787,13 +1792,15 @@
   padding: 10px 18px;
   border-radius: var(--radius-pill);
   background: var(--brand-gradient);
-  color: #ffffff;
+  background-size: 260% 260%;
+  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
+  color: var(--brand-ink);
   font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 12px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition: transform 0.24s var(--ease), filter 0.24s var(--ease), box-shadow 0.24s var(--ease);
 }
 
@@ -3327,9 +3334,11 @@ html:has(.image-viewer[open]) {
 .app-spotlight--mediastory .btn-primary,
 :root[data-theme="dark"] .app-spotlight--mediastory .btn-primary {
   background: var(--brand-gradient);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 12px 26px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background-size: 260% 260%;
+  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
+  color: var(--brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 26px -8px var(--brand-glow), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .app-spotlight--wboard .btn-primary:hover,
@@ -3337,7 +3346,8 @@ html:has(.image-viewer[open]) {
 .app-spotlight--mediastory .btn-primary:hover,
 :root[data-theme="dark"] .app-spotlight--mediastory .btn-primary:hover {
   background: var(--brand-gradient-hover);
-  box-shadow: 0 16px 32px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background-size: 260% 260%;
+  box-shadow: 0 14px 32px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.96);
   transform: translateY(-1.5px);
 }
 

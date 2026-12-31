@@ -38,16 +38,17 @@
   --line: rgba(0, 0, 0, 0.05);
   --line-subtle: rgba(0, 0, 0, 0.03);
   --line-strong: rgba(0, 0, 0, 0.11);
-  --line-focus: rgba(79, 70, 229, 0.48);
+  --line-focus: rgba(217, 119, 6, 0.45);
 
-  /* Reserved Primary Action Accent (Used ONLY for the #1 Action & Live Semantic Status) */
-  --brand: #4f46e5;
-  --brand-end: #2563eb;
-  --brand-hover: #4338ca;
+  /* Reserved Primary Action Accent: Airy Flowing Sunlit Gradient (Zero Blue) */
+  --brand: #b45309;
+  --brand-end: #f59e0b;
+  --brand-hover: #92400e;
+  --brand-ink: #18181b;
   --brand-soft: rgba(0, 0, 0, 0.04);
-  --brand-glow: rgba(79, 70, 229, 0.34);
-  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  --brand-gradient-hover: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
+  --brand-glow: rgba(245, 158, 11, 0.28);
+  --brand-gradient: linear-gradient(115deg, #fef3c7 0%, #fde68a 26%, #fcd34d 48%, #fed7aa 72%, #fef3c7 100%);
+  --brand-gradient-hover: linear-gradient(115deg, #fde68a 0%, #fcd34d 28%, #fbbf24 52%, #fdba74 76%, #fde68a 100%);
   --status-live: #10b981;
 
   /* Monochrome Neutrals */
@@ -120,16 +121,17 @@
   --line: rgba(255, 255, 255, 0.065);
   --line-subtle: rgba(255, 255, 255, 0.04);
   --line-strong: rgba(255, 255, 255, 0.15);
-  --line-focus: rgba(129, 140, 248, 0.58);
+  --line-focus: rgba(251, 191, 36, 0.52);
 
-  /* Reserved Primary Action Accent (Dark Mode) */
-  --brand: #6366f1;
-  --brand-end: #3b82f6;
-  --brand-hover: #4f46e5;
+  /* Reserved Primary Action Accent: Airy Flowing Sunlit Gradient (Dark Mode, Zero Blue) */
+  --brand: #fbbf24;
+  --brand-end: #fde68a;
+  --brand-hover: #f59e0b;
+  --brand-ink: #18181b;
   --brand-soft: rgba(255, 255, 255, 0.06);
-  --brand-glow: rgba(99, 102, 241, 0.42);
-  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
-  --brand-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  --brand-glow: rgba(251, 191, 36, 0.34);
+  --brand-gradient: linear-gradient(115deg, #fef3c7 0%, #fde68a 26%, #fcd34d 48%, #fed7aa 72%, #fef3c7 100%);
+  --brand-gradient-hover: linear-gradient(115deg, #fde68a 0%, #fcd34d 28%, #fbbf24 52%, #fdba74 76%, #fde68a 100%);
   --status-live: #34d399;
 
   /* Monochrome Neutrals */
@@ -289,11 +291,11 @@ code, kbd, samp, pre {
 
 :focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.24);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.24);
 }
 
 :root[data-theme="dark"] :focus-visible {
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.34);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
 }
 
 /* Layout Container */
@@ -1316,24 +1318,43 @@ body.drawer-locked {
   white-space: nowrap;
 }
 
+@keyframes wwz-flow-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .btn-primary {
   background: var(--brand-gradient);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 24px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background-size: 260% 260%;
+  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
+  color: var(--brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px -8px var(--brand-glow), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .btn-primary:hover {
   background: var(--brand-gradient-hover);
-  box-shadow: 0 14px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background-size: 260% 260%;
+  box-shadow: 0 14px 30px -8px var(--brand-glow), 0 4px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
   transform: translateY(-1.5px);
 }
 
 :root[data-theme="dark"] .btn-primary {
   background: var(--brand-gradient);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 26px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background-size: 260% 260%;
+  color: var(--brand-ink);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .hero-reel-btn,
+  .film-play-pill,
+  .projects-button.primary {
+    animation: none !important;
+  }
 }
 
 .btn-secondary {
