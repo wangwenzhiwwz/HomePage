@@ -15,9 +15,15 @@
   overflow: hidden;
   margin: 0 0 34px;
   padding: clamp(28px, 5vw, 62px);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 30px;
-  background: linear-gradient(125deg, var(--surface-raised) 0%, var(--bg) 56%, var(--brand-soft) 100%);
+  background:
+    radial-gradient(circle at 86% 20%, rgba(236, 72, 153, 0.18), transparent 55%),
+    radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.18), transparent 58%),
+    var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
   color: var(--ink);
 }
 
@@ -313,12 +319,12 @@
   backdrop-filter: blur(12px);
 }
 
-.project-card[data-project=app] { --project-accent: rgba(79, 70, 229, 0.12); }
-.project-card[data-project=sub] { --project-accent: rgba(99, 102, 241, 0.1); }
-.project-card[data-project=rmb] { --project-accent: rgba(113, 113, 122, 0.14); }
-.project-card[data-project=ip] { --project-accent: rgba(79, 70, 229, 0.09); }
-.project-card[data-project=vps] { --project-accent: rgba(113, 113, 122, 0.12); }
-.project-card[data-project=wboard] { --project-accent: rgba(124, 58, 237, 0.12); }
+.project-card[data-project=app] { --project-accent: rgba(99, 102, 241, 0.22); }
+.project-card[data-project=sub] { --project-accent: rgba(16, 185, 129, 0.2); }
+.project-card[data-project=rmb] { --project-accent: rgba(245, 158, 11, 0.22); }
+.project-card[data-project=ip] { --project-accent: rgba(14, 165, 233, 0.22); }
+.project-card[data-project=vps] { --project-accent: rgba(244, 63, 94, 0.2); }
+.project-card[data-project=wboard] { --project-accent: rgba(168, 85, 247, 0.24); }
 
 .project-card small {
   color: var(--ink-secondary);
@@ -423,9 +429,15 @@
   overflow: hidden;
   margin: 0 0 42px;
   padding: clamp(25px, 4.5vw, 48px);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 26px;
-  background: linear-gradient(125deg, var(--surface-raised) 0%, var(--bg) 58%, var(--brand-soft) 100%);
+  background:
+    radial-gradient(circle at 86% 22%, rgba(236, 72, 153, 0.16), transparent 56%),
+    radial-gradient(circle at 14% 84%, rgba(56, 189, 248, 0.16), transparent 58%),
+    var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
   color: var(--ink);
 }
 

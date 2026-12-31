@@ -11,7 +11,7 @@ aside.sidebar,
   right: 0;
   z-index: 999;
   height: 52px;
-  background-color: var(--glass-nav);
+  background: var(--glass-nav);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--line);
