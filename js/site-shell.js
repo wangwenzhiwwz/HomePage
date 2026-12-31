@@ -855,9 +855,46 @@
     });
   };
 
-  // Directional Scroll Reveal (Slide Up / Left / Right Animations)
-  const initScrollReveals = () => {
-    const items = document.querySelectorAll('#page-content [data-reveal]');
+  // Directional Scroll Reveal (Auto-tags below-the-fold sections & cards sitewide with smooth stagger)
+  let revealObserver = null;
+
+  const AUTO_REVEAL_SELECTOR = [
+    '.section-head',
+    '.film-card',
+    '.work-tile',
+    '.note-row',
+    '.app-spotlight',
+    '.tool-card',
+    '.editorial-card',
+    '.project-card',
+    '.about-pillar-card',
+    '.about-step-card',
+    '.closing-cta',
+    '.wwz-practical-panel',
+    '.social-pill'
+  ].join(', ');
+
+  const initScrollReveals = (scope = document.getElementById('page-content') || document) => {
+    if (!scope) return;
+
+    // Progressively tag below-the-fold elements without hurting initial LCP or above-the-fold paint
+    const vh = window.innerHeight || 800;
+    const autoTargets = scope.querySelectorAll(AUTO_REVEAL_SELECTOR);
+    const parentCounters = new WeakMap();
+    autoTargets.forEach((el) => {
+      if (el.hasAttribute('data-reveal') || el.closest('.qj-hero')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) return;
+      const parent = el.parentElement || document.body;
+      const idx = parentCounters.get(parent) || 0;
+      parentCounters.set(parent, idx + 1);
+      el.setAttribute('data-reveal', 'up');
+      if (!el.style.getPropertyValue('--reveal-delay')) {
+        el.style.setProperty('--reveal-delay', `${Math.min(idx % 4, 4) * 55}ms`);
+      }
+    });
+
+    const items = scope.querySelectorAll('[data-reveal]:not(.is-revealed)');
     if (!items.length) return;
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -866,23 +903,26 @@
       return;
     }
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    }
 
     items.forEach(el => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
+      if (rect.top < vh * 0.98) {
         el.classList.add('is-revealed');
       } else {
-        io.observe(el);
+        revealObserver.observe(el);
       }
     });
   };
+  window.WWZObserveReveals = initScrollReveals;
 
   let notionTocObserver = null;
 

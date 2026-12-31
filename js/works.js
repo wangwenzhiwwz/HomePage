@@ -207,6 +207,7 @@ const initWorks = () => {
     const fragment = document.createDocumentFragment();
     visible.forEach((w, i) => fragment.append(makeCard(w, i)));
     grid.replaceChildren(fragment);
+    if (typeof window.WWZObserveReveals === 'function') window.WWZObserveReveals(grid);
 
     count.textContent = visible.length + (visible.length === 1 ? ' work' : ' works') + (q ? ' · Search results' : '');
     if (!visible.length) {
