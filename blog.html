@@ -34,7 +34,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/site-system.css?v=deb82dd3">
+  <link rel="stylesheet" href="css/site-system.css?v=40267fba">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
@@ -153,6 +153,21 @@
       margin-bottom: 56px;
     }
     @media (max-width: 680px) {
+      .blog-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin-inline: -16px;
+        padding: 2px 16px 6px;
+      }
+      .blog-filters::-webkit-scrollbar {
+        display: none;
+      }
+      .blog-search-input {
+        font-size: 16px;
+        height: 42px;
+      }
       .editorial-grid {
         grid-template-columns: 1fr;
         gap: 20px;

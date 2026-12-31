@@ -1650,6 +1650,53 @@ button,
     gap: 14px;
     margin-bottom: 22px;
   }
+
+  /* Apple HIG comfortable mobile tap targets */
+  .btn,
+  .hero-reel-btn,
+  .hero-apps-link {
+    min-height: 44px;
+  }
+
+  .filter-pill,
+  .filter-chip {
+    min-height: 40px;
+    padding: 0 15px;
+    flex-shrink: 0;
+  }
+
+  .section-head-link {
+    min-height: 40px;
+    padding: 0 15px;
+  }
+}
+
+/* Tactile native-iOS press response on mobile & desktop */
+@media (hover: none) {
+  .btn:active,
+  .hero-reel-btn:active,
+  .hero-apps-link:active,
+  .filter-pill:active,
+  .filter-chip:active,
+  .film-card:active,
+  .tool-card:active,
+  .qj-guide-card:active,
+  .work-tile:active,
+  .note-row:active,
+  .social-pill:active,
+  .project-card:active {
+    transform: scale(0.972);
+    transition-duration: 0.12s;
+  }
+}
+
+/* Prevent iOS Safari forced page zoom on inputs/selects (<16px) */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 /* Bento Card Base & Frosted Glass Specular Glow */
