@@ -74,9 +74,9 @@
 .project-kicker::before {
   content: "";
   width: 22px;
-  height: 2px;
+  height: 1.5px;
   border-radius: 999px;
-  background: var(--brand-gradient);
+  background: var(--ink-tertiary);
 }
 
 .projects-hero h1 {
@@ -121,25 +121,10 @@
   transition: transform .25s var(--ease), background-color .25s ease, box-shadow .25s ease;
 }
 
-.projects-button.primary {
-  background: var(--brand-gradient);
-  background-size: 260% 260%;
-  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
-  color: var(--brand-ink);
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 26px -8px var(--brand-glow), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
 .projects-button:hover {
   transform: translateY(-2px);
   background: var(--glass-surface-hover);
   box-shadow: var(--shadow-card);
-}
-
-.projects-button.primary:hover {
-  background: var(--brand-gradient-hover);
-  background-size: 260% 260%;
-  box-shadow: 0 14px 30px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .projects-hero-art {
@@ -671,19 +656,6 @@
 :root[data-theme="dark"] .project-art::before,
 :root[data-theme="dark"] .project-art::after {
   border-color: rgba(255, 255, 255, 0.09);
-}
-
-:root[data-theme="dark"] .projects-button.primary {
-  background: var(--brand-gradient);
-  background-size: 260% 260%;
-  color: var(--brand-ink);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 10px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-:root[data-theme="dark"] .projects-button.primary:hover {
-  background: var(--brand-gradient-hover);
-  background-size: 260% 260%;
 }
 
 @media (max-width: 850px) {

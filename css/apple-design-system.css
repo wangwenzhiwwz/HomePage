@@ -38,17 +38,17 @@
   --line: rgba(0, 0, 0, 0.05);
   --line-subtle: rgba(0, 0, 0, 0.03);
   --line-strong: rgba(0, 0, 0, 0.11);
-  --line-focus: rgba(217, 119, 6, 0.45);
+  --line-focus: rgba(99, 102, 241, 0.45);
 
-  /* Reserved Primary Action Accent: Airy Flowing Sunlit Gradient (Zero Blue) */
-  --brand: #b45309;
-  --brand-end: #f59e0b;
-  --brand-hover: #92400e;
-  --brand-ink: #18181b;
+  /* Gemini-Style Flowing Luminous Glow Accent */
+  --brand: #111111;
+  --brand-end: #6366f1;
+  --brand-hover: #000000;
+  --brand-ink: #111111;
   --brand-soft: rgba(0, 0, 0, 0.04);
-  --brand-glow: rgba(245, 158, 11, 0.28);
-  --brand-gradient: linear-gradient(115deg, #fef3c7 0%, #fde68a 26%, #fcd34d 48%, #fed7aa 72%, #fef3c7 100%);
-  --brand-gradient-hover: linear-gradient(115deg, #fde68a 0%, #fcd34d 28%, #fbbf24 52%, #fdba74 76%, #fde68a 100%);
+  --brand-glow: rgba(99, 102, 241, 0.28);
+  --brand-gradient: conic-gradient(from var(--wwz-glow-angle), #38bdf8, #818cf8, #c084fc, #fbbf24, #34d399, #38bdf8);
+  --brand-gradient-hover: conic-gradient(from var(--wwz-glow-angle), #0ea5e9, #6366f1, #a855f7, #f59e0b, #10b981, #0ea5e9);
   --status-live: #10b981;
 
   /* Monochrome Neutrals */
@@ -121,17 +121,17 @@
   --line: rgba(255, 255, 255, 0.065);
   --line-subtle: rgba(255, 255, 255, 0.04);
   --line-strong: rgba(255, 255, 255, 0.15);
-  --line-focus: rgba(251, 191, 36, 0.52);
+  --line-focus: rgba(167, 139, 250, 0.56);
 
-  /* Reserved Primary Action Accent: Airy Flowing Sunlit Gradient (Dark Mode, Zero Blue) */
-  --brand: #fbbf24;
-  --brand-end: #fde68a;
-  --brand-hover: #f59e0b;
-  --brand-ink: #18181b;
+  /* Gemini-Style Flowing Luminous Glow Accent (Dark Mode) */
+  --brand: #ffffff;
+  --brand-end: #a78bfa;
+  --brand-hover: #f4f4f5;
+  --brand-ink: #ffffff;
   --brand-soft: rgba(255, 255, 255, 0.06);
-  --brand-glow: rgba(251, 191, 36, 0.34);
-  --brand-gradient: linear-gradient(115deg, #fef3c7 0%, #fde68a 26%, #fcd34d 48%, #fed7aa 72%, #fef3c7 100%);
-  --brand-gradient-hover: linear-gradient(115deg, #fde68a 0%, #fcd34d 28%, #fbbf24 52%, #fdba74 76%, #fde68a 100%);
+  --brand-glow: rgba(129, 140, 248, 0.36);
+  --brand-gradient: conic-gradient(from var(--wwz-glow-angle), #38bdf8, #818cf8, #c084fc, #fbbf24, #34d399, #38bdf8);
+  --brand-gradient-hover: conic-gradient(from var(--wwz-glow-angle), #0ea5e9, #6366f1, #a855f7, #f59e0b, #10b981, #0ea5e9);
   --status-live: #34d399;
 
   /* Monochrome Neutrals */
@@ -1318,41 +1318,133 @@ body.drawer-locked {
   white-space: nowrap;
 }
 
-@keyframes wwz-flow-gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@property --wwz-glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.btn-primary {
-  background: var(--brand-gradient);
-  background-size: 260% 260%;
-  animation: wwz-flow-gradient 7.5s ease-in-out infinite;
+@keyframes wwz-gemini-spin {
+  to { --wwz-glow-angle: 360deg; }
+}
+
+.btn-primary,
+.hero-reel-btn,
+.film-play-pill,
+.projects-button.primary,
+.app-spotlight--wboard .btn-primary,
+.app-spotlight--mediastory .btn-primary {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.96);
+  background-clip: padding-box;
   color: var(--brand-ink);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 26px -8px var(--brand-glow), 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.14);
 }
 
-.btn-primary:hover {
-  background: var(--brand-gradient-hover);
-  background-size: 260% 260%;
-  box-shadow: 0 14px 30px -8px var(--brand-glow), 0 4px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+.btn-primary::before,
+.hero-reel-btn::before,
+.film-play-pill::before,
+.projects-button.primary::before,
+.app-spotlight--wboard .btn-primary::before,
+.app-spotlight--mediastory .btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+  filter: blur(11px);
+  opacity: 0.42;
+  z-index: -2;
+  pointer-events: none;
+  animation: wwz-gemini-spin 4.6s linear infinite;
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+
+.btn-primary::after,
+.hero-reel-btn::after,
+.film-play-pill::after,
+.projects-button.primary::after,
+.app-spotlight--wboard .btn-primary::after,
+.app-spotlight--mediastory .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+  z-index: -1;
+  pointer-events: none;
+  animation: wwz-gemini-spin 4.6s linear infinite;
+}
+
+.btn-primary:hover,
+.hero-reel-btn:hover,
+.film-play-pill:hover,
+.projects-button.primary:hover,
+.app-spotlight--wboard .btn-primary:hover,
+.app-spotlight--mediastory .btn-primary:hover {
+  background: #ffffff;
+  background-clip: padding-box;
   transform: translateY(-1.5px);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.18);
 }
 
-:root[data-theme="dark"] .btn-primary {
-  background: var(--brand-gradient);
-  background-size: 260% 260%;
-  color: var(--brand-ink);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 10px 28px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+.btn-primary:hover::before,
+.hero-reel-btn:hover::before,
+.film-play-pill:hover::before,
+.projects-button.primary:hover::before,
+.app-spotlight--wboard .btn-primary:hover::before,
+.app-spotlight--mediastory .btn-primary:hover::before {
+  opacity: 0.72;
+  filter: blur(14px);
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .hero-reel-btn,
+:root[data-theme="dark"] .film-play-pill,
+:root[data-theme="dark"] .projects-button.primary,
+:root[data-theme="dark"] .app-spotlight--wboard .btn-primary,
+:root[data-theme="dark"] .app-spotlight--mediastory .btn-primary {
+  background: rgba(14, 14, 18, 0.94);
+  background-clip: padding-box;
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme="dark"] .btn-primary::before,
+:root[data-theme="dark"] .hero-reel-btn::before,
+:root[data-theme="dark"] .film-play-pill::before,
+:root[data-theme="dark"] .projects-button.primary::before,
+:root[data-theme="dark"] .app-spotlight--wboard .btn-primary::before,
+:root[data-theme="dark"] .app-spotlight--mediastory .btn-primary::before {
+  opacity: 0.54;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .hero-reel-btn:hover,
+:root[data-theme="dark"] .film-play-pill:hover,
+:root[data-theme="dark"] .projects-button.primary:hover,
+:root[data-theme="dark"] .app-spotlight--wboard .btn-primary:hover,
+:root[data-theme="dark"] .app-spotlight--mediastory .btn-primary:hover {
+  background: rgba(20, 20, 26, 0.96);
+  background-clip: padding-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-primary,
-  .hero-reel-btn,
-  .film-play-pill,
-  .projects-button.primary {
+  .btn-primary::before,
+  .btn-primary::after,
+  .hero-reel-btn::before,
+  .hero-reel-btn::after,
+  .film-play-pill::before,
+  .film-play-pill::after,
+  .projects-button.primary::before,
+  .projects-button.primary::after,
+  .app-spotlight--wboard .btn-primary::before,
+  .app-spotlight--wboard .btn-primary::after,
+  .app-spotlight--mediastory .btn-primary::before,
+  .app-spotlight--mediastory .btn-primary::after {
     animation: none !important;
   }
 }
