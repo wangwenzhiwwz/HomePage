@@ -1383,7 +1383,7 @@
           return `
         <div class="film-card film-card--hero js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
           <div class="film-thumb">
-            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            ${pinned ? `<span class="film-pin-badge" aria-label="Pinned" title="Pinned"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></span>` : ''}
             <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="800" height="450">
           </div>
           <div class="film-hero-bar">
@@ -1401,7 +1401,7 @@
         return `
         <div class="film-card film-card--side js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
           <div class="film-thumb">
-            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            ${pinned ? `<span class="film-pin-badge" aria-label="Pinned" title="Pinned"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></span>` : ''}
             <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="400" height="225">
             <span class="film-play-btn"><i class="fa-solid fa-play"></i> Watch</span>
           </div>
@@ -1432,7 +1432,7 @@
           <div class="work-tile-scrim" aria-hidden="true"></div>
           <div class="work-tile-overlay">
             <div class="work-tile-top">
-              ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : '<span></span>'}
+              ${pinned ? `<span class="film-pin-badge" aria-label="Pinned" title="Pinned"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></span>` : '<span></span>'}
               <span class="work-tile-cat">${escapeHtml(workCategoryLabel(w.category))}</span>
             </div>
             <div class="work-tile-bottom">
@@ -1462,7 +1462,7 @@
           return `
         <a href="${escapeHtml(resolveAsset(p.href))}" class="blog-card blog-card--lead">
           <div class="blog-card-media">
-            ${p.pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
+            ${p.pinned ? `<span class="film-pin-badge" aria-label="Pinned" title="Pinned"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></span>` : ''}
             <img src="${escapeHtml(resolveAsset(p.image))}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
           </div>
           <div class="blog-card-body">
