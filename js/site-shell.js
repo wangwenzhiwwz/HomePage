@@ -1711,6 +1711,14 @@
       if (typeof val === 'number' && val > 0) el.textContent = String(val);
     });
 
+    if (!document.documentElement.dataset.filterBlurBound) {
+      document.documentElement.dataset.filterBlurBound = 'true';
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill, .filter-chip, .projects-filter, .btn, .copy-btn');
+        if (btn && e.detail > 0) btn.blur();
+      }, true);
+    }
+
     // 4. Shared Filters, Scroll Reveals, Notion Article Layout, About Slider, Specular & Hero Kinetic
     initVideoFilters();
     initBlogFilters();

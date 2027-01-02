@@ -46,9 +46,14 @@ aside.sidebar,
 }
 
 :is(.filter-btn, .video-filter)[aria-pressed="true"],
-:is(.filter-btn, .video-filter).active {
-  background-color: var(--ink);
+:is(.filter-btn, .video-filter).active,
+:is(.filter-btn, .video-filter)[aria-pressed="true"]:hover,
+:is(.filter-btn, .video-filter).active:hover {
+  background: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border-color: transparent;
+  box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.24);
   color: var(--bg);
   font-weight: 600;
 }

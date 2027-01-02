@@ -1294,12 +1294,15 @@ button,
 }
 
 :is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step, .qj-dot, .mobile-fab):focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2.5px rgba(17, 17, 17, 0.24);
+  outline: 2px solid rgba(17, 17, 17, 0.32);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 :root[data-theme="dark"] :is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step, .qj-dot, .mobile-fab):focus-visible {
-  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.36);
+  outline: 2px solid rgba(255, 255, 255, 0.42);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 :is(.btn, .filter-pill, .filter-chip, .projects-button, .projects-filter, .copy-btn):disabled,
@@ -1561,12 +1564,23 @@ button,
 }
 
 .filter-pill[aria-pressed="true"],
-.filter-pill.active {
+.filter-pill.active,
+.filter-pill[aria-pressed="true"]:hover,
+.filter-pill.active:hover {
   color: var(--accent-pill-text);
-  background-color: var(--accent-pill);
+  background: var(--accent-pill);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border-color: transparent;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.24);
   font-weight: 600;
+}
+
+:root[data-theme="dark"] .filter-pill[aria-pressed="true"],
+:root[data-theme="dark"] .filter-pill.active,
+:root[data-theme="dark"] .filter-pill[aria-pressed="true"]:hover,
+:root[data-theme="dark"] .filter-pill.active:hover {
+  box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.65);
 }
 
 /* ==========================================================================

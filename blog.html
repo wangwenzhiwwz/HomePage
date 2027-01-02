@@ -38,11 +38,11 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/site-system.css?v=b21876a9">
+  <link rel="stylesheet" href="css/site-system.css?v=ab4a33c1">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
-  <script src="js/site-shell.js?v=8474c708" defer></script>
+  <script src="js/site-shell.js?v=8350c4d0" defer></script>
 
   <style>
     /* Editorial Blog Specific Styles (aligned to global 1380px grid) */
@@ -115,10 +115,15 @@
       background: var(--glass-surface-hover);
       box-shadow: var(--shadow-card);
     }
-    .filter-chip.active {
-      background-color: var(--ink);
+    .filter-chip.active,
+    .filter-chip.active:hover {
+      background: var(--ink);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       color: var(--bg);
       border-color: transparent;
+      box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.24);
+      font-weight: 600;
     }
     .blog-search-box {
       position: relative;
@@ -166,7 +171,7 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         margin-inline: -16px;
-        padding: 2px 16px 6px;
+        padding: 6px 16px 10px;
       }
       .blog-filters::-webkit-scrollbar {
         display: none;

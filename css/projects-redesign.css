@@ -227,10 +227,12 @@
   background: var(--bg-secondary);
 }
 
-.projects-filter[aria-pressed=true] {
+.projects-filter[aria-pressed=true],
+.projects-filter[aria-pressed=true]:hover {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--ink-inverted);
+  box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.24);
 }
 
 .projects-grid {
@@ -729,7 +731,7 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     margin-inline: -16px;
-    padding: 2px 16px 6px;
+    padding: 6px 16px 10px;
   }
   .projects-filters::-webkit-scrollbar {
     display: none;
