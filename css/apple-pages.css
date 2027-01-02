@@ -5681,13 +5681,28 @@ pre code {
   will-change: auto;
 }
 
-/* Defer off-screen layout/paint for heavy below-the-fold sections (keeps #films eager for anchor jumps) */
-#works,
-#notes,
-#tools,
+/* Keep homepage sections eager so in-page anchor jumps (#apps, #tools, etc.) land accurately */
 .apple-footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain-intrinsic-size: auto 420px;
+}
+
+html.is-hash-jumping section,
+html.is-hash-jumping .film-card,
+html.is-hash-jumping .portfolio-item,
+html.is-hash-jumping .blog-card {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+
+section.section-block[id] {
+  scroll-margin-top: 76px;
+}
+
+@media (max-width: 768px) {
+  section.section-block[id] {
+    scroll-margin-top: calc(52px + env(safe-area-inset-top));
+  }
 }
 
 /* About Studio Hero */

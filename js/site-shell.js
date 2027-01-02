@@ -1719,6 +1719,45 @@
       }, true);
     }
 
+    // Stabilized same-page anchor scrolling (ensures exact landing even with lazy sections/images)
+    if (!document.documentElement.dataset.hashScrollBound) {
+      document.documentElement.dataset.hashScrollBound = 'true';
+      let hashJumpTimer = null;
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+
+        e.preventDefault();
+        const root = document.documentElement;
+        root.classList.add('is-hash-jumping');
+
+        const scrollToTarget = (behavior) => {
+          const rect = target.getBoundingClientRect();
+          const pad = parseFloat(getComputedStyle(target).scrollMarginTop)
+            || parseFloat(getComputedStyle(root).scrollPaddingTop)
+            || 76;
+          const destY = Math.max(0, window.scrollY + rect.top - pad);
+          window.scrollTo({ top: destY, behavior });
+        };
+
+        requestAnimationFrame(() => {
+          scrollToTarget('smooth');
+          try { history.replaceState(history.state, '', hash); } catch (_) {}
+          clearTimeout(hashJumpTimer);
+          hashJumpTimer = setTimeout(() => {
+            const drift = Math.abs(target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 76));
+            if (drift > 28) scrollToTarget('auto');
+            root.classList.remove('is-hash-jumping');
+          }, 820);
+        });
+      });
+    }
+
     // 4. Shared Filters, Scroll Reveals, Notion Article Layout, About Slider, Specular & Hero Kinetic
     initVideoFilters();
     initBlogFilters();
