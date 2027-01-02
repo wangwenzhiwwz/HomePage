@@ -565,7 +565,7 @@
 
 .qj-pet {
   position: relative;
-  width: clamp(176px, 15.5vw, 228px);
+  width: clamp(144px, 14vw, 212px);
   aspect-ratio: 1;
   padding: 0;
   border: none;
@@ -1497,8 +1497,11 @@
 @media (max-width: 768px) {
   .qj-hero {
     min-height: 100svh;
-    padding: calc(64px + env(safe-area-inset-top)) 0 max(36px, env(safe-area-inset-bottom));
+    padding: calc(60px + env(safe-area-inset-top)) 0 max(36px, env(safe-area-inset-bottom));
     border-top: none;
+  }
+  .hero-sphere-1 {
+    display: none;
   }
   .qj-grid-overlay {
     mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, rgba(0, 0, 0, 0.42) 70%, transparent 100%);
@@ -1511,10 +1514,18 @@
     width: calc(100% - 32px);
   }
   .qj-hero-stage {
-    gap: 24px;
+    gap: 16px;
   }
   .qj-hero-top {
-    gap: 20px;
+    gap: 0;
+  }
+  .qj-hero-copy {
+    position: relative;
+    z-index: 4;
+  }
+  .qj-hero-copy .hero-cta-row {
+    position: relative;
+    z-index: 5;
   }
   .qj-display-title {
     font-size: clamp(2.85rem, 13.5vw, 4.25rem);
@@ -1523,7 +1534,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
   .qj-sub-roles {
     font-size: 0.75rem;
@@ -1533,21 +1544,23 @@
   .qj-sub-roles > span:not(:first-child)::before {
     margin-right: 8px;
   }
+  /* Tuck the Studio Cat naturally into the open space beside Explore Apps (zero empty void!) */
   .qj-interactive-cluster {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
     max-width: 100%;
     gap: 0;
-    margin-top: 12px;
+    margin-top: -84px;
+    pointer-events: none;
   }
-  /* Perch the larger sculptural cat right on top of the right edge of the full-width glass card */
   .qj-pet {
-    width: 132px;
+    width: 126px;
     align-self: flex-end;
-    margin-right: 10px;
-    margin-bottom: -24px;
-    z-index: 4;
+    margin-right: 6px;
+    margin-bottom: -22px;
+    z-index: 5;
+    pointer-events: auto;
   }
   .pet-bubble {
     font-size: 0.68rem;
@@ -1557,6 +1570,7 @@
     width: 100%;
     max-width: 100%;
     margin: 0;
+    pointer-events: auto;
   }
   .qj-bubble-view {
     min-height: 0;
@@ -1611,6 +1625,15 @@
   }
   .bento-hero-film {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 370px) {
+  .qj-interactive-cluster {
+    margin-top: -54px;
+  }
+  .qj-pet {
+    width: 108px;
   }
 }
 
