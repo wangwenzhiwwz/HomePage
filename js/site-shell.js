@@ -631,11 +631,49 @@
         }, 220);
       });
 
-      // Subtle boop & advance focus highlight when clicking/tapping the Studio Cat
+      // Interactive mood bubbles, happy eyes, combo hop & focus highlight sync
+      const petBubble = document.getElementById('petBubble');
+      const moods = ['Hi!', 'Meow~', 'Purrr', 'Cinema?', '3D Lab!', 'AI Ready', 'Ship it!'];
+      let moodIdx = 0;
+      let tapCount = 0;
+      let tapResetTimer = null;
+      let moodTimer = null;
+      let happyTimer = null;
+
+      const showMood = (text, ms = 1400) => {
+        if (!petBubble) return;
+        petBubble.textContent = text;
+        petBubble.setAttribute('aria-hidden', 'false');
+        petBubble.classList.add('is-visible');
+        clearTimeout(moodTimer);
+        moodTimer = setTimeout(() => {
+          petBubble.classList.remove('is-visible');
+          petBubble.setAttribute('aria-hidden', 'true');
+        }, ms);
+      };
+
       const onPetClick = () => {
-        illo.classList.remove('is-booped');
+        tapCount++;
+        clearTimeout(tapResetTimer);
+        tapResetTimer = setTimeout(() => { tapCount = 0; }, 1200);
+
+        const isCombo = tapCount >= 3;
+        if (isCombo) tapCount = 0;
+
+        illo.classList.remove('is-booped', 'is-excited', 'is-happy');
         void illo.offsetWidth;
-        illo.classList.add('is-booped');
+        illo.classList.add(isCombo ? 'is-excited' : 'is-booped', 'is-happy');
+
+        clearTimeout(happyTimer);
+        happyTimer = setTimeout(() => illo.classList.remove('is-happy'), isCombo ? 1400 : 950);
+
+        if (isCombo) {
+          showMood('✦ Super happy!', 1800);
+        } else {
+          showMood(moods[moodIdx % moods.length], 1350);
+          moodIdx++;
+        }
+
         if (slides.length) {
           const activeDot = [...dots].findIndex(d => d.classList.contains('is-active'));
           const target = dots[(activeDot + 1) % slides.length];
@@ -643,9 +681,14 @@
         }
       };
       illo.addEventListener('click', onPetClick);
-      cleanups.push(() => illo.removeEventListener('click', onPetClick));
+      cleanups.push(() => {
+        illo.removeEventListener('click', onPetClick);
+        clearTimeout(tapResetTimer);
+        clearTimeout(moodTimer);
+        clearTimeout(happyTimer);
+      });
 
-      // Idle-sleeping pupil lerp tracking (sleeps at rest & when Hero leaves viewport)
+      // Idle-sleeping eye + head tilt lerp tracking (works with mouse AND touch!)
       const clampVal = (v, min, max) => Math.min(max, Math.max(min, v));
       let tEyeX = 0, tEyeY = 0, cEyeX = 0, cEyeY = 0;
       let rafId = null;
@@ -655,24 +698,28 @@
         rafId = null;
         if (!document.body.contains(illo) || !isHeroVisible) return;
 
-        const destX = tEyeX * 2.8;
-        const destY = tEyeY * 2.8;
-        const dx = destX - cEyeX;
-        const dy = destY - cEyeY;
+        const dx = tEyeX - cEyeX;
+        const dy = tEyeY - cEyeY;
 
-        if (Math.abs(dx) <= 0.01 && Math.abs(dy) <= 0.01) {
-          cEyeX = destX;
-          cEyeY = destY;
-          illo.style.setProperty('--eye-x', `${cEyeX.toFixed(2)}px`);
-          illo.style.setProperty('--eye-y', `${cEyeY.toFixed(2)}px`);
-          return;
+        if (Math.abs(dx) <= 0.008 && Math.abs(dy) <= 0.008) {
+          cEyeX = tEyeX;
+          cEyeY = tEyeY;
+        } else {
+          cEyeX += dx * 0.14;
+          cEyeY += dy * 0.14;
         }
 
-        cEyeX += dx * 0.14;
-        cEyeY += dy * 0.14;
-        illo.style.setProperty('--eye-x', `${cEyeX.toFixed(2)}px`);
-        illo.style.setProperty('--eye-y', `${cEyeY.toFixed(2)}px`);
-        rafId = requestAnimationFrame(tickEyes);
+        illo.style.setProperty('--eye-x', `${(cEyeX * 4.2).toFixed(2)}px`);
+        illo.style.setProperty('--eye-y', `${(cEyeY * 3.1).toFixed(2)}px`);
+        illo.style.setProperty('--head-x', `${(cEyeX * 3.5).toFixed(2)}px`);
+        illo.style.setProperty('--head-y', `${(cEyeY * 2.2).toFixed(2)}px`);
+        illo.style.setProperty('--head-px-x', `${((cEyeX * 3.5) / 180 * 100).toFixed(3)}%`);
+        illo.style.setProperty('--head-px-y', `${((cEyeY * 2.2) / 180 * 100).toFixed(3)}%`);
+        illo.style.setProperty('--head-rot', `${(cEyeX * 5.2).toFixed(2)}deg`);
+
+        if (Math.abs(dx) > 0.008 || Math.abs(dy) > 0.008) {
+          rafId = requestAnimationFrame(tickEyes);
+        }
       };
 
       const wakeEyes = () => {
@@ -681,13 +728,19 @@
         }
       };
 
-      const onPointerMove = (e) => {
+      const updateGaze = (clientX, clientY) => {
         if (!isHeroVisible) return;
         const r = stage.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        tEyeX = clampVal(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
-        tEyeY = clampVal(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+        tEyeX = clampVal(((clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        tEyeY = clampVal(((clientY - r.top) / r.height) * 2 - 1, -1, 1);
         wakeEyes();
+      };
+
+      const onPointerMove = (e) => updateGaze(e.clientX, e.clientY);
+      const onTouchMove = (e) => {
+        const t = e.touches && e.touches[0];
+        if (t) updateGaze(t.clientX, t.clientY);
       };
 
       const onPointerLeave = () => {
@@ -697,9 +750,13 @@
       };
 
       window.addEventListener('pointermove', onPointerMove, { passive: true });
+      stage.addEventListener('touchmove', onTouchMove, { passive: true });
+      stage.addEventListener('touchend', onPointerLeave, { passive: true });
       window.addEventListener('pointerleave', onPointerLeave);
       cleanups.push(() => {
         window.removeEventListener('pointermove', onPointerMove);
+        stage.removeEventListener('touchmove', onTouchMove);
+        stage.removeEventListener('touchend', onPointerLeave);
         window.removeEventListener('pointerleave', onPointerLeave);
         if (rafId) cancelAnimationFrame(rafId);
       });
