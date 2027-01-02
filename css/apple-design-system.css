@@ -1957,9 +1957,20 @@ button,
 
 .apple-footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
   gap: 40px;
   margin-bottom: 48px;
+}
+
+.apple-footer-grid:not(:has(> .apple-footer-col:nth-child(4))) {
+  grid-template-columns: 2fr repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .apple-footer-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
 }
 
 .apple-footer-brand h4 {
@@ -2024,13 +2035,21 @@ button,
 }
 
 @media (max-width: 768px) {
-  .apple-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .apple-footer {
+    padding: 44px 0 max(36px, env(safe-area-inset-bottom));
+  }
+  .apple-footer-grid,
+  .apple-footer-grid:not(:has(> .apple-footer-col:nth-child(4))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    margin-bottom: 32px;
+  }
+  .apple-footer-brand {
+    grid-column: 1 / -1;
   }
   .apple-footer-bottom {
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     align-items: flex-start;
   }
 }

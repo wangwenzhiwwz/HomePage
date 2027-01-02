@@ -2329,7 +2329,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   opacity: 0;
   transform: translateY(6px);
-  transition: all var(--duration-fast) var(--ease);
+  transition: opacity var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 
 .film-card:hover .film-play-btn {
@@ -2863,7 +2863,7 @@ html:has(.image-viewer[open]) {
   font: inherit;
   font-size: 0.84rem;
   font-weight: 550;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 
 .image-viewer button:hover {
@@ -2890,7 +2890,7 @@ html:has(.image-viewer[open]) {
   font-size: 0.84rem;
   white-space: nowrap;
   font-weight: 550;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 
 .viewer-source:hover {
@@ -4293,7 +4293,7 @@ html:has(.image-viewer[open]) {
   text-decoration: none;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: all var(--duration-fast) var(--ease);
+  transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 
 .social-pill-main {
@@ -4314,7 +4314,7 @@ html:has(.image-viewer[open]) {
   justify-content: center;
   color: var(--ink);
   flex-shrink: 0;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 
 .social-pill-text {
@@ -4483,7 +4483,7 @@ html:has(.image-viewer[open]) {
   background: transparent;
   border: 1px solid transparent;
   margin-bottom: 0;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 .editorial-layout:not([data-notion-enhanced]) > .editorial-back {
   margin-bottom: 28px;
@@ -4651,7 +4651,7 @@ html:has(.image-viewer[open]) {
 
 .notion-toc {
   position: sticky;
-  top: 106px;
+  top: 86px;
   padding: 16px 14px;
   border-radius: var(--radius-lg);
   background: var(--glass-card);
@@ -4659,7 +4659,7 @@ html:has(.image-viewer[open]) {
   backdrop-filter: var(--glass-blur);
   border: 1px solid transparent;
   box-shadow: var(--shadow-card);
-  max-height: calc(100vh - 132px);
+  max-height: calc(100vh - 108px);
   overflow-y: auto;
 }
 
@@ -4690,7 +4690,7 @@ html:has(.image-viewer[open]) {
   line-height: 1.4;
   color: var(--ink-secondary);
   text-decoration: none;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
 }
 
 .notion-toc-link.is-sub {
@@ -5068,7 +5068,7 @@ html:has(.image-viewer[open]) {
   backdrop-filter: var(--glass-blur-card);
   box-shadow: var(--shadow-card);
   text-decoration: none;
-  transition: all var(--duration-fast) var(--ease);
+  transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 .article-nav-card:hover {
   background: var(--glass-surface-hover);
@@ -5133,7 +5133,7 @@ html:has(.image-viewer[open]) {
   box-shadow: var(--shadow-card);
   text-decoration: none;
   color: var(--ink);
-  transition: all var(--duration-fast) var(--ease);
+  transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 .resource:hover {
   background: var(--glass-surface-hover);
@@ -5276,7 +5276,7 @@ pre code {
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 550;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
   cursor: pointer;
   z-index: 10;
 }
@@ -5333,7 +5333,7 @@ pre code {
   color: var(--ink-secondary);
   border: 1px solid var(--line);
   text-decoration: none;
-  transition: all var(--duration-fast) var(--ease);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
 }
 
 .tag-pill:hover {
@@ -5355,7 +5355,7 @@ pre code {
   text-align: center;
   text-decoration: none;
   color: var(--ink);
-  transition: all var(--duration-fast) var(--ease);
+  transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 
 .download-card:hover {
@@ -5387,10 +5387,10 @@ pre code {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 900;
   opacity: 0;
   transform: translateY(20px);
-  transition: all var(--duration-normal) var(--ease);
+  transition: opacity var(--duration-normal) var(--ease), transform var(--duration-normal) var(--ease), background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
   pointer-events: none;
   cursor: pointer;
 }
