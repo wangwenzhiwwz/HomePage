@@ -517,12 +517,10 @@ body[data-active-page="home"] #page-content {
   box-shadow: none;
 }
 
-#wwz-header.is-scrolled .apple-brand:hover {
-  background: rgba(0, 0, 0, 0.045);
-}
-
+#wwz-header.is-scrolled .apple-brand:hover,
 :root[data-theme="dark"] #wwz-header.is-scrolled .apple-brand:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  opacity: 0.68;
 }
 
 .apple-brand img {
@@ -750,7 +748,21 @@ body[data-active-page="home"] #page-content {
   transform: rotate(180deg) scale(1.15);
 }
 
-.apple-brand:focus-visible,
+.apple-brand:focus:not(:focus-visible),
+.apple-link:focus:not(:focus-visible),
+.apple-mobile-link:focus:not(:focus-visible),
+.apple-menu-toggle:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.apple-brand:focus-visible {
+  outline: 1.5px solid var(--line-strong);
+  outline-offset: 4px;
+  box-shadow: none;
+  border-radius: 8px;
+}
+
 .apple-link:focus-visible,
 .apple-mobile-link:focus-visible,
 .apple-icon-btn:focus-visible,
@@ -759,7 +771,6 @@ body[data-active-page="home"] #page-content {
   box-shadow: 0 0 0 2.5px rgba(17, 17, 17, 0.22);
 }
 
-:root[data-theme="dark"] .apple-brand:focus-visible,
 :root[data-theme="dark"] .apple-link:focus-visible,
 :root[data-theme="dark"] .apple-mobile-link:focus-visible,
 :root[data-theme="dark"] .apple-icon-btn:focus-visible,
@@ -1134,20 +1145,32 @@ body.drawer-locked {
     height: 44px;
     gap: 7px;
     padding: 0 8px 0 0;
+    border-radius: 0;
     font-size: 0.9rem;
     font-weight: 680;
     letter-spacing: -0.025em;
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    pointer-events: auto;
+  }
+
+  #wwz-header .apple-brand:hover,
+  #wwz-header .apple-brand:active,
+  #wwz-header .apple-brand:focus,
+  #wwz-header .apple-brand:focus-visible {
+    background: transparent;
     border-color: transparent;
     box-shadow: none;
-    pointer-events: auto;
+    outline: none;
+    transform: none;
   }
 
   #wwz-header .apple-brand:active {
     opacity: 0.58;
-    transform: none;
   }
 
   .apple-brand img {

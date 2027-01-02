@@ -352,6 +352,14 @@
       }, true);
     }
 
+    if (!header.dataset.brandBlurBound) {
+      header.dataset.brandBlurBound = 'true';
+      header.addEventListener('click', (e) => {
+        const navLink = e.target.closest('.apple-brand, .apple-link, .apple-mobile-link');
+        if (navLink && e.detail > 0) navLink.blur();
+      });
+    }
+
     const menuToggle = header.querySelector('#appleMenuToggle');
     const mobileDrawer = header.querySelector('#appleMobileDrawer');
 
