@@ -39,12 +39,12 @@
   <!-- Video DNS Prefetch (avoids unused TLS handshakes on initial load) & Design System -->
   <link rel="dns-prefetch" href="https://www.youtube.com">
   <link rel="dns-prefetch" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=86bfcc3d">
+  <link rel="stylesheet" href="css/site-system.css?v=d1585bd7">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
   <script src="data/works-data.js?v=afdcc79f" defer></script>
-  <script src="js/site-shell.js?v=5ac6ebc1" defer></script>
+  <script src="js/site-shell.js?v=e5d7c7e2" defer></script>
 </head>
 <body data-active-page="home">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -972,16 +972,213 @@
       </div>
     </section>
 
-    <!-- Section 06: Contact (Apple Minimalist) -->
+    <!-- Section 06: Craft & End-to-End Pipeline -->
+    <section class="section-block" id="pipeline">
+      <div class="wrap">
+        <div class="section-head" data-reveal="up">
+          <div class="section-head-copy">
+            <span class="kicker">06 / CRAFT &amp; PIPELINE</span>
+            <h2>From First Frame to Deployed System</h2>
+            <p>One continuous workflow connecting commercial directing, 3D CGI, local AI video labs, and lightweight web engineering.</p>
+          </div>
+          <a href="about.html" class="section-head-link">Full capabilities <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pipeline-shell" id="pipelineShowcase" data-reveal="up">
+          <div class="pipeline-steps" role="tablist" aria-label="Studio workflow stages">
+            <button type="button" class="pipeline-step is-active" role="tab" id="pipe-tab-0" aria-selected="true" aria-controls="pipe-panel-0" data-pipe-tab="0">
+              <span class="pipeline-step-num">01</span>
+              <span class="pipeline-step-icon" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
+              <strong>Direct &amp; Shoot</strong>
+              <small>Storyboards · Macro Films</small>
+            </button>
+            <button type="button" class="pipeline-step" role="tab" id="pipe-tab-1" aria-selected="false" aria-controls="pipe-panel-1" data-pipe-tab="1">
+              <span class="pipeline-step-num">02</span>
+              <span class="pipeline-step-icon" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
+              <strong>CGI &amp; Lighting</strong>
+              <small>Blender 3D · Photography</small>
+            </button>
+            <button type="button" class="pipeline-step" role="tab" id="pipe-tab-2" aria-selected="false" aria-controls="pipe-panel-2" data-pipe-tab="2">
+              <span class="pipeline-step-num">03</span>
+              <span class="pipeline-step-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <strong>AI Video Lab</strong>
+              <small>ComfyUI · SeedVR2</small>
+            </button>
+            <button type="button" class="pipeline-step" role="tab" id="pipe-tab-3" aria-selected="false" aria-controls="pipe-panel-3" data-pipe-tab="3">
+              <span class="pipeline-step-num">04</span>
+              <span class="pipeline-step-icon" aria-hidden="true"><i class="fa-solid fa-terminal"></i></span>
+              <strong>Web &amp; Systems</strong>
+              <small>Vanilla JS · Linux · IPv6</small>
+            </button>
+          </div>
+
+          <div class="pipeline-panels">
+            <!-- Panel 0: Direct & Shoot -->
+            <article class="pipeline-panel is-active" role="tabpanel" id="pipe-panel-0" aria-labelledby="pipe-tab-0" data-pipe-panel="0">
+              <div class="pipeline-panel-copy">
+                <span class="pipeline-panel-meta">STAGE 01 · COMMERCIAL CINEMA</span>
+                <h3>Product launch films engineered for clarity in seconds.</h3>
+                <p>Full-cycle concepting, beat sheets, shot planning, macro hardware cinematography, and finishing in DaVinci Resolve — backed by <span data-content-count="videos">21</span> published commercial films.</p>
+                <div class="pipeline-tags">
+                  <span class="badge">Storyboarding</span>
+                  <span class="badge">Macro Cinematography</span>
+                  <span class="badge">DaVinci Resolve</span>
+                  <span class="badge">Color Grading</span>
+                </div>
+                <a href="videos/" class="pipeline-panel-link">Browse all films <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+              <div class="pipeline-artifact" aria-hidden="true">
+                <div class="pipe-art-head"><span>SHOT SHEET · 24 FPS</span><span><i class="live-pulse-dot"></i> Active</span></div>
+                <div class="pipe-frames">
+                  <div class="pipe-frame"><span>F01</span><small>Hero Reveal</small></div>
+                  <div class="pipe-frame"><span>F02</span><small>Macro Rim</small></div>
+                  <div class="pipe-frame"><span>F03</span><small>Lockup</small></div>
+                </div>
+                <div class="pipe-art-foot"><span>Pre-prod: MediaStory</span><span>21 Films</span></div>
+              </div>
+            </article>
+
+            <!-- Panel 1: CGI & Lighting -->
+            <article class="pipeline-panel" role="tabpanel" id="pipe-panel-1" aria-labelledby="pipe-tab-1" data-pipe-panel="1" hidden>
+              <div class="pipeline-panel-copy">
+                <span class="pipeline-panel-meta">STAGE 02 · VISUAL STUDIES</span>
+                <h3>Physical lighting and Blender 3D built for hardware texture.</h3>
+                <p>Bridging studio product photography with controlled 3D CGI look-development to test reflections, material response, and camera choreography across <span data-content-count="works">81</span> visual works.</p>
+                <div class="pipeline-tags">
+                  <span class="badge">Blender 3D</span>
+                  <span class="badge">Studio Lighting</span>
+                  <span class="badge">Product Photography</span>
+                  <span class="badge">Look Dev</span>
+                </div>
+                <a href="works.html" class="pipeline-panel-link">Explore visual gallery <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+              <div class="pipeline-artifact" aria-hidden="true">
+                <div class="pipe-art-head"><span>SCENE SPEC · CGI</span><span>ZCOOL</span></div>
+                <div class="pipe-spec-rows">
+                  <div class="pipe-spec-row"><span>Engine</span><strong>Blender 3D · Cycles</strong></div>
+                  <div class="pipe-spec-row"><span>Discipline</span><strong>Photo / 3D / Lookdev</strong></div>
+                  <div class="pipe-spec-row"><span>Published Works</span><strong>81 Studies</strong></div>
+                </div>
+                <div class="pipe-art-foot"><span>Curated Archive</span><span>81 Works</span></div>
+              </div>
+            </article>
+
+            <!-- Panel 2: AI Video Lab -->
+            <article class="pipeline-panel" role="tabpanel" id="pipe-panel-2" aria-labelledby="pipe-tab-2" data-pipe-panel="2" hidden>
+              <div class="pipeline-panel-copy">
+                <span class="pipeline-panel-meta">STAGE 03 · GENERATIVE VIDEO LAB</span>
+                <h3>Repeatable ComfyUI pipelines instead of one-off prompts.</h3>
+                <p>Structured local node graphs focused on image-to-video motion, physical hardware consistency, keyframes, and SeedVR2 temporal restoration — with runtime validation logged explicitly.</p>
+                <div class="pipeline-tags">
+                  <span class="badge">ComfyUI</span>
+                  <span class="badge">Image-to-Video</span>
+                  <span class="badge">SeedVR2</span>
+                  <span class="badge">Consistency</span>
+                </div>
+                <a href="lab/" class="pipeline-panel-link">Open AI Video Lab <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+              <div class="pipeline-artifact" aria-hidden="true">
+                <div class="pipe-art-head"><span>NODE GRAPH · LOCAL</span><span>Verified Log</span></div>
+                <div class="pipe-nodes">
+                  <span class="pipe-node">KEYFRAME</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node is-accent">I2V GRAPH</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node">SEEDVR2</span>
+                </div>
+                <div class="pipe-art-foot"><span>Locked Seed Matrix</span><span>ComfyUI</span></div>
+              </div>
+            </article>
+
+            <!-- Panel 3: Web & Systems -->
+            <article class="pipeline-panel" role="tabpanel" id="pipe-panel-3" aria-labelledby="pipe-tab-3" data-pipe-panel="3" hidden>
+              <div class="pipeline-panel-copy">
+                <span class="pipeline-panel-meta">STAGE 04 · WEB CRAFT &amp; INFRASTRUCTURE</span>
+                <h3>Zero-bloat tools and rollback-first Linux infrastructure.</h3>
+                <p>From interactive web apps like WBoard and MediaStory to Debian/Ubuntu provisioning, IPv6 NAT64 routing diagnostics, TLS automation, and <span data-content-count="posts">8</span> documented field guides.</p>
+                <div class="pipeline-tags">
+                  <span class="badge">Zero-Dep JS</span>
+                  <span class="badge">Debian / Ubuntu</span>
+                  <span class="badge">IPv6 · NAT64</span>
+                  <span class="badge">Cloudflare Pages</span>
+                </div>
+                <a href="blog.html" class="pipeline-panel-link">Read field notes <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+              <div class="pipeline-artifact" aria-hidden="true">
+                <div class="pipe-art-head"><span>RUNTIME · EDGE</span><span>Rollback First</span></div>
+                <div class="pipe-spec-rows">
+                  <div class="pipe-spec-row"><span>Products</span><strong>WBoard · MediaStory</strong></div>
+                  <div class="pipe-spec-row"><span>Stack</span><strong>HTML · CSS · Vanilla JS</strong></div>
+                  <div class="pipe-spec-row"><span>Servers</span><strong>Linux · IPv6 · NAT64</strong></div>
+                </div>
+                <div class="pipe-art-foot"><span>Documented Guides</span><span>8 Notes</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Explore Further Bento -->
+    <section class="section-block" id="explore">
+      <div class="wrap">
+        <div class="section-head" data-reveal="up">
+          <div class="section-head-copy">
+            <span class="kicker">07 / EXPLORE FURTHER</span>
+            <h2>Inside the Studio &amp; Lab</h2>
+            <p>Deeper archives beyond the main navigation — experiments, current focus, and working philosophy.</p>
+          </div>
+        </div>
+
+        <div class="explore-bento" data-reveal="up">
+          <a href="lab/" class="explore-bento-card explore-bento-card--lead">
+            <div class="explore-card-top">
+              <span class="badge"><i class="fa-solid fa-microchip"></i> AI VIDEO LAB</span>
+              <span class="explore-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>AI Creation, Made Repeatable.</h3>
+            <p>Structured ComfyUI workflows, image-to-video experiments, hardware appearance consistency tests, and SeedVR2 restoration notes — keeping verified, pending, and failed states separate.</p>
+            <div class="explore-meta-row">
+              <span>Node Graphs</span>
+              <span>Image-to-Video</span>
+              <span>Runtime Validation</span>
+            </div>
+            <span class="explore-card-cta">Enter AI Lab <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="now.html" class="explore-bento-card">
+            <div class="explore-card-top">
+              <span class="badge"><i class="fa-solid fa-clock"></i> NOW</span>
+              <span class="explore-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>Current Focus Snapshot</h3>
+            <p>A living editorial overview of what I’m exploring across commercial video, AI pipelines, web apps, and Linux networking.</p>
+            <span class="explore-card-cta">Read snapshot <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="about.html" class="explore-bento-card">
+            <div class="explore-card-top">
+              <span class="badge"><i class="fa-solid fa-compass"></i> STUDIO</span>
+              <span class="explore-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>Philosophy &amp; Process</h3>
+            <p>How visual storytelling and practical systems engineering connect — from brief framing to verifiable handoff.</p>
+            <span class="explore-card-cta">About WWZ.iM <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Contact (Apple Minimalist) -->
     <section class="section-block" id="contact">
       <div class="wrap">
         <div class="contact-box contact-box--editorial" data-reveal="up">
           <div class="contact-copy">
             <div class="contact-live-status">
               <span class="live-pulse-dot" aria-hidden="true"></span>
-              <span>Available for select commissions · 2026</span>
+              <span>Available for select commissions · 2027</span>
             </div>
-            <span class="kicker">06 / GET IN TOUCH</span>
+            <span class="kicker">08 / GET IN TOUCH</span>
             <h2>Let’s build something worth watching.</h2>
             <p>Commercial film directing, generative AI workflows, bespoke web utilities, and technical collaboration.</p>
           </div>
@@ -1092,7 +1289,9 @@
     <a href="#notes" class="rail-dot" data-rail-target="notes" aria-label="Notes"><span>03 · Notes</span></a>
     <a href="#apps" class="rail-dot" data-rail-target="apps" aria-label="Apps"><span>04 · Apps</span></a>
     <a href="#tools" class="rail-dot" data-rail-target="tools" aria-label="Tools"><span>05 · Tools</span></a>
-    <a href="#contact" class="rail-dot" data-rail-target="contact" aria-label="Contact"><span>06 · Contact</span></a>
+    <a href="#pipeline" class="rail-dot" data-rail-target="pipeline" aria-label="Pipeline"><span>06 · Pipeline</span></a>
+    <a href="#explore" class="rail-dot" data-rail-target="explore" aria-label="Explore"><span>07 · Explore</span></a>
+    <a href="#contact" class="rail-dot" data-rail-target="contact" aria-label="Contact"><span>08 · Contact</span></a>
   </nav>
 
   <!-- Video Player Modal Dialog -->

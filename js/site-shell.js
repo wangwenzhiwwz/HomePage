@@ -1145,6 +1145,49 @@
   };
 
   // About Page Sliding Discipline Tabs + Horizontal Carousel Track
+  const initPipelineShowcase = () => {
+    const shell = document.getElementById('pipelineShowcase');
+    if (!shell || shell.dataset.bound) return;
+    shell.dataset.bound = 'true';
+
+    const tabs = [...shell.querySelectorAll('[data-pipe-tab]')];
+    const panels = [...shell.querySelectorAll('[data-pipe-panel]')];
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (index) => {
+      tabs.forEach((tab, idx) => {
+        const isActive = idx === index;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+      panels.forEach((panel, idx) => {
+        const isActive = idx === index;
+        panel.hidden = !isActive;
+        panel.classList.toggle('is-active', isActive);
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = (idx + 1) % tabs.length;
+          activate(next);
+          tabs[next].focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = (idx - 1 + tabs.length) % tabs.length;
+          activate(prev);
+          tabs[prev].focus();
+        }
+      });
+    });
+
+    activate(0);
+  };
+
   const initAboutSlider = () => {
     const shell = document.getElementById('aboutSliderShell');
     if (!shell || shell.dataset.bound) return;
@@ -1599,6 +1642,7 @@
     initScrollReveals();
     initNotionArticleLayout();
     initAboutSlider();
+    initPipelineShowcase();
     initInteractiveSpecular();
     initHeroKinetic();
     initSectionRail();
