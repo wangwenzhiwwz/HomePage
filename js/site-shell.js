@@ -1764,18 +1764,8 @@
 
         const finish = () => {
           activeScrollRaf = null;
-          const finalDest = getAnchorDestY(target, hash);
-          if (Math.abs(window.scrollY - finalDest) > 4) {
-            window.scrollTo({ top: finalDest, behavior: 'auto' });
-          }
           clearTimeout(hashReleaseTimer);
           hashReleaseTimer = setTimeout(() => root.classList.remove('is-hash-jumping'), 120);
-          if (hash !== '#home' && hash !== '#page-content') {
-            target.classList.remove('is-anchor-arrived');
-            void target.offsetWidth;
-            target.classList.add('is-anchor-arrived');
-            setTimeout(() => target.classList.remove('is-anchor-arrived'), 520);
-          }
         };
 
         try { history.replaceState(history.state, '', hash); } catch (_) {}
@@ -1786,16 +1776,17 @@
           return;
         }
 
-        const duration = Math.min(760, Math.max(460, dist * 0.22));
+        // Force full layout height once before starting so target stays locked (zero mid-flight drift or end snap)
+        const lockedDestY = getAnchorDestY(target, hash);
+        const duration = Math.min(720, Math.max(420, Math.abs(lockedDestY - startY) * 0.2));
         const startTime = performance.now();
-        // Smooth Apple-like ease-out-quint
-        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+        // Smooth single-deceleration ease-out-quart (glides smoothly to an exact dead stop, zero bounce)
+        const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
         const step = (now) => {
           const elapsed = now - startTime;
           const t = Math.min(1, elapsed / duration);
-          const liveDest = getAnchorDestY(target, hash);
-          const nextY = startY + (liveDest - startY) * easeOutQuint(t);
+          const nextY = Math.round(startY + (lockedDestY - startY) * easeOutQuart(t));
           window.scrollTo({ top: nextY, behavior: 'auto' });
           if (t < 1) {
             activeScrollRaf = requestAnimationFrame(step);
