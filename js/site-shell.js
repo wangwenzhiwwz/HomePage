@@ -1383,21 +1383,18 @@
           return `
         <div class="film-card film-card--hero js-video" data-video="${escapeHtml(v.embed)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
           <div class="film-thumb">
+            ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ''}
             <img src="${escapeHtml(resolveAsset(v.image))}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" width="800" height="450">
-            <div class="film-hero-scrim" aria-hidden="true"></div>
-            <div class="film-hero-overlay">
-              <div class="film-hero-top">
-                ${pinned ? `<span class="film-pin-badge"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : `<span class="film-year-chip">${escapeHtml(v.year)}</span>`}
-                <span class="film-hero-kicker">FEATURED · ${escapeHtml(v.year)}</span>
+          </div>
+          <div class="film-hero-bar">
+            <div class="film-hero-copy">
+              <div class="film-meta">
+                <span>FEATURED</span>
+                <span>${escapeHtml(v.year)}</span>
               </div>
-              <div class="film-hero-bottom">
-                <div class="film-hero-copy">
-                  <h3>${escapeHtml(v.title)}</h3>
-                  <p>${escapeHtml(desc)}</p>
-                </div>
-                <span class="film-play-pill"><i class="fa-solid fa-play"></i> Watch Film</span>
-              </div>
+              <h3>${escapeHtml(v.title)}</h3>
             </div>
+            <span class="film-play-pill"><i class="fa-solid fa-play"></i> Watch Film</span>
           </div>
         </div>`;
         }
