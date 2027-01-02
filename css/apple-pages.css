@@ -1332,7 +1332,7 @@
 @media (max-width: 768px) {
   .qj-hero {
     min-height: 100svh;
-    padding: calc(78px + env(safe-area-inset-top)) 0 calc(92px + env(safe-area-inset-bottom));
+    padding: calc(64px + env(safe-area-inset-top)) 0 max(36px, env(safe-area-inset-bottom));
     border-top: none;
   }
   .qj-grid-overlay {
@@ -5403,8 +5403,8 @@ pre code {
 
 @media (max-width: 768px) {
   .mobile-fab {
-    bottom: calc(82px + env(safe-area-inset-bottom));
-    right: 14px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: 16px;
   }
 }
 

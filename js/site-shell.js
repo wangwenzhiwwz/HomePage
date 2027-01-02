@@ -359,6 +359,7 @@
       menuToggle.dataset.bound = 'true';
       const closeDrawer = () => {
         mobileDrawer.classList.remove('is-open');
+        header.classList.remove('is-menu-open');
         menuToggle.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
         document.documentElement.classList.remove('drawer-locked');
@@ -369,6 +370,7 @@
 
       const openDrawer = () => {
         mobileDrawer.classList.add('is-open');
+        header.classList.add('is-menu-open');
         menuToggle.classList.add('is-active');
         menuToggle.setAttribute('aria-expanded', 'true');
         document.documentElement.classList.add('drawer-locked');
