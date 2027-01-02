@@ -47,8 +47,8 @@
   --brand-ink: #111111;
   --brand-soft: rgba(0, 0, 0, 0.04);
   --brand-glow: rgba(165, 180, 252, 0.42);
-  --brand-gradient: linear-gradient(110deg, #bae6fd 0%, #c7d2fe 20%, #e9d5ff 40%, #fef08a 60%, #a7f3d0 80%, #bae6fd 100%);
-  --brand-gradient-hover: linear-gradient(110deg, #7dd3fc 0%, #a5b4fc 20%, #d8b4fe 40%, #fde047 60%, #6ee7b7 80%, #7dd3fc 100%);
+  --brand-gradient: linear-gradient(90deg, #fef08a 0%, #bae6fd 14%, #a7f3d0 28%, #fde68a 40%, #bae6fd 52%, #a7f3d0 66%, #e9d5ff 80%, #fef08a 100%);
+  --brand-gradient-hover: linear-gradient(90deg, #fde047 0%, #7dd3fc 14%, #6ee7b7 28%, #fcd34d 40%, #7dd3fc 52%, #6ee7b7 66%, #d8b4fe 80%, #fde047 100%);
   --status-live: #10b981;
 
   /* Monochrome Neutrals */
@@ -130,8 +130,8 @@
   --brand-ink: #f5f5f7;
   --brand-soft: rgba(255, 255, 255, 0.07);
   --brand-glow: rgba(167, 139, 250, 0.42);
-  --brand-gradient: linear-gradient(110deg, #7dd3fc 0%, #a5b4fc 20%, #d8b4fe 40%, #fde68a 60%, #6ee7b7 80%, #7dd3fc 100%);
-  --brand-gradient-hover: linear-gradient(110deg, #38bdf8 0%, #818cf8 20%, #c084fc 40%, #fcd34d 60%, #34d399 80%, #38bdf8 100%);
+  --brand-gradient: linear-gradient(90deg, #fde68a 0%, #7dd3fc 14%, #6ee7b7 28%, #fcd34d 40%, #7dd3fc 52%, #6ee7b7 66%, #c4b5fd 80%, #fde68a 100%);
+  --brand-gradient-hover: linear-gradient(90deg, #fcd34d 0%, #38bdf8 14%, #34d399 28%, #fbbf24 40%, #38bdf8 52%, #34d399 66%, #a78bfa 80%, #fcd34d 100%);
   --status-live: #34d399;
 
   /* Monochrome Neutrals */
@@ -1314,8 +1314,7 @@ button,
 
 @keyframes wwz-aurora-flow {
   0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 .btn-primary,
@@ -1347,12 +1346,12 @@ button,
   inset: -7px;
   border-radius: inherit;
   background: var(--brand-gradient);
-  background-size: 280% 280%;
+  background-size: 200% 100%;
   filter: blur(18px);
   opacity: 0.78;
   z-index: -2;
   pointer-events: none;
-  animation: wwz-aurora-flow 5.5s ease-in-out infinite;
+  animation: wwz-aurora-flow 5.5s linear infinite;
   will-change: background-position, opacity;
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
@@ -1369,12 +1368,12 @@ button,
   inset: -1.5px;
   border-radius: inherit;
   background: var(--brand-gradient);
-  background-size: 280% 280%;
+  background-size: 200% 100%;
   filter: blur(1px);
   opacity: 0.82;
   z-index: -1;
   pointer-events: none;
-  animation: wwz-aurora-flow 5.5s ease-in-out infinite;
+  animation: wwz-aurora-flow 5.5s linear infinite;
   will-change: background-position;
   transition: opacity 0.3s ease;
 }
