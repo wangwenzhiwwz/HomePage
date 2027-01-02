@@ -572,6 +572,7 @@
   background: transparent;
   color: var(--ink);
   flex-shrink: 0;
+  margin-bottom: -6px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -653,7 +654,7 @@
 }
 
 .qj-pet.is-excited .pet-live-gem {
-  filter: drop-shadow(0 0 6px var(--status-live));
+  filter: drop-shadow(0 0 8px #fbbf24);
 }
 
 .pet-head-group {
@@ -703,35 +704,39 @@
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.72));
 }
 
-/* 3D vinyl/ceramic light & OLED dark palettes */
-.pet-3d-spec { stop-color: #ffffff; }
-.pet-3d-mid { stop-color: #f3f3f6; }
-.pet-3d-shade { stop-color: #d6d7e0; }
-.pet-3d-bounce { stop-color: #ecebf2; }
-.pet-visor-spec { stop-color: #363642; }
-.pet-visor-top { stop-color: #191920; }
-.pet-visor-bot { stop-color: #07070a; }
-.pet-stroke { stroke: rgba(0, 0, 0, 0.09); }
-.pet-belly { fill: rgba(255, 255, 255, 0.78); }
-.pet-ear-warm { stop-color: #f3c9d0; }
-.pet-ear-soft { stop-color: #f6e6e9; }
-.pet-blush-stop { stop-color: #f4a4b4; }
-.pet-nose { fill: #f5b8c3; }
-.pet-gem-mid { stop-color: var(--status-live); }
+/* Rich 3D designer vinyl palette: sunlit cream-peach, indigo glass visor, rosy ears & golden bell */
+.pet-3d-spec { stop-color: #fffdf8; }
+.pet-3d-mid { stop-color: #ffefd6; }
+.pet-3d-shade { stop-color: #d6cfe8; }
+.pet-3d-bounce { stop-color: #ffe2cc; }
+.pet-visor-spec { stop-color: #393b6b; }
+.pet-visor-top { stop-color: #191c3a; }
+.pet-visor-bot { stop-color: #090b1b; }
+.pet-stroke { stroke: rgba(94, 72, 112, 0.14); }
+.pet-belly { fill: rgba(255, 252, 245, 0.85); }
+.pet-ear-warm { stop-color: #ff9eb4; }
+.pet-ear-soft { stop-color: #ffe1d6; }
+.pet-blush-stop { stop-color: #ff7f9c; }
+.pet-nose { fill: #ff9bb1; }
+.pet-tail-tip { stroke: #f7c59f; }
+.pet-collar { stroke: #f59e8b; }
+.pet-gem-mid { stop-color: #fbbf24; }
 
-:root[data-theme="dark"] .pet-3d-spec { stop-color: #525260; }
-:root[data-theme="dark"] .pet-3d-mid { stop-color: #2b2b34; }
-:root[data-theme="dark"] .pet-3d-shade { stop-color: #16161c; }
-:root[data-theme="dark"] .pet-3d-bounce { stop-color: #24242d; }
-:root[data-theme="dark"] .pet-visor-spec { stop-color: #1c1c24; }
-:root[data-theme="dark"] .pet-visor-top { stop-color: #0b0b0f; }
-:root[data-theme="dark"] .pet-visor-bot { stop-color: #000000; }
-:root[data-theme="dark"] .pet-stroke { stroke: rgba(255, 255, 255, 0.16); }
-:root[data-theme="dark"] .pet-belly { fill: rgba(255, 255, 255, 0.06); }
-:root[data-theme="dark"] .pet-ear-warm { stop-color: #6b4b53; }
-:root[data-theme="dark"] .pet-ear-soft { stop-color: #3a2d33; }
-:root[data-theme="dark"] .pet-blush-stop { stop-color: #ec8ca1; }
-:root[data-theme="dark"] .pet-nose { fill: #f2a2b3; }
+:root[data-theme="dark"] .pet-3d-spec { stop-color: #5b5475; }
+:root[data-theme="dark"] .pet-3d-mid { stop-color: #312c47; }
+:root[data-theme="dark"] .pet-3d-shade { stop-color: #191727; }
+:root[data-theme="dark"] .pet-3d-bounce { stop-color: #3b2d3e; }
+:root[data-theme="dark"] .pet-visor-spec { stop-color: #24264a; }
+:root[data-theme="dark"] .pet-visor-top { stop-color: #0e1024; }
+:root[data-theme="dark"] .pet-visor-bot { stop-color: #04050d; }
+:root[data-theme="dark"] .pet-stroke { stroke: rgba(226, 214, 255, 0.2); }
+:root[data-theme="dark"] .pet-belly { fill: rgba(255, 224, 200, 0.1); }
+:root[data-theme="dark"] .pet-ear-warm { stop-color: #f47292; }
+:root[data-theme="dark"] .pet-ear-soft { stop-color: #6b3f54; }
+:root[data-theme="dark"] .pet-blush-stop { stop-color: #fb7185; }
+:root[data-theme="dark"] .pet-nose { fill: #fda4af; }
+:root[data-theme="dark"] .pet-tail-tip { stroke: #d8a48f; }
+:root[data-theme="dark"] .pet-collar { stroke: #fb7185; }
 
 .pet-tail {
   transform-origin: 124px 136px;
@@ -782,8 +787,8 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #f5f5f8 68%, #c9cad4 100%);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #bae6fd 58%, #7dd3fc 100%);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.65);
   transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0);
   animation: pet-blink 5.4s infinite;
 }
@@ -1017,6 +1022,7 @@
 }
 
 .qj-dot {
+  position: relative;
   width: 6px;
   height: 6px;
   padding: 0;
@@ -1027,6 +1033,13 @@
   transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.26s ease;
 }
 
+/* Generous invisible tap target around tiny indicator dots (mobile friendly) */
+.qj-dot::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
 .qj-dot.is-active {
   width: 18px;
   background: var(--ink);
@@ -1034,11 +1047,6 @@
 
 .qj-dot:hover {
   background: var(--ink-secondary);
-}
-
-.qj-dot.is-active {
-  transform: scale(1.3);
-  background: var(--ink);
 }
 
 /* Bottom 4-Card Frosted Strip (Normal Neutral at Rest & Selected; Multi-Color Gradient on Hover Only) */
@@ -1567,21 +1575,21 @@
   .qj-sub-roles > span:not(:first-child)::before {
     margin-right: 8px;
   }
-  /* Tuck the Studio Cat naturally into the open space beside Explore Apps (zero empty void!) */
+  /* Position Studio Cat lower beside the bottom edge of Explore Apps for calmer balance */
   .qj-interactive-cluster {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
     max-width: 100%;
     gap: 0;
-    margin-top: -84px;
+    margin-top: -48px;
     pointer-events: none;
   }
   .qj-pet {
     width: 126px;
     align-self: flex-end;
     margin-right: 6px;
-    margin-bottom: -22px;
+    margin-bottom: -24px;
     z-index: 5;
     pointer-events: auto;
   }
@@ -1653,7 +1661,7 @@
 
 @media (max-width: 370px) {
   .qj-interactive-cluster {
-    margin-top: -54px;
+    margin-top: -28px;
   }
   .qj-pet {
     width: 108px;
@@ -5481,18 +5489,29 @@ pre code {
 
 .copy-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink-secondary);
-  padding: 4px 12px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 550;
-  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+  transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
   cursor: pointer;
   z-index: 10;
+}
+
+@media (max-width: 640px) {
+  .copy-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+  }
 }
 
 .copy-btn:hover {
@@ -5613,6 +5632,14 @@ pre code {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+.mobile-fab.visible:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.mobile-fab.visible:active {
+  transform: scale(0.92);
 }
 
 @media (max-width: 768px) {
@@ -5962,14 +5989,19 @@ pre code {
 .about-tab-btn {
   position: relative;
   z-index: 1;
-  padding: 9px 18px;
+  min-height: 38px;
+  padding: 8px 18px;
   border-radius: var(--radius-pill);
   font-size: var(--text-ui);
   font-weight: 550;
   color: var(--ink-secondary);
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform var(--duration-fast) var(--ease);
+}
+
+.about-tab-btn:hover {
+  color: var(--ink);
 }
 
 .about-tab-btn[aria-selected="true"] {

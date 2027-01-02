@@ -43,7 +43,7 @@
   <!-- Video DNS Prefetch (avoids unused TLS handshakes on initial load) & Design System -->
   <link rel="dns-prefetch" href="https://www.youtube.com">
   <link rel="dns-prefetch" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=603cd437">
+  <link rel="stylesheet" href="css/site-system.css?v=b21876a9">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
@@ -173,12 +173,18 @@
                         <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                       </radialGradient>
 
-                      <!-- 3D glowing status gem -->
-                      <radialGradient id="petGem3D" cx="35%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#a7f3d0"/>
-                        <stop offset="48%" class="pet-gem-mid"/>
-                        <stop offset="100%" stop-color="#047857"/>
+                      <!-- 3D glowing golden kitty bell charm -->
+                      <radialGradient id="petGem3D" cx="35%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#fef9c3"/>
+                        <stop offset="45%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#d97706"/>
                       </radialGradient>
+                      <!-- Iridescent visor sheen -->
+                      <linearGradient id="petVisorSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45"/>
+                        <stop offset="50%" stop-color="#e9d5ff" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#fde68a" stop-opacity="0.38"/>
+                      </linearGradient>
                     </defs>
 
                     <!-- Soft Grounded Dual-Layer Shadow -->
@@ -188,6 +194,7 @@
                     <!-- Plump Curling 3D Tail -->
                     <g class="pet-tail">
                       <path d="M121 142 C148 142, 160 124, 152 108 C148 100, 138 103, 140 112 C144 126, 136 131, 120 131" fill="url(#petTail3D)" class="pet-stroke" stroke-width="1.3" stroke-linecap="round"/>
+                      <path d="M148 104 C152 106, 153 111, 151 115" class="pet-tail-tip" stroke-width="7.5" stroke-linecap="round"/>
                       <path d="M143 107 C147 110, 149 116, 146 123" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
                     </g>
 
@@ -198,10 +205,11 @@
                     <!-- Subtle Chin Cast Shadow (gives real head-over-body depth!) -->
                     <ellipse cx="90" cy="109" rx="28" ry="10" fill="url(#petChinAO)"/>
 
-                    <!-- Minimal Soft Collar + 3D Emerald Bell Charm -->
-                    <path d="M62 105 Q90 115 118 105" stroke="currentColor" stroke-opacity="0.16" stroke-width="4.2" stroke-linecap="round"/>
-                    <circle cx="90" cy="112" r="5" fill="url(#petGem3D)" class="pet-live-gem"/>
-                    <circle cx="88.4" cy="110.4" r="1.4" fill="#ffffff" fill-opacity="0.85"/>
+                    <!-- Colored Soft Collar Ribbon + 3D Golden Bell Charm -->
+                    <path d="M62 105 Q90 115 118 105" class="pet-collar" stroke-width="4.6" stroke-linecap="round"/>
+                    <circle cx="90" cy="113" r="5.6" fill="url(#petGem3D)" class="pet-live-gem"/>
+                    <path d="M87.4 115 Q90 116.8 92.6 115" stroke="#92400e" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+                    <circle cx="88.1" cy="110.8" r="1.6" fill="#ffffff" fill-opacity="0.9"/>
 
                     <!-- Stubby Adorable 3D Front Paws with tiny toe lines -->
                     <g>
@@ -238,9 +246,9 @@
 
                       <!-- Deep Glossy Rounded Glass Visor Faceplate -->
                       <rect x="49" y="54" width="82" height="45" rx="22.5" fill="url(#petVisor3D)"/>
-                      <!-- Soft Upper Curved Glass Reflection -->
-                      <path d="M62 61 C74 56.5, 106 56.5, 118 61" stroke="url(#petGloss)" stroke-width="4.2" stroke-linecap="round"/>
-                      <ellipse cx="66" cy="64" rx="8" ry="2.6" transform="rotate(-12 66 64)" fill="#ffffff" fill-opacity="0.22"/>
+                      <!-- Soft Upper Curved Iridescent Glass Reflection -->
+                      <path d="M62 61 C74 56.5, 106 56.5, 118 61" stroke="url(#petVisorSheen)" stroke-width="4.8" stroke-linecap="round"/>
+                      <ellipse cx="66" cy="64" rx="8" ry="2.6" transform="rotate(-12 66 64)" fill="#ffffff" fill-opacity="0.28"/>
                       <!-- Subtle Bottom Glass Bounce Rim -->
                       <path d="M66 94 C78 97.5, 102 97.5, 114 94" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.6" stroke-linecap="round"/>
 

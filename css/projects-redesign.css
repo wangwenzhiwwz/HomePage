@@ -118,6 +118,8 @@
   box-shadow: var(--shadow-sm);
   font-size: var(--text-ui, .875rem);
   font-weight: 650;
+  text-decoration: none;
+  user-select: none;
   transition: transform .25s var(--ease), background-color .25s ease, box-shadow .25s ease;
 }
 
@@ -202,15 +204,27 @@
 }
 
 .projects-filter {
-  min-height: 35px;
-  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 15px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--ink-secondary);
   background: transparent;
-  font: 600 .74rem inherit;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform .2s var(--ease), background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.projects-filter:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--bg-secondary);
 }
 
 .projects-filter[aria-pressed=true] {

@@ -1248,6 +1248,15 @@ button,
 [role="button"],
 .btn,
 .filter-pill,
+.filter-chip,
+.section-head-link,
+.projects-button,
+.projects-filter,
+.copy-btn,
+.mobile-fab,
+.pipeline-step,
+.qj-dot,
+.about-tab-btn,
 .ios-tab-item,
 .film-card,
 .tool-card,
@@ -1268,9 +1277,36 @@ button,
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
+  user-select: none;
   transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), opacity var(--duration-fast) var(--ease);
   cursor: pointer;
   white-space: nowrap;
+}
+
+/* Unified tactile press, disabled clarity, and keyboard focus rings for all buttons */
+:is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step):active {
+  transform: scale(0.968);
+  transition-duration: 0.1s;
+}
+
+:is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step, .qj-dot, .mobile-fab):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step, .qj-dot, .mobile-fab):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2.5px rgba(17, 17, 17, 0.24);
+}
+
+:root[data-theme="dark"] :is(.btn, .hero-reel-btn, .hero-apps-link, .filter-pill, .filter-chip, .section-head-link, .projects-button, .projects-filter, .copy-btn, .aperture-btn, .about-tab-btn, .pipeline-step, .qj-dot, .mobile-fab):focus-visible {
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.36);
+}
+
+:is(.btn, .filter-pill, .filter-chip, .projects-button, .projects-filter, .copy-btn):disabled,
+:is(.btn, .filter-pill, .filter-chip, .projects-button, .projects-filter, .copy-btn)[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 @keyframes wwz-aurora-flow {
@@ -1499,7 +1535,11 @@ button,
 }
 
 .filter-pill {
-  padding: 7px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
   border-radius: var(--radius-pill);
   font-size: var(--text-ui);
   font-weight: 550;
@@ -1509,6 +1549,7 @@ button,
   backdrop-filter: var(--glass-blur-card);
   border: 1px solid transparent;
   cursor: pointer;
+  user-select: none;
   box-shadow: var(--shadow-sm);
   transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), opacity var(--duration-fast) var(--ease);
 }
@@ -1564,6 +1605,7 @@ button,
   font-size: var(--text-ui);
   font-weight: 550;
   color: var(--ink);
+  text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
   transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
