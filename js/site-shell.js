@@ -631,6 +631,20 @@
         }, 220);
       });
 
+      // Subtle boop & advance focus highlight when clicking/tapping the Studio Cat
+      const onPetClick = () => {
+        illo.classList.remove('is-booped');
+        void illo.offsetWidth;
+        illo.classList.add('is-booped');
+        if (slides.length) {
+          const activeDot = [...dots].findIndex(d => d.classList.contains('is-active'));
+          const target = dots[(activeDot + 1) % slides.length];
+          if (target) target.click();
+        }
+      };
+      illo.addEventListener('click', onPetClick);
+      cleanups.push(() => illo.removeEventListener('click', onPetClick));
+
       // Idle-sleeping pupil lerp tracking (sleeps at rest & when Hero leaves viewport)
       const clampVal = (v, min, max) => Math.min(max, Math.max(min, v));
       let tEyeX = 0, tEyeY = 0, cEyeX = 0, cEyeY = 0;

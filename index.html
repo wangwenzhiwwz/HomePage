@@ -43,12 +43,12 @@
   <!-- Video DNS Prefetch (avoids unused TLS handshakes on initial load) & Design System -->
   <link rel="dns-prefetch" href="https://www.youtube.com">
   <link rel="dns-prefetch" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=7f089e7e">
+  <link rel="stylesheet" href="css/site-system.css?v=0f159d19">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
   <script src="data/works-data.js?v=afdcc79f" defer></script>
-  <script src="js/site-shell.js?v=123e4fd1" defer></script>
+  <script src="js/site-shell.js?v=34a19403" defer></script>
 </head>
 <body data-active-page="home">
   <a class="skip" href="#page-content">Skip to content</a>
@@ -96,8 +96,87 @@
               </div>
             </div>
 
-            <!-- Crisp Apple-Style Interactive Studio Focus Card (replaces line-art character) -->
+            <!-- Sculptural Interactive Studio Cat Companion + Frosted Focus Card -->
             <div class="qj-interactive-cluster">
+              <button type="button" class="qj-pet" id="heroIllo" aria-label="Studio cat companion — click to switch focus highlight">
+                <span class="qj-pet-motion" aria-hidden="true">
+                  <svg class="qj-pet-svg" viewBox="0 0 180 180" fill="none">
+                    <defs>
+                      <radialGradient id="petShadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="petBodyGrad" x1="25%" y1="10%" x2="78%" y2="92%">
+                        <stop offset="0%" class="pet-stop-top"/>
+                        <stop offset="56%" class="pet-stop-mid"/>
+                        <stop offset="100%" class="pet-stop-bot"/>
+                      </linearGradient>
+                      <linearGradient id="petHeadGrad" x1="24%" y1="8%" x2="76%" y2="90%">
+                        <stop offset="0%" class="pet-stop-top"/>
+                        <stop offset="62%" class="pet-stop-mid"/>
+                        <stop offset="100%" class="pet-stop-bot"/>
+                      </linearGradient>
+                      <linearGradient id="petVisorGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" class="pet-visor-top"/>
+                        <stop offset="100%" class="pet-visor-bot"/>
+                      </linearGradient>
+                      <linearGradient id="petRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Soft Grounded Contact Shadow -->
+                    <ellipse cx="90" cy="158" rx="48" ry="8" fill="url(#petShadow)"/>
+
+                    <!-- Gently Swaying Sculptural Tail -->
+                    <g class="pet-tail">
+                      <path d="M126 142 C152 140, 160 122, 148 109 C143 104, 136 107, 139 113 C145 123, 140 132, 123 133" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Ceramic Seated Body -->
+                    <path d="M56 147 C52 120, 62 96, 90 96 C118 96, 128 120, 124 147 C123 153, 117 156, 110 156 L70 156 C63 156, 57 153, 56 147 Z" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.6"/>
+                    <!-- Soft Belly Sheen -->
+                    <ellipse cx="90" cy="134" rx="20" ry="16" class="pet-belly"/>
+                    <!-- Subtle Front Paws -->
+                    <ellipse cx="76" cy="152" rx="10" ry="5.5" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.4"/>
+                    <ellipse cx="104" cy="152" rx="10" ry="5.5" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.4"/>
+
+                    <!-- Minimal Collar Ring + Live Status Gem -->
+                    <path d="M67 104 Q90 112 113 104" stroke="currentColor" stroke-opacity="0.18" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="90" cy="109" r="3.4" class="pet-live-gem"/>
+
+                    <!-- Left & Right Sculpted Ears (with subtle twitch) -->
+                    <g class="pet-ear-left">
+                      <path d="M52 67 L44 33 C43 28, 48 25, 53 28 L76 44 Z" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M55 60 L50 38 C50 36, 52 35, 54 36 L69 47 Z" class="pet-inner-ear"/>
+                    </g>
+                    <g class="pet-ear-right">
+                      <path d="M128 67 L136 33 C137 28, 132 25, 127 28 L104 44 Z" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M125 60 L130 38 C130 36, 128 35, 126 36 L111 47 Z" class="pet-inner-ear"/>
+                    </g>
+
+                    <!-- Plump Ceramic Squircle Head -->
+                    <rect x="44" y="42" width="92" height="68" rx="34" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6"/>
+                    <!-- Top Glass Specular Rim Highlight -->
+                    <path d="M60 52 C74 45, 106 45, 120 52" stroke="url(#petRimGrad)" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Dark Obsidian Visor Faceplate -->
+                    <rect x="55" y="59" width="70" height="36" rx="18" fill="url(#petVisorGrad)"/>
+                    <!-- Subtle Visor Glare -->
+                    <path d="M65 65 C76 61.5, 92 61.5, 102 64" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Delicate Little Nose Dot -->
+                    <path d="M87.5 85.5 L92.5 85.5 L90 88.5 Z" fill="#ffffff" fill-opacity="0.6"/>
+                  </svg>
+
+                  <!-- Living Cursor-Tracking & Blinking LED Eyes inside Visor -->
+                  <span class="pet-eye pet-eye-left"><i></i></span>
+                  <span class="pet-eye pet-eye-right"><i></i></span>
+                </span>
+              </button>
+
               <div class="qj-bubble-wrap" id="heroBubbleWrap" role="region" aria-label="Interactive studio focus guide">
                 <div class="qj-bubble-view" id="heroBubbleView" tabindex="0">
                   <div class="qj-card-head">

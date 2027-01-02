@@ -547,14 +547,176 @@
   }
 }
 
-/* Refined Apple-Style Interactive Studio Focus Card */
+/* Sculptural Interactive Studio Cat Companion + Frosted Focus Card */
 .qj-interactive-cluster {
   position: relative;
   z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
+  gap: 12px;
   width: 100%;
+  --eye-x: 0px;
+  --eye-y: 0px;
+}
+
+.qj-pet {
+  position: relative;
+  width: clamp(118px, 10.5vw, 152px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qj-pet.is-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.qj-pet:focus-visible {
+  outline: 1.5px solid var(--line-strong);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.qj-pet-motion {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 88%;
+  animation: pet-breathe 4.8s ease-in-out infinite;
+}
+
+.qj-pet:hover .qj-pet-motion {
+  transform: translateY(-3px);
+}
+
+.qj-pet.is-booped .qj-pet-motion {
+  animation: pet-boop 0.48s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes pet-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.018); }
+}
+
+@keyframes pet-boop {
+  0% { transform: translateY(0) scale(1, 1); }
+  28% { transform: translateY(3px) scale(1.07, 0.9); }
+  62% { transform: translateY(-10px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.qj-pet-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.08));
+}
+
+:root[data-theme="dark"] .qj-pet-svg {
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+}
+
+.pet-stop-top { stop-color: #ffffff; }
+.pet-stop-mid { stop-color: #f2f2f5; }
+.pet-stop-bot { stop-color: #dcdce2; }
+.pet-visor-top { stop-color: #202026; }
+.pet-visor-bot { stop-color: #0b0b0e; }
+.pet-stroke { stroke: rgba(0, 0, 0, 0.14); }
+.pet-belly { fill: rgba(255, 255, 255, 0.72); }
+.pet-inner-ear { fill: rgba(0, 0, 0, 0.08); }
+.pet-live-gem { fill: var(--status-live); }
+
+:root[data-theme="dark"] .pet-stop-top { stop-color: #3a3a44; }
+:root[data-theme="dark"] .pet-stop-mid { stop-color: #23232a; }
+:root[data-theme="dark"] .pet-stop-bot { stop-color: #141418; }
+:root[data-theme="dark"] .pet-visor-top { stop-color: #0c0c10; }
+:root[data-theme="dark"] .pet-visor-bot { stop-color: #000000; }
+:root[data-theme="dark"] .pet-stroke { stroke: rgba(255, 255, 255, 0.18); }
+:root[data-theme="dark"] .pet-belly { fill: rgba(255, 255, 255, 0.05); }
+:root[data-theme="dark"] .pet-inner-ear { fill: rgba(255, 255, 255, 0.09); }
+
+.pet-tail {
+  transform-origin: 124px 136px;
+  animation: pet-tail-sway 5.2s ease-in-out infinite;
+}
+
+@keyframes pet-tail-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.pet-ear-left {
+  transform-origin: 64px 52px;
+  animation: pet-ear-twitch 7.5s ease-in-out infinite;
+}
+
+.pet-ear-right {
+  transform-origin: 116px 52px;
+}
+
+@keyframes pet-ear-twitch {
+  0%, 86%, 91%, 100% { transform: rotate(0deg); }
+  88.5% { transform: rotate(-7deg); }
+}
+
+/* Living Cursor-Tracking & Blinking LED Eyes inside Obsidian Visor */
+.pet-eye {
+  position: absolute;
+  top: 41.2%;
+  width: 9.2%;
+  height: 11.4%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.pet-eye-left {
+  left: 41.2%;
+}
+
+.pet-eye-right {
+  left: 58.8%;
+}
+
+.pet-eye i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffffff 0%, #f4f4f6 62%, #d4d4dc 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0);
+  animation: pet-blink 5.4s infinite;
+}
+
+.pet-eye i::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 22%;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+@keyframes pet-blink {
+  0%, 44%, 49%, 100% { transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0) scaleY(1); }
+  46.5% { transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0) scaleY(0.12); }
 }
 
 .qj-bubble-wrap {
@@ -1011,11 +1173,20 @@
   .hero-sphere,
   .qj-line,
   .qj-sub,
+  .qj-pet-motion,
+  .pet-tail,
+  .pet-ear-left,
+  .pet-eye i,
   .qj-bubble-wrap,
   .qj-guide-card {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .qj-pet {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -1278,7 +1449,15 @@
     width: 100%;
     max-width: 100%;
     gap: 0;
-    margin-top: 8px;
+    margin-top: 12px;
+  }
+  /* Perch the sculptural cat right on top of the right corner of the full-width glass card */
+  .qj-pet {
+    width: 86px;
+    align-self: flex-end;
+    margin-right: 14px;
+    margin-bottom: -16px;
+    z-index: 4;
   }
   .qj-bubble-wrap {
     width: 100%;
