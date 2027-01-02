@@ -547,172 +547,22 @@
   }
 }
 
-/* Interactive Designer Character + Living Eyes + Corner-Anchored Capsule Bubble */
+/* Refined Apple-Style Interactive Studio Focus Card */
 .qj-interactive-cluster {
   position: relative;
   z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 4px;
-  margin-bottom: -14px;
-  --illo-w: clamp(168px, 13.8vw, 224px);
-  --eye-x: 0px;
-  --eye-y: 0px;
-}
-
-.qj-illo {
-  position: relative;
-  width: var(--illo-w);
-  flex-shrink: 0;
-  color: var(--ink);
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(-28px);
-  transition: opacity 0.45s ease, clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.qj-illo.is-ready {
-  opacity: 1;
-  clip-path: inset(0 0 0% 0);
-  transform: translateY(0);
-}
-
-.qj-totem-motion {
-  position: relative;
   width: 100%;
-  aspect-ratio: 250 / 400;
-  transform-origin: 55% 94%;
-  animation: qj-breathe 5.4s ease-in-out infinite;
 }
 
-@keyframes qj-breathe {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-2.5px) rotate(-0.3deg); }
-}
-
-.qj-totem-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.char-skin,
-.char-fill {
-  fill: var(--surface);
-}
-
-.char-face {
-  fill: url(#qjFaceShade);
-}
-
-.char-tee {
-  fill: url(#qjTeeShade);
-}
-
-.char-hair {
-  fill: url(#qjHairShade);
-}
-
-.char-lens {
-  fill: rgba(255, 255, 255, 0.72);
-}
-
-.qj-stop-hair-shade { stop-color: #d7d8dc; }
-.qj-stop-hair-mid { stop-color: #ebecef; }
-.qj-stop-hair-light { stop-color: #ffffff; }
-
-.qj-stop-face-shade { stop-color: #e2e3e7; }
-.qj-stop-face-light { stop-color: #ffffff; }
-
-.qj-stop-tee-shade { stop-color: #dcdddf; }
-.qj-stop-tee-light { stop-color: #ffffff; }
-
-:root[data-theme="dark"] .char-skin,
-:root[data-theme="dark"] .char-fill {
-  fill: #141418;
-}
-
-:root[data-theme="dark"] .qj-stop-hair-shade { stop-color: #1c1c22; }
-:root[data-theme="dark"] .qj-stop-hair-mid { stop-color: #2c2c35; }
-:root[data-theme="dark"] .qj-stop-hair-light { stop-color: #42424e; }
-
-:root[data-theme="dark"] .qj-stop-face-shade { stop-color: #16161c; }
-:root[data-theme="dark"] .qj-stop-face-light { stop-color: #2a2a33; }
-
-:root[data-theme="dark"] .qj-stop-tee-shade { stop-color: #18181f; }
-:root[data-theme="dark"] .qj-stop-tee-light { stop-color: #2e2e38; }
-
-:root[data-theme="dark"] .char-lens {
-  fill: rgba(12, 12, 16, 0.55);
-}
-
-/* Living Cursor-Tracking & Blinking Eyes inside Round Eyewear */
-.qj-eye {
-  position: absolute;
-  width: 11.2%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.qj-eye.eye-left {
-  top: 21.79%;
-  left: 36.43%;
-}
-
-.qj-eye.eye-right {
-  top: 23.2%;
-  left: 50.65%;
-}
-
-.qj-eye i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 30%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ink);
-  transform: translate3d(calc(-50% + var(--eye-x)), calc(-50% + var(--eye-y)), 0);
-  animation: qj-blink-pupil 5.6s infinite;
-}
-
-.qj-eye::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 16%;
-  right: 16%;
-  height: 1.8px;
-  border-radius: 2px;
-  background: var(--ink);
-  opacity: 0;
-  transform: rotate(9deg) scaleX(0.4);
-  animation: qj-blink-lid 5.6s infinite;
-}
-
-@keyframes qj-blink-pupil {
-  0%, 45%, 48%, 100% { opacity: 1; scale: 1; }
-  46%, 47% { opacity: 0; scale: 1 0.08; }
-}
-
-@keyframes qj-blink-lid {
-  0%, 45%, 48%, 100% { opacity: 0; transform: rotate(9deg) scaleX(0.4); }
-  46%, 47% { opacity: 1; transform: rotate(9deg) scaleX(1); }
-}
-
-/* Corner-Anchored Sleek Pill Capsule Bubble Resting Beside Character's Hand */
 .qj-bubble-wrap {
   position: relative;
-  margin-left: 0;
-  width: clamp(276px, 24vw, 376px);
-  margin-bottom: calc(var(--illo-w) * 0.78);
+  width: clamp(320px, 28vw, 410px);
   opacity: 0;
   transform: translateY(14px);
-  animation: qj-bubble-in 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.42s forwards;
+  animation: qj-bubble-in 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.34s forwards;
 }
 
 @keyframes qj-bubble-in {
@@ -725,14 +575,13 @@
 .qj-bubble-view {
   position: relative;
   width: 100%;
-  min-height: clamp(124px, 9.8vw, 144px);
-  padding: 20px 24px 16px;
-  border-radius: 30px;
-  border-bottom-left-radius: 6px;
+  min-height: 176px;
+  padding: 20px 22px 16px;
+  border-radius: 22px;
   background: var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur-card);
   backdrop-filter: var(--glass-blur-card);
-  border: 1px solid rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow-card);
   cursor: pointer;
   user-select: none;
@@ -740,27 +589,62 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  transition: transform 0.36s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.36s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.28s ease, border-color 0.28s ease;
+  gap: 14px;
+  transition: transform 0.32s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.32s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.26s ease, border-color 0.26s ease;
 }
 
 :root[data-theme="dark"] .qj-bubble-view {
-  background: rgba(24, 24, 29, 0.82);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(20, 20, 24, 0.84);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.qj-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qj-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-tertiary);
+}
+
+.qj-card-status .live-pulse-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.qj-card-counter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  border: 1px solid var(--line);
 }
 
 @media (hover: hover) {
   .qj-bubble-wrap.is-hovered .qj-bubble-view,
   .qj-bubble-view:focus-visible {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     background: var(--glass-surface-hover);
-    border-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.96);
     box-shadow: var(--shadow-hover);
   }
   :root[data-theme="dark"] .qj-bubble-wrap.is-hovered .qj-bubble-view,
   :root[data-theme="dark"] .qj-bubble-view:focus-visible {
-    background: rgba(32, 32, 38, 0.9);
-    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(28, 28, 34, 0.92);
+    border-color: rgba(255, 255, 255, 0.2);
     box-shadow: 0 24px 36px -18px rgba(0, 0, 0, 0.92);
   }
 }
@@ -792,16 +676,16 @@
 
 .qj-bubble-title {
   display: block;
-  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.06rem, 1.3vw, 1.24rem);
+  font-weight: 720;
+  letter-spacing: -0.024em;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .qj-bubble-desc {
-  font-size: 0.84rem;
-  line-height: 1.48;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
   margin: 6px 0 0;
 }
@@ -810,12 +694,36 @@
   color: #b4b4bd;
 }
 
+.qj-bubble-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.qj-bubble-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  border: 1px solid var(--line);
+}
+
+:root[data-theme="dark"] .qj-bubble-tags span {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: var(--ink-secondary);
+}
+
 .qj-bubble-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--line-subtle);
 }
 
@@ -830,22 +738,26 @@
 .qj-bubble-dots {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .qj-dot {
   width: 6px;
   height: 6px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: var(--line-strong);
   border: none;
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.26s ease;
+}
+
+.qj-dot.is-active {
+  width: 18px;
+  background: var(--ink);
 }
 
 .qj-dot:hover {
-  transform: scale(1.45);
   background: var(--ink-secondary);
 }
 
@@ -1099,20 +1011,11 @@
   .hero-sphere,
   .qj-line,
   .qj-sub,
-  .qj-totem-motion,
-  .qj-eye i,
-  .qj-eye::after,
   .qj-bubble-wrap,
   .qj-guide-card {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-  .qj-illo {
-    opacity: 1;
-    clip-path: none;
-    transform: none;
-    transition: none;
   }
 }
 
@@ -1321,8 +1224,8 @@
     margin-bottom: 0;
   }
   .qj-bubble-wrap {
-    margin-bottom: calc(var(--illo-w) * 0.56);
-    width: min(390px, calc(100% - var(--illo-w) - 12px));
+    margin-bottom: 0;
+    width: min(460px, 100%);
   }
   .qj-centrals {
     margin-top: 4px;
@@ -1370,32 +1273,23 @@
     margin-right: 8px;
   }
   .qj-interactive-cluster {
-    flex-direction: row;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     max-width: 100%;
-    gap: 4px;
-    margin-top: 4px;
-    --illo-w: 92px;
-  }
-  .qj-illo {
-    width: 92px;
+    gap: 0;
+    margin-top: 8px;
   }
   .qj-bubble-wrap {
-    flex: 1 1 0;
-    width: auto;
-    height: auto;
-    min-width: 0;
-    max-width: calc(100% - 96px);
-    margin-left: 0;
-    margin-bottom: 58px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
   }
   .qj-bubble-view {
-    min-height: auto;
-    padding: 15px 16px 12px;
-    border-radius: 22px;
-    border-bottom-left-radius: 6px;
-    border-width: 1px;
-    gap: 10px;
+    min-height: 0;
+    padding: 16px 18px 14px;
+    border-radius: 20px;
+    gap: 12px;
   }
   .qj-bubble-desc {
     margin-top: 4px;

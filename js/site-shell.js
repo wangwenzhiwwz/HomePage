@@ -617,85 +617,88 @@
     const slides = document.querySelectorAll('#heroBubbleSlides .qj-bubble-slide');
     const dots = document.querySelectorAll('#heroBubbleDots .qj-dot');
     const captionEl = document.getElementById('heroBubbleCaption');
+    const counterEl = document.getElementById('heroBubbleCounter');
     const guideCards = document.querySelectorAll('.qj-guide-card[data-guide-slide]');
 
-    if (!stage || !illo) return;
+    if (!stage) return;
 
     const cleanups = [];
 
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        illo.classList.add('is-ready');
-      }, 220);
-    });
+    if (illo) {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          illo.classList.add('is-ready');
+        }, 220);
+      });
 
-    // Idle-sleeping pupil lerp tracking (sleeps at rest & when Hero leaves viewport)
-    const clampVal = (v, min, max) => Math.min(max, Math.max(min, v));
-    let tEyeX = 0, tEyeY = 0, cEyeX = 0, cEyeY = 0;
-    let rafId = null;
-    let isHeroVisible = true;
+      // Idle-sleeping pupil lerp tracking (sleeps at rest & when Hero leaves viewport)
+      const clampVal = (v, min, max) => Math.min(max, Math.max(min, v));
+      let tEyeX = 0, tEyeY = 0, cEyeX = 0, cEyeY = 0;
+      let rafId = null;
+      let isHeroVisible = true;
 
-    const tickEyes = () => {
-      rafId = null;
-      if (!document.body.contains(illo) || !isHeroVisible) return;
+      const tickEyes = () => {
+        rafId = null;
+        if (!document.body.contains(illo) || !isHeroVisible) return;
 
-      const destX = tEyeX * 2.8;
-      const destY = tEyeY * 2.8;
-      const dx = destX - cEyeX;
-      const dy = destY - cEyeY;
+        const destX = tEyeX * 2.8;
+        const destY = tEyeY * 2.8;
+        const dx = destX - cEyeX;
+        const dy = destY - cEyeY;
 
-      if (Math.abs(dx) <= 0.01 && Math.abs(dy) <= 0.01) {
-        cEyeX = destX;
-        cEyeY = destY;
+        if (Math.abs(dx) <= 0.01 && Math.abs(dy) <= 0.01) {
+          cEyeX = destX;
+          cEyeY = destY;
+          illo.style.setProperty('--eye-x', `${cEyeX.toFixed(2)}px`);
+          illo.style.setProperty('--eye-y', `${cEyeY.toFixed(2)}px`);
+          return;
+        }
+
+        cEyeX += dx * 0.14;
+        cEyeY += dy * 0.14;
         illo.style.setProperty('--eye-x', `${cEyeX.toFixed(2)}px`);
         illo.style.setProperty('--eye-y', `${cEyeY.toFixed(2)}px`);
-        return; // Sleep cleanly until next pointer movement
-      }
-
-      cEyeX += dx * 0.14;
-      cEyeY += dy * 0.14;
-      illo.style.setProperty('--eye-x', `${cEyeX.toFixed(2)}px`);
-      illo.style.setProperty('--eye-y', `${cEyeY.toFixed(2)}px`);
-      rafId = requestAnimationFrame(tickEyes);
-    };
-
-    const wakeEyes = () => {
-      if (!rafId && isHeroVisible && document.body.contains(illo)) {
         rafId = requestAnimationFrame(tickEyes);
+      };
+
+      const wakeEyes = () => {
+        if (!rafId && isHeroVisible && document.body.contains(illo)) {
+          rafId = requestAnimationFrame(tickEyes);
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!isHeroVisible) return;
+        const r = stage.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tEyeX = clampVal(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        tEyeY = clampVal(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+        wakeEyes();
+      };
+
+      const onPointerLeave = () => {
+        tEyeX = 0;
+        tEyeY = 0;
+        wakeEyes();
+      };
+
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerleave', onPointerLeave);
+      cleanups.push(() => {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerleave', onPointerLeave);
+        if (rafId) cancelAnimationFrame(rafId);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const heroSection = stage.closest('.qj-hero') || stage;
+        const io = new IntersectionObserver((entries) => {
+          isHeroVisible = entries[0]?.isIntersecting ?? true;
+          if (isHeroVisible) wakeEyes();
+        }, { threshold: 0.02 });
+        io.observe(heroSection);
+        cleanups.push(() => io.disconnect());
       }
-    };
-
-    const onPointerMove = (e) => {
-      if (!isHeroVisible) return;
-      const r = stage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      tEyeX = clampVal(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
-      tEyeY = clampVal(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
-      wakeEyes();
-    };
-
-    const onPointerLeave = () => {
-      tEyeX = 0;
-      tEyeY = 0;
-      wakeEyes();
-    };
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerleave', onPointerLeave);
-    cleanups.push(() => {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
-      if (rafId) cancelAnimationFrame(rafId);
-    });
-
-    if ('IntersectionObserver' in window) {
-      const heroSection = stage.closest('.qj-hero') || stage;
-      const io = new IntersectionObserver((entries) => {
-        isHeroVisible = entries[0]?.isIntersecting ?? true;
-        if (isHeroVisible) wakeEyes();
-      }, { threshold: 0.02 });
-      io.observe(heroSection);
-      cleanups.push(() => io.disconnect());
     }
 
     // Expandable Speech-Bubble Slides + Dot Controls + Guide Card Sync
@@ -721,6 +724,7 @@
         });
         guideCards.forEach((c, i) => c.classList.toggle('is-selected', i === targetIdx));
         if (captionEl) captionEl.textContent = captions[targetIdx] || '';
+        if (counterEl) counterEl.textContent = `${String(targetIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       };
 
       const scheduleAuto = () => {
