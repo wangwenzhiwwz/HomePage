@@ -1412,15 +1412,31 @@
   }
   .qj-centrals {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
   .qj-guide-card {
-    min-height: 156px;
-    padding: 18px 20px;
+    min-height: 0;
+    padding: 15px 18px;
+    border-radius: 18px;
+  }
+  .qj-guide-card::after {
+    display: none;
   }
   .qj-guide-heading {
-    font-size: 1.38rem;
-    margin: 10px 0 4px;
+    font-size: 1.24rem;
+    margin: 6px 0 3px;
+  }
+  .qj-guide-copy {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qj-guide-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .qj-guide-count {
+    display: none;
   }
   .bento-stage {
     grid-template-columns: 1fr;
