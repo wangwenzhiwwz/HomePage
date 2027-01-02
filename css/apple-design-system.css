@@ -626,6 +626,18 @@ body[data-active-page="home"] #page-content {
   z-index: 2;
 }
 
+/* Hide manual dark/light mode toggle controls; theme follows system automatically */
+[data-shell-theme],
+.apple-mobile-appearance {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  .apple-controls {
+    display: none !important;
+  }
+}
+
 .apple-icon-btn {
   position: relative;
   display: inline-flex;
