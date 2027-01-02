@@ -194,13 +194,13 @@
           <button class="apple-icon-btn" type="button" data-shell-theme aria-label="${themeLabel}" title="${themeLabel}">
             ${themeIcon}<span class="theme-auto-dot" aria-hidden="true"></span>
           </button>
-          <button class="apple-menu-toggle" type="button" id="appleMenuToggle" aria-label="Open mobile menu" aria-expanded="false">
+          <button class="apple-menu-toggle" type="button" id="appleMenuToggle" aria-label="Open mobile menu" aria-expanded="false" aria-controls="appleMobileDrawer">
             <span></span>
             <span></span>
           </button>
         </div>
       </div>
-      <div class="apple-mobile-drawer" id="appleMobileDrawer">
+      <div class="apple-mobile-drawer" id="appleMobileDrawer" aria-hidden="true">
         <nav class="apple-mobile-nav" aria-label="Mobile navigation">
           ${mobileItems.map(item => {
             const isActive = activeKey === item.key;
@@ -357,22 +357,28 @@
 
     if (menuToggle && mobileDrawer && !menuToggle.dataset.bound) {
       menuToggle.dataset.bound = 'true';
-      const closeDrawer = () => {
+      const closeDrawer = (restoreFocus = false) => {
+        if (!mobileDrawer.classList.contains('is-open')) return;
         mobileDrawer.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
         header.classList.remove('is-menu-open');
         menuToggle.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open mobile menu');
         document.documentElement.classList.remove('drawer-locked');
         document.body.classList.remove('drawer-locked');
         document.body.style.overflow = '';
+        if (restoreFocus) menuToggle.focus();
       };
       closeDrawerFn = closeDrawer;
 
       const openDrawer = () => {
         mobileDrawer.classList.add('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
         header.classList.add('is-menu-open');
         menuToggle.classList.add('is-active');
         menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close mobile menu');
         document.documentElement.classList.add('drawer-locked');
         document.body.classList.add('drawer-locked');
         document.body.style.overflow = 'hidden';
@@ -385,24 +391,24 @@
       });
 
       mobileDrawer.querySelectorAll('.apple-mobile-link').forEach(link => {
-        link.addEventListener('click', closeDrawer);
+        link.addEventListener('click', () => closeDrawer(false));
       });
 
       document.addEventListener('click', (e) => {
         if (mobileDrawer.classList.contains('is-open') && !header.contains(e.target)) {
-          closeDrawer();
+          closeDrawer(false);
         }
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-          closeDrawer();
+          closeDrawer(true);
         }
       });
 
       window.addEventListener('resize', () => {
-        if (mobileDrawer.classList.contains('is-open')) {
-          closeDrawer();
+        if (window.innerWidth > 768 && mobileDrawer.classList.contains('is-open')) {
+          closeDrawer(false);
         }
       });
     }
@@ -412,7 +418,7 @@
       let ticking = false;
       const updateHeaderScroll = () => {
         const currentY = Math.max(0, window.scrollY || 0);
-        header.classList.toggle('is-scrolled', currentY > 20);
+        header.classList.toggle('is-scrolled', currentY > 16);
         const tb = document.getElementById('wwz-tabbar');
         if (tb) tb.classList.toggle('is-scrolled', currentY > 24);
         ticking = false;
