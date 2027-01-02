@@ -43,7 +43,7 @@
   <!-- Video DNS Prefetch (avoids unused TLS handshakes on initial load) & Design System -->
   <link rel="dns-prefetch" href="https://www.youtube.com">
   <link rel="dns-prefetch" href="https://player.vimeo.com">
-  <link rel="stylesheet" href="css/site-system.css?v=3d925732">
+  <link rel="stylesheet" href="css/site-system.css?v=603cd437">
 
   <script src="js/site-theme.js?v=6734db54" defer></script>
   <script src="data/site-content.js?v=3955bc71" defer></script>
@@ -103,74 +103,154 @@
                 <span class="qj-pet-motion" aria-hidden="true">
                   <svg class="qj-pet-svg" viewBox="0 0 180 180" fill="none">
                     <defs>
-                      <radialGradient id="petShadow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.18"/>
+                      <!-- Dual-layer realistic ambient + contact shadow -->
+                      <radialGradient id="petShadowWide" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/>
+                        <stop offset="65%" stop-color="currentColor" stop-opacity="0.06"/>
                         <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
                       </radialGradient>
-                      <linearGradient id="petBodyGrad" x1="25%" y1="10%" x2="78%" y2="92%">
-                        <stop offset="0%" class="pet-stop-top"/>
-                        <stop offset="56%" class="pet-stop-mid"/>
-                        <stop offset="100%" class="pet-stop-bot"/>
+                      <radialGradient id="petShadowCore" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                      </radialGradient>
+
+                      <!-- 3D spherical vinyl/ceramic shading (key light top-left, bounce bottom) -->
+                      <radialGradient id="petHead3D" cx="36%" cy="28%" r="76%">
+                        <stop offset="0%" class="pet-3d-spec"/>
+                        <stop offset="46%" class="pet-3d-mid"/>
+                        <stop offset="82%" class="pet-3d-shade"/>
+                        <stop offset="100%" class="pet-3d-bounce"/>
+                      </radialGradient>
+                      <radialGradient id="petBody3D" cx="38%" cy="26%" r="78%">
+                        <stop offset="0%" class="pet-3d-spec"/>
+                        <stop offset="52%" class="pet-3d-mid"/>
+                        <stop offset="84%" class="pet-3d-shade"/>
+                        <stop offset="100%" class="pet-3d-bounce"/>
+                      </radialGradient>
+                      <radialGradient id="petPaw3D" cx="38%" cy="28%" r="75%">
+                        <stop offset="0%" class="pet-3d-spec"/>
+                        <stop offset="62%" class="pet-3d-mid"/>
+                        <stop offset="100%" class="pet-3d-shade"/>
+                      </radialGradient>
+                      <linearGradient id="petTail3D" x1="15%" y1="15%" x2="88%" y2="88%">
+                        <stop offset="0%" class="pet-3d-spec"/>
+                        <stop offset="55%" class="pet-3d-mid"/>
+                        <stop offset="100%" class="pet-3d-shade"/>
                       </linearGradient>
-                      <linearGradient id="petHeadGrad" x1="24%" y1="8%" x2="76%" y2="90%">
-                        <stop offset="0%" class="pet-stop-top"/>
-                        <stop offset="62%" class="pet-stop-mid"/>
-                        <stop offset="100%" class="pet-stop-bot"/>
-                      </linearGradient>
-                      <linearGradient id="petVisorGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" class="pet-visor-top"/>
+
+                      <!-- Deep glossy obsidian glass visor -->
+                      <radialGradient id="petVisor3D" cx="42%" cy="24%" r="86%">
+                        <stop offset="0%" class="pet-visor-spec"/>
+                        <stop offset="52%" class="pet-visor-top"/>
                         <stop offset="100%" class="pet-visor-bot"/>
                       </linearGradient>
-                      <linearGradient id="petRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+                      <!-- Soft chin ambient occlusion cast by chubby head -->
+                      <radialGradient id="petChinAO" cx="50%" cy="25%" r="65%">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                      </radialGradient>
+
+                      <!-- Plush inner ear gradient -->
+                      <radialGradient id="petInnerEar" cx="50%" cy="72%" r="70%">
+                        <stop offset="0%" class="pet-ear-warm"/>
+                        <stop offset="100%" class="pet-ear-soft"/>
+                      </radialGradient>
+
+                      <!-- Soft kawaii cheek blush -->
+                      <radialGradient id="petBlush" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" class="pet-blush-stop" stop-opacity="0.58"/>
+                        <stop offset="100%" class="pet-blush-stop" stop-opacity="0"/>
+                      </radialGradient>
+
+                      <!-- Crisp key specular sheen -->
+                      <linearGradient id="petGloss" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                       </linearGradient>
+                      <radialGradient id="petSpecDot" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                      </radialGradient>
+
+                      <!-- 3D glowing status gem -->
+                      <radialGradient id="petGem3D" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#a7f3d0"/>
+                        <stop offset="48%" class="pet-gem-mid"/>
+                        <stop offset="100%" stop-color="#047857"/>
+                      </radialGradient>
                     </defs>
 
-                    <!-- Soft Grounded Contact Shadow -->
-                    <ellipse cx="90" cy="158" rx="50" ry="8.5" fill="url(#petShadow)"/>
+                    <!-- Soft Grounded Dual-Layer Shadow -->
+                    <ellipse cx="90" cy="158" rx="52" ry="10" fill="url(#petShadowWide)"/>
+                    <ellipse cx="90" cy="156" rx="34" ry="5" fill="url(#petShadowCore)"/>
 
-                    <!-- Gently Swaying Sculptural Tail -->
+                    <!-- Plump Curling 3D Tail -->
                     <g class="pet-tail">
-                      <path d="M126 142 C152 140, 160 122, 148 109 C143 104, 136 107, 139 113 C145 123, 140 132, 123 133" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M121 142 C148 142, 160 124, 152 108 C148 100, 138 103, 140 112 C144 126, 136 131, 120 131" fill="url(#petTail3D)" class="pet-stroke" stroke-width="1.3" stroke-linecap="round"/>
+                      <path d="M143 107 C147 110, 149 116, 146 123" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Ceramic Seated Body -->
-                    <path d="M56 147 C52 120, 62 96, 90 96 C118 96, 128 120, 124 147 C123 153, 117 156, 110 156 L70 156 C63 156, 57 153, 56 147 Z" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.6"/>
-                    <!-- Soft Belly Sheen -->
-                    <ellipse cx="90" cy="134" rx="20" ry="16" class="pet-belly"/>
-                    <!-- Subtle Front Paws -->
-                    <ellipse cx="76" cy="152" rx="10" ry="5.5" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.4"/>
-                    <ellipse cx="104" cy="152" rx="10" ry="5.5" fill="url(#petBodyGrad)" class="pet-stroke" stroke-width="1.4"/>
+                    <!-- Cozy Pear-Shaped Chubby 3D Seated Body -->
+                    <path d="M55 144 C50 118, 60 98, 90 98 C120 98, 130 118, 125 144 C123 153, 114 157, 90 157 C66 157, 57 153, 55 144 Z" fill="url(#petBody3D)" class="pet-stroke" stroke-width="1.35"/>
+                    <!-- Soft Belly Cushion Highlight -->
+                    <ellipse cx="89" cy="133" rx="22" ry="17" class="pet-belly"/>
+                    <!-- Subtle Chin Cast Shadow (gives real head-over-body depth!) -->
+                    <ellipse cx="90" cy="109" rx="28" ry="10" fill="url(#petChinAO)"/>
 
-                    <!-- Minimal Collar Ring + Live Status Gem -->
-                    <path d="M67 104 Q90 112 113 104" stroke="currentColor" stroke-opacity="0.18" stroke-width="3.2" stroke-linecap="round"/>
-                    <circle cx="90" cy="109" r="3.6" class="pet-live-gem"/>
+                    <!-- Minimal Soft Collar + 3D Emerald Bell Charm -->
+                    <path d="M62 105 Q90 115 118 105" stroke="currentColor" stroke-opacity="0.16" stroke-width="4.2" stroke-linecap="round"/>
+                    <circle cx="90" cy="112" r="5" fill="url(#petGem3D)" class="pet-live-gem"/>
+                    <circle cx="88.4" cy="110.4" r="1.4" fill="#ffffff" fill-opacity="0.85"/>
 
-                    <!-- Cursor-Tracking Head Group (ears + squircle head + visor) -->
+                    <!-- Stubby Adorable 3D Front Paws with tiny toe lines -->
+                    <g>
+                      <ellipse cx="73" cy="151" rx="11.5" ry="7.2" fill="url(#petPaw3D)" class="pet-stroke" stroke-width="1.25"/>
+                      <path d="M69 154.5 V151 M77 154.5 V151" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+                      <ellipse cx="107" cy="151" rx="11.5" ry="7.2" fill="url(#petPaw3D)" class="pet-stroke" stroke-width="1.25"/>
+                      <path d="M103 154.5 V151 M111 154.5 V151" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Cursor-Tracking Chubby 3D Head Group -->
                     <g class="pet-head-group">
+                      <!-- Plush Rounded Cat Ears -->
                       <g class="pet-ear-left">
-                        <path d="M52 67 L44 33 C43 28, 48 25, 53 28 L76 44 Z" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M55 60 L50 38 C50 36, 52 35, 54 36 L69 47 Z" class="pet-inner-ear"/>
+                        <path d="M47 68 C40 50, 38 34, 45 27 C51 22, 63 29, 77 41 Z" fill="url(#petHead3D)" class="pet-stroke" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M51 60 C46 47, 45 36, 49 32 C52 29, 59 34, 68 42 Z" fill="url(#petInnerEar)"/>
+                        <path d="M45 34 C44 39, 44 45, 47 52" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
                       </g>
                       <g class="pet-ear-right">
-                        <path d="M128 67 L136 33 C137 28, 132 25, 127 28 L104 44 Z" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M125 60 L130 38 C130 36, 128 35, 126 36 L111 47 Z" class="pet-inner-ear"/>
+                        <path d="M133 68 C140 50, 142 34, 135 27 C129 22, 117 29, 103 41 Z" fill="url(#petHead3D)" class="pet-stroke" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M129 60 C134 47, 135 36, 131 32 C128 29, 121 34, 112 42 Z" fill="url(#petInnerEar)"/>
                       </g>
 
-                      <!-- Plump Ceramic Squircle Head -->
-                      <rect x="44" y="42" width="92" height="68" rx="34" fill="url(#petHeadGrad)" class="pet-stroke" stroke-width="1.6"/>
-                      <!-- Top Glass Specular Rim Highlight -->
-                      <path d="M60 52 C74 45, 106 45, 120 52" stroke="url(#petRimGrad)" stroke-width="3" stroke-linecap="round"/>
+                      <!-- Big Squishy Baby-Kitten 3D Head -->
+                      <path d="M36 78 C36 49, 58 34, 90 34 C122 34, 144 49, 144 78 C144 102, 126 113, 90 113 C54 113, 36 102, 36 78 Z" fill="url(#petHead3D)" class="pet-stroke" stroke-width="1.35"/>
 
-                      <!-- Dark Obsidian Visor Faceplate -->
-                      <rect x="55" y="59" width="70" height="36" rx="18" fill="url(#petVisorGrad)"/>
-                      <!-- Subtle Visor Glare -->
-                      <path d="M65 65 C76 61.5, 92 61.5, 102 64" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.8" stroke-linecap="round"/>
+                      <!-- Soft Studio Key-Light Specular Oval on Forehead -->
+                      <ellipse cx="70" cy="46" rx="18" ry="6.5" transform="rotate(-11 70 46)" fill="url(#petSpecDot)"/>
 
-                      <!-- Delicate Little Nose Dot -->
-                      <path d="M87.5 85.5 L92.5 85.5 L90 88.5 Z" fill="#ffffff" fill-opacity="0.6"/>
+                      <!-- Tiny Cozy Whisker Tufts on Chubby Cheeks -->
+                      <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1.3" stroke-linecap="round">
+                        <path d="M38 84 L45 85.5 M39 90 L46 89.5"/>
+                        <path d="M142 84 L135 85.5 M141 90 L134 89.5"/>
+                      </g>
+
+                      <!-- Deep Glossy Rounded Glass Visor Faceplate -->
+                      <rect x="49" y="54" width="82" height="45" rx="22.5" fill="url(#petVisor3D)"/>
+                      <!-- Soft Upper Curved Glass Reflection -->
+                      <path d="M62 61 C74 56.5, 106 56.5, 118 61" stroke="url(#petGloss)" stroke-width="4.2" stroke-linecap="round"/>
+                      <ellipse cx="66" cy="64" rx="8" ry="2.6" transform="rotate(-12 66 64)" fill="#ffffff" fill-opacity="0.22"/>
+                      <!-- Subtle Bottom Glass Bounce Rim -->
+                      <path d="M66 94 C78 97.5, 102 97.5, 114 94" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.6" stroke-linecap="round"/>
+
+                      <!-- Soft Kawaii Rosy Cheeks inside Visor -->
+                      <ellipse cx="63" cy="84.5" rx="7.5" ry="4.4" fill="url(#petBlush)"/>
+                      <ellipse cx="117" cy="84.5" rx="7.5" ry="4.4" fill="url(#petBlush)"/>
+
+                      <!-- Adorable Tiny Nose + Sweet 'w' Kitty Smile -->
+                      <ellipse cx="90" cy="83.5" rx="2.9" ry="2" class="pet-nose"/>
+                      <path d="M84.6 87.6 Q87.3 90.6 90 87.4 Q92.7 90.6 95.4 87.6" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
                   </svg>
 
