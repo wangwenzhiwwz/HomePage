@@ -1719,10 +1719,94 @@
       }, true);
     }
 
-    // Stabilized same-page anchor scrolling (ensures exact landing even with lazy sections/images)
+    // Precision anchor jump: measures live header height & section padding, smooth rAF ease-out-quint, instant user cancel
     if (!document.documentElement.dataset.hashScrollBound) {
       document.documentElement.dataset.hashScrollBound = 'true';
-      let hashJumpTimer = null;
+      let activeScrollRaf = null;
+      let hashReleaseTimer = null;
+
+      const cancelSmoothJump = () => {
+        if (activeScrollRaf) {
+          cancelAnimationFrame(activeScrollRaf);
+          activeScrollRaf = null;
+        }
+        document.documentElement.classList.remove('is-hash-jumping');
+      };
+
+      window.addEventListener('wheel', cancelSmoothJump, { passive: true });
+      window.addEventListener('touchstart', cancelSmoothJump, { passive: true });
+
+      const getAnchorDestY = (target, hash) => {
+        if (hash === '#home' || hash === '#page-content') return 0;
+        const headerEl = document.getElementById('wwz-header');
+        const isMobile = window.innerWidth <= 768;
+        // On mobile measure exact live bar height (includes Dynamic Island / notch safe-area-inset-top).
+        // On desktop target scrolled bar height (64px).
+        const headerBottom = isMobile
+          ? (headerEl ? headerEl.getBoundingClientRect().height : 44)
+          : 64;
+        const visualTarget = target.querySelector('.section-head, .kicker, h2, h1') || target;
+        const rect = visualTarget.getBoundingClientRect();
+        const breathingGap = isMobile ? 22 : 28;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(maxScroll, Math.max(0, window.scrollY + rect.top - headerBottom - breathingGap));
+      };
+
+      const runSmoothScroll = (target, hash) => {
+        cancelSmoothJump();
+        const root = document.documentElement;
+        root.classList.add('is-hash-jumping');
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const startY = window.scrollY;
+        const destY = getAnchorDestY(target, hash);
+        const dist = Math.abs(destY - startY);
+
+        const finish = () => {
+          activeScrollRaf = null;
+          const finalDest = getAnchorDestY(target, hash);
+          if (Math.abs(window.scrollY - finalDest) > 4) {
+            window.scrollTo({ top: finalDest, behavior: 'auto' });
+          }
+          clearTimeout(hashReleaseTimer);
+          hashReleaseTimer = setTimeout(() => root.classList.remove('is-hash-jumping'), 120);
+          if (hash !== '#home' && hash !== '#page-content') {
+            target.classList.remove('is-anchor-arrived');
+            void target.offsetWidth;
+            target.classList.add('is-anchor-arrived');
+            setTimeout(() => target.classList.remove('is-anchor-arrived'), 520);
+          }
+        };
+
+        try { history.replaceState(history.state, '', hash); } catch (_) {}
+
+        if (prefersReduced || dist < 12) {
+          window.scrollTo({ top: destY, behavior: 'auto' });
+          finish();
+          return;
+        }
+
+        const duration = Math.min(760, Math.max(460, dist * 0.22));
+        const startTime = performance.now();
+        // Smooth Apple-like ease-out-quint
+        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const liveDest = getAnchorDestY(target, hash);
+          const nextY = startY + (liveDest - startY) * easeOutQuint(t);
+          window.scrollTo({ top: nextY, behavior: 'auto' });
+          if (t < 1) {
+            activeScrollRaf = requestAnimationFrame(step);
+          } else {
+            finish();
+          }
+        };
+
+        activeScrollRaf = requestAnimationFrame(step);
+      };
+
       document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const link = e.target.closest('a[href^="#"]');
@@ -1733,28 +1817,7 @@
         if (!target) return;
 
         e.preventDefault();
-        const root = document.documentElement;
-        root.classList.add('is-hash-jumping');
-
-        const scrollToTarget = (behavior) => {
-          const rect = target.getBoundingClientRect();
-          const pad = parseFloat(getComputedStyle(target).scrollMarginTop)
-            || parseFloat(getComputedStyle(root).scrollPaddingTop)
-            || 76;
-          const destY = Math.max(0, window.scrollY + rect.top - pad);
-          window.scrollTo({ top: destY, behavior });
-        };
-
-        requestAnimationFrame(() => {
-          scrollToTarget('smooth');
-          try { history.replaceState(history.state, '', hash); } catch (_) {}
-          clearTimeout(hashJumpTimer);
-          hashJumpTimer = setTimeout(() => {
-            const drift = Math.abs(target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 76));
-            if (drift > 28) scrollToTarget('auto');
-            root.classList.remove('is-hash-jumping');
-          }, 820);
-        });
+        runSmoothScroll(target, hash);
       });
     }
 

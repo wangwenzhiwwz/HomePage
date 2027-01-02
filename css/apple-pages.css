@@ -5687,6 +5687,10 @@ pre code {
   contain-intrinsic-size: auto 420px;
 }
 
+html.is-hash-jumping {
+  scroll-behavior: auto !important;
+}
+
 html.is-hash-jumping section,
 html.is-hash-jumping .film-card,
 html.is-hash-jumping .portfolio-item,
@@ -5696,13 +5700,23 @@ html.is-hash-jumping .blog-card {
 }
 
 section.section-block[id] {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 64px;
 }
 
 @media (max-width: 768px) {
   section.section-block[id] {
-    scroll-margin-top: calc(52px + env(safe-area-inset-top));
+    scroll-margin-top: calc(44px + env(safe-area-inset-top) + 12px);
   }
+}
+
+/* Subtle destination cue after anchor jump */
+@keyframes wwz-anchor-arrive {
+  0% { opacity: 0.45; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.section-block.is-anchor-arrived .kicker {
+  animation: wwz-anchor-arrive 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* About Studio Hero */
