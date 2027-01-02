@@ -1745,11 +1745,13 @@
         const headerBottom = isMobile
           ? (headerEl ? headerEl.getBoundingClientRect().height : 44)
           : 64;
-        const visualTarget = target.querySelector('.section-head, .kicker, h2, h1') || target;
-        const rect = visualTarget.getBoundingClientRect();
-        const breathingGap = isMobile ? 22 : 28;
+        // When a kinetic marquee band sits immediately above the target section (e.g. #apps),
+        // align cleanly to the top of the marquee band so both the strip and section header frame together.
+        const prev = target.previousElementSibling;
+        const anchorEl = (prev && prev.classList.contains('home-marquee-section')) ? prev : target;
+        const rect = anchorEl.getBoundingClientRect();
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        return Math.min(maxScroll, Math.max(0, window.scrollY + rect.top - headerBottom - breathingGap));
+        return Math.min(maxScroll, Math.max(0, window.scrollY + rect.top - headerBottom));
       };
 
       const runSmoothScroll = (target, hash) => {
